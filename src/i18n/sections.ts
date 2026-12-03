@@ -46,6 +46,8 @@ export interface SectionsCopy {
     h: string; min: string; km: string; noGeo: string; notCyprus: string; here: string; update: string; denied: string; failed: string;
   };
   place: { eyebrow: string; title: string };
+  /** phone bottom bar (BottomNav): the key home sections + booking + WhatsApp */
+  bnav: { aria: string; services: string; pricing: string; book: string; contacts: string; whatsapp: string };
   footer: {
     tagline: string;   // HTML (<br />)
     cols: [title: string, links: [label: string, href: string][]][];
@@ -143,6 +145,7 @@ const uk: SectionsCopy = {
     failed: 'Не вдалося визначити місце. Спробуйте ще раз.',
   },
   place: { eyebrow: 'Детейлінг-центр · Лімасол', title: '<small>Перший</small> на Кіпрі' },
+  bnav: { aria: 'Швидка навігація', services: 'Напрямки', pricing: 'Тарифи', book: 'Запис', contacts: 'Контакти', whatsapp: 'WhatsApp' },
   footer: {
     tagline: 'Преміум-мийка<br />та детейлінг',
     cols: [
@@ -244,6 +247,7 @@ const ru: SectionsCopy = {
     failed: 'Не удалось определить место. Попробуйте ещё раз.',
   },
   place: { eyebrow: 'Детейлинг-центр · Лимасол', title: '<small>Первый</small> на Кипре' },
+  bnav: { aria: 'Быстрая навигация', services: 'Услуги', pricing: 'Тарифы', book: 'Запись', contacts: 'Контакты', whatsapp: 'WhatsApp' },
   footer: {
     tagline: 'Премиум-мойка<br />и детейлинг',
     cols: [
@@ -345,6 +349,7 @@ const el: SectionsCopy = {
     failed: 'Δεν ήταν δυνατός ο εντοπισμός. Δοκιμάστε ξανά.',
   },
   place: { eyebrow: 'Κέντρο detailing · Λεμεσός', title: '<small>Το πρώτο</small> στην Κύπρο' },
+  bnav: { aria: 'Γρήγορη πλοήγηση', services: 'Υπηρεσίες', pricing: 'Τιμές', book: 'Ραντεβού', contacts: 'Επαφή', whatsapp: 'WhatsApp' },
   footer: {
     tagline: 'Premium πλύσιμο<br />και detailing',
     cols: [

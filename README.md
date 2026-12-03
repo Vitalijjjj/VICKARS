@@ -139,9 +139,11 @@ advances; hover / hidden tab pauses; reduced motion: manual only.
 ### Home sections + business data
 **Current (all locales):** below the hero every home page runs the new design — `components/proto/DeltaSections.astro`
 with the blocks `SelfWashScrub` · `Story` · `Directions` (`#services`: lead, key facts and the five visit steps of each
-floor) · `Journey` (`#process`) · `Cases` (before/after) · garage (`#clients`) · `Protect` · `Tariffs` (four direction tabs
-\+ booking pop-up) · `Benefits` · `Quiz` · `Reviews` · `Journal` · `ContactsMap` (+ `GtaMap`) · Limassol finale with the
-glass footer. Since 2026-12-03 the direction pages' key blocks are repeated on the home page — not every visitor opens a
+floor) · `Journey` (`#process`) · `Cases` (before/after) · garage (`#clients`) · `Protect` · `Tariffs` (three hand-wash
+tickets, no tabs, + booking pop-up) · `Benefits` · `Quiz` · `Reviews` · `Journal` · `ContactsMap` (+ `GtaMap`) · Limassol finale with the
+glass footer. On phones a bottom bar (`BottomNav`: services · prices · a raised red «book» button · contacts ·
+WhatsApp — `business.whatsapp`, assumed to be the main phone number) slides in from block 02 and steps aside over
+the glass footer; the level switch, level preview and self-wash HUD lift above it. Since 2026-12-03 the direction pages' key blocks are repeated on the home page — not every visitor opens a
 floor; their words come from `i18n/directions.ts`, so a change there updates both. Their copy lives in `i18n/sections.ts`
 (UA source, RU/EL working translations — review with a native speaker); every block takes `locale` (default `uk`,
 so the UA direction/contacts pages are unchanged). RU/EL differences: the self-wash CTA goes to the self-wash tariffs

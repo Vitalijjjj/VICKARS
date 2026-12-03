@@ -10,7 +10,7 @@ interface Props { isNew?: boolean; only?: 'wash' | 'studio' | 'self' | 'lounge';
 const { isNew = true, only, locale = 'uk' } = Astro.props;
 const c = sectionsCopy[locale].tariffs;
 const sets = c.sets;
-const keys = only ? [only] : ['wash', 'studio', 'self', 'lounge'];
+const keys = only ? [only] : ['wash', 'studio', 'self'];
 const tone = ['clear', 'hot', 'smoke'];
 const deal = [0, 2, 1];   // dealing order: left, right, then the featured one is pulled out last
 ---

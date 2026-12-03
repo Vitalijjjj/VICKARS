@@ -2,7 +2,7 @@
 /**
  * Home below the hero (UA · RU · EL; copy in i18n/sections.ts + i18n/directions.ts): logo-mask transition · самомийка ·
  * «перший на Кіпрі» · чотири напрямки (lead, facts, steps of each floor) · шлях авто · кейси до/після · наші клієнти ·
- * захист · CTA форма + тарифи (4 напрямки) · що ви отримаєте · квіз · відгуки Google · журнал · CTA + контакти + карта ·
+ * захист · CTA форма + тарифи (три квитки ручної мийки, без вкладок) · що ви отримаєте · квіз · відгуки Google · журнал · CTA + контакти + карта ·
  * підвал (glass footer). 2026-12-03: the direction pages' key blocks are repeated here — not every visitor opens a floor.
  */
 import badge from '@/assets/brand/vikcars-badge.svg?raw';
@@ -23,6 +23,7 @@ import Protect from './blocks/Protect.astro';
 import Quiz from './blocks/Quiz.astro';
 import Journal from './blocks/Journal.astro';
 import { dirCopy } from '@/i18n/directions';
+import BottomNav from './blocks/BottomNav.astro';
 import { sectionsCopy } from '@/i18n/sections';
 import type { Locale } from '@/i18n/ui';
 
@@ -72,7 +73,8 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
   </section>
 
   <Protect locale={locale} />
-  <Tariffs isNew={false} locale={locale} />
+  <!-- just the three hand-wash tickets on the home page, no direction tabs (client, 2026-12-03); each direction page keeps its own set -->
+  <Tariffs isNew={false} only="wash" locale={locale} />
   <Benefits isNew={false} locale={locale} />
   <Quiz locale={locale} />
   <Reviews isNew={false} locale={locale} />
@@ -103,6 +105,9 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
     </footer>
   </section>
 </div>
+
+<!-- phone bottom bar: outside .dl so nothing in the page wrapper can clip or contain it -->
+<BottomNav locale={locale} />
 
 <style>
   .dl {

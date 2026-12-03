@@ -14,6 +14,8 @@ export const business = {
   hoursPreliminary: true,
   website: 'https://vikcars-limassol.com/',
   instagram: null as string | null,
+  /** WhatsApp chat (wa.me, digits only). ASSUMPTION: the same number as `phone` — confirm with the client. */
+  whatsapp: '35799571407' as string | null,
 
   /** prices per service (EUR) — null shows "price on request / soon" */
   prices: {
