@@ -520,6 +520,10 @@ export function initCinemaStage() {
     return;
   }
 
+  /* Touch screens (phones, tablets): no scroll zoom (client, 2026-12-03) — the picture stays put while the hero
+   * foot leaves and the level switch arrives, and the phone-tilt depth keeps running the whole time. */
+  const noZoom = !mq('(hover: hover) and (pointer: fine)');
+
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: {
@@ -538,16 +542,19 @@ export function initCinemaStage() {
   // hero foot and the road blur leave together, slowly, over the first part of the zoom
   // (the blur shrinks its radius rather than its opacity — see .cinema__veil)
   tl.fromTo(ui, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.3, ease: 'power1.in' }, 0)
-    .fromTo(veil, { '--veil-out': 1 }, { '--veil-out': 0, duration: 0.3, ease: 'power1.in' }, 0)
-    .fromTo(
+    .fromTo(veil, { '--veil-out': 1 }, { '--veil-out': 0, duration: 0.3, ease: 'power1.in' }, 0);
+  if (!noZoom) {
+    tl.fromTo(
       camera,
       { scale: 1, x: 0, y: 0 },
       { scale: () => L.zoom, x: () => L.tx, y: () => L.ty, duration: 0.62, ease: 'power2.inOut' },
       0,
     )
-    // depth: as the camera moves in, the word sinks behind the building, then clears the stage for the levels
-    .fromTo(words, { yPercent: 0, autoAlpha: 1 }, { yPercent: (_i: number, el: SVGSVGElement) => Number(el.dataset.wordShift) || 4.5, duration: 0.62, ease: 'power2.inOut' }, 0)
-    .to(words, { autoAlpha: 0, duration: 0.12, ease: 'power1.in' }, 0.4)
+      // depth: as the camera moves in, the word sinks behind the building, then clears the stage for the levels
+      .fromTo(words, { yPercent: 0, autoAlpha: 1 }, { yPercent: (_i: number, el: SVGSVGElement) => Number(el.dataset.wordShift) || 4.5, duration: 0.62, ease: 'power2.inOut' }, 0)
+      .to(words, { autoAlpha: 0, duration: 0.12, ease: 'power1.in' }, 0.4);
+  }
+  tl
     // a quiet "survey" line runs around each level as the levels arrive
     .fromTo(scans, { opacity: 0, strokeDashoffset: 1 }, { opacity: 0.9, strokeDashoffset: 0, duration: 0.14, stagger: 0.05, ease: 'power1.inOut' }, 0.52)
     .to(scans, { opacity: 0, duration: 0.1 }, 0.74)
@@ -592,7 +599,8 @@ export function initCinemaStage() {
       // level outlines, hit areas and markers that arrive afterwards stay locked to the facade
       // progress from the scroll position itself — st.progress updates a tick later than the scroll event
       const p = gsap.utils.clamp(0, 1, (window.scrollY - st.start) / Math.max(1, st.end - st.start));
-      const settle = 1 - gsap.utils.clamp(0, 1, (p - 0.3) / 0.25);
+      // (touch screens have no zoom, so the tilt depth stays on all the way)
+      const settle = noZoom ? 1 : 1 - gsap.utils.clamp(0, 1, (p - 0.3) / 0.25);
       const k = armed && inView ? settle * L.s : 0; // render px → CSS px at the current fit
       for (const m of movers) {
         m.x(-nx * m.amp.x * k);

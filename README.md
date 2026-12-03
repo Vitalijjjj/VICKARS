@@ -96,7 +96,9 @@ Mouse parallax (`DEPTH` in `config/building.ts`, `cinema.ts`): `gsap.quickTo` on
 the scroll timeline keeps sole ownership of the camera and the word's svg. Desktop fine pointers; armed after the
 intro hands over to the still; returns to rest when the
 cursor leaves the window or the hero scrolls away; settles to rest between 30 % and 55 % of the zoom so the
-level outlines, hit areas and markers stay locked to the facade. Off for reduced motion and Save-Data.
+level outlines, hit areas and markers stay locked to the facade.
+Touch screens (phones, tablets) have **no scroll zoom** (client, 2026-12-03): the picture stays put, the hero foot
+leaves and the level switch arrives, DETAILING stays, and the tilt depth runs the whole time. Off for reduced motion and Save-Data.
 
 **Phones — tilt parallax.** On touch screens the same layers follow the phone's tilt (`deviceorientation`;
 `DEPTH.tilt`, full deflection at `DEPTH.tiltRange` = 16° away from a resting hold that follows the phone over ~4 s,

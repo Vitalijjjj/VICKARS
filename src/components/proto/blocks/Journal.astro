@@ -44,7 +44,17 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
 
   @media (max-width: 900px) {
     .dl-culture, .dl-journal { grid-template-columns: 1fr; }
-    .dl-journal__cards { grid-template-columns: 1fr; }
-    .dl-card { transform: none; }
+    /* phones: a compact swipe slider — the next card peeks in, cards are landscape and short */
+    .dl-journal { gap: 24px; padding-bottom: clamp(96px, 20vw, 140px); }
+    .dl-journal__cards {
+      display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+      margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+    }
+    .dl-journal__cards::-webkit-scrollbar { display: none; }
+    .dl-card { flex: none; width: min(72vw, 300px); gap: 10px; transform: none; scroll-snap-align: start; }
+    .dl-card figure { aspect-ratio: 4 / 3; }
+    .dl-card h3 { font-size: 16px; }
+    .dl-card p { font-size: 12px; }
+    .dl-journal__l .dl-body { font-size: 17px; }
   }
 </style>
