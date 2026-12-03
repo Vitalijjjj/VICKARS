@@ -17,7 +17,7 @@ right planter; on the left a one-lane driveway along the building, the boundary 
 plot, the touchless self-service wash (follow-up comment; left zone redone in `materials/working/plan-v5b/`). First floor unchanged; bay lighting
 and slab-edge finish still open. Same frame as v4 — only `materials/working/plan-v5/render_v5_mask.png` changed.
 Served as `vikcars-render-v5-1.webp`, `depth-*-v5-1.webp`, `vikcars-intro-v5-1.mp4`, `vikcars-plate-mobile-v5.webp`,
-`vikcars-intro-mobile-v5.mp4`. The scroll camera frames `SHOT` (self-wash → building), and the self-wash marker links to
+`vikcars-intro-mobile-v5-sm.mp4` (720×1280 phone cut; every phone video has an `-sm` cut, picked by `<source media>`). The scroll camera frames `SHOT` (self-wash → building), and the self-wash marker links to
 `#self-wash` (UA only). Made in `materials/working/plan-v5/` (variant B, `prompt_render.txt`, `prompt_sketch.txt`,
 `compose_v5.py`, then `plan-v5b/compose_v5b.py`); Higgsfield spend: 12 credits.
 
@@ -140,6 +140,21 @@ strip). Media of real projects: `config/cases.ts`; words: `i18n/directions.ts �
 off the photos — a draft until the client confirms). First project: **Lamborghini Urus** («Урус мюнхен 2», originals in
 `materials/source/client/urus-munich-2/`), leading the cases on the home page and the detailing studio page; the 9:16
 reel from that folder is not used (it carries promo titles).
+
+### Quiz pop-up + buttons that go somewhere
+«Пройти квіз» (and any `#quiz` link, or arriving with `#quiz`) opens a glass pop-up in `blocks/Quiz.astro`: four
+questions → one of six tickets from the tariffs (Express / Premium / Signature / Кераміка / PPF Front / PPF Full; the
+scoring is the `score()` function there) → «Записатися з цим пакетом» opens the booking pop-up with that ticket filled
+in (a `vik:book` event the Tariffs script listens for), or «Запитати в WhatsApp» with the pick in the message. Copy:
+`i18n/directions.ts → quizCopy`. No dead `href="#"` left: portfolio → `#cases`, Instagram shows only once
+`business.instagram` is set, the journal button asks a master in WhatsApp (no article pages yet), and the contact
+messengers use `business.whatsapp / telegram / viber` — all assumed to be the main phone number until the client
+sends the real handles.
+
+### Phone weight
+Every video has a phone cut `*-sm.mp4` (≤ 900 px screens, `<source media>` or `data-src-sm`): hero intro 2.7 MB →
+0.58 MB (720×1280), self-wash scrub 4.2 → 1.8 MB (854 px, same 0.25 s keyframes for scrubbing), Urus film 2.3 → 0.6 MB,
+journey 0.8 → 0.3 MB.
 
 ### Level hero slider
 Four photos per level (`level-<slug>-v2.webp` + `-v2-s1..s3`; sources in `materials/approved/v3/slides-v2/`, hand wash + detailing studio regenerated to the brief), captions in

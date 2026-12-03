@@ -258,6 +258,8 @@ const deal = [0, 2, 1];   // dealing order: left, right, then the featured one i
       dlg.showModal();
       requestAnimationFrame(() => form.querySelector<HTMLInputElement>('input[name=name]')!.focus());
     };
+    // the quiz pop-up (Quiz.astro) books its recommendation through the same pop-up: detail = { tfPick, time, list }
+    document.addEventListener('vik:book', (e) => open({ dataset: (e as CustomEvent).detail } as unknown as HTMLAnchorElement));
     tf.querySelectorAll<HTMLAnchorElement>('[data-tf-pick]').forEach((a) => a.addEventListener('click', (e) => {
       if (!a.closest('[data-tk]')?.classList.contains('is-on')) return;   // back ticket: just pulled out
       e.preventDefault(); open(a);

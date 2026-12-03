@@ -30,7 +30,7 @@ const ic: Record<string, string> = {
 <section class:list={['swk', { 'has-intro': intro }]} id="self-wash" data-bg="#1d1815" data-theme="dark" data-swk data-intro={intro ? '1' : undefined}>
   <div class="swk__stage">
     <!-- the file (unchanged) is fetched only when the scene is about half a screen away -->
-    <video class="swk__video" data-src="/media/selfwash-scrub-v1.mp4" poster="/media/selfwash-scrub-v1-poster.webp" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" data-swk-video></video>
+    <video class="swk__video" data-src="/media/selfwash-scrub-v1.mp4" data-src-sm="/media/selfwash-scrub-v1-sm.mp4" poster="/media/selfwash-scrub-v1-poster.webp" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" data-swk-video></video>
     <i class="swk__shade" aria-hidden="true"></i>
 
     <div class="swk__hud">
@@ -146,7 +146,9 @@ const ic: Record<string, string> = {
     const video = root.querySelector<HTMLVideoElement>('[data-swk-video]')!;
     new IntersectionObserver(([e], o) => {
       if (!e.isIntersecting) return; o.disconnect();
-      video.preload = 'auto'; video.src = video.dataset.src!; video.load();
+      video.preload = 'auto';
+      // phones get the 854 px cut (≈ 1.8 MB instead of 4.2 MB, same 0.25 s keyframes for smooth scrubbing)
+      video.src = (matchMedia('(max-width: 900px)').matches && video.dataset.srcSm) || video.dataset.src!; video.load();
     }, { rootMargin: '60% 0px' }).observe(root);
     const names = Array.from(root.querySelectorAll<HTMLElement>('[data-swk-name]'));
     const dots = Array.from(root.querySelectorAll<HTMLElement>('[data-swk-dot]'));

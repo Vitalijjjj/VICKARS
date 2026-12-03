@@ -3,9 +3,12 @@
 const m = '/media/';
 const img = (n: string, sm = false) => `${m}${n}${sm ? '-sm' : ''}.webp`;
 import { dirBlocksCopy } from '@/i18n/directions';
+import { business } from '@/config/business';
 import type { Locale } from '@/i18n/ui';
 interface Props { locale?: Locale }
 const t = dirBlocksCopy[Astro.props.locale ?? 'uk'].journal;
+// no article pages yet: the button asks a master in WhatsApp instead of leading nowhere
+const ask = business.whatsapp ? `https://wa.me/${business.whatsapp}` : '#contacts';
 const meta = [['level-detailing-studio-v2-s2', '2026-06-02'], ['level-detailing-studio-v2-s1', '2026-05-14'], ['level-lounge-showroom-v2-s1', '2026-04-20']];
 const posts = t.posts.map(([title, tag], i) => [meta[i][0], title, tag, meta[i][1]]);
 const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -16,7 +19,7 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
     <div class="dl-journal__l" data-up>
       <h2 class="dl-serif" set:html={t.title} />
       <p class="dl-body">{t.lead}</p>
-      <div class="dl-cta"><a class="dl-pill dl-pill--light" href="#">{t.all}</a><a class="dl-round" href="#" aria-label={t.all} set:html={arrow} /></div>
+      <div class="dl-cta"><a class="dl-pill dl-pill--light" href={ask} target="_blank" rel="noopener">{t.all}</a><a class="dl-round" href={ask} target="_blank" rel="noopener" aria-label={t.all} set:html={arrow} /></div>
     </div>
     <div class="dl-journal__cards">
       {posts.map(([src, t, tag, date], i) => (

@@ -1,9 +1,23 @@
 ---
 /** «Яка програма догляду потрібна вашому авто?» — quiz CTA over floating tiles at depth (moved from home). */
-import { dirBlocksCopy } from '@/i18n/directions';
+import { dirBlocksCopy, quizCopy, type QuizPick } from '@/i18n/directions';
+import { sectionsCopy } from '@/i18n/sections';
+import { business } from '@/config/business';
 import type { Locale } from '@/i18n/ui';
 interface Props { locale?: Locale }
-const t = dirBlocksCopy[Astro.props.locale ?? 'uk'].quiz;
+const locale = Astro.props.locale ?? 'uk';
+const t = dirBlocksCopy[locale].quiz;
+const q = quizCopy[locale];
+// the six possible picks = the hand-wash and studio tickets from the tariffs, so names/times/lists always match
+const sets = sectionsCopy[locale].tariffs.sets;
+const packOf: Record<QuizPick, [keyof typeof sets, number]> = {
+  express: ['wash', 0], premium: ['wash', 1], signature: ['wash', 2], ceramic: ['studio', 0], ppfFront: ['studio', 1], ppfFull: ['studio', 2],
+};
+const picks = Object.fromEntries(Object.entries(packOf).map(([k, [set, i]]) => {
+  const [name, time, list] = sets[set].packs[i];
+  return [k, { set: sets[set].name, name, time, list, why: q.results[k as QuizPick] }];
+}));
+const wa = business.whatsapp ? `https://wa.me/${business.whatsapp}` : null;
 const m = '/media/';
 const img = (n: string, sm = false) => `${m}${n}${sm ? '-sm' : ''}.webp`;
 const floaters: [string, number, number, number, number, number][] = [
@@ -28,9 +42,38 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
       <p class="dl-body">{t.eyebrow}</p>
       <h2 class="dl-serif dl-serif--l" data-up set:html={t.title} />
       <p class="dl-body" data-up>{t.lead}</p>
-      <div class="dl-cta dl-cta--c" data-up><a class="dl-pill dl-pill--dark" href="#">{t.cta}</a><a class="dl-round dl-round--accent" href="#" aria-label={t.cta} set:html={arrow} /></div>
+      <div class="dl-cta dl-cta--c" data-up><a class="dl-pill dl-pill--dark" href="#quiz" data-quiz-open>{t.cta}</a><a class="dl-round dl-round--accent" href="#quiz" data-quiz-open aria-label={t.cta} set:html={arrow} /></div>
     </div>
   </section>
+
+<!-- quiz pop-up: four questions, one answer each, then the recommended ticket → the booking pop-up -->
+<dialog class="qz" aria-label={t.cta} data-qz data-picks={JSON.stringify(picks)} data-step={q.step}>
+  <div class="qz__card">
+    <button class="qz__x" type="button" data-qz-close aria-label={q.close}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    <div class="qz__bar" aria-hidden="true"><i data-qz-bar></i></div>
+    {q.questions.map((qq, n) => (
+      <section class="qz__q" data-qz-q={n} hidden={n !== 0}>
+        <p class="qz__step">{q.step.replace('{n}', String(n + 1)).replace('{total}', String(q.questions.length))}</p>
+        <h3>{qq.q}</h3>
+        <div class="qz__opts">{qq.options.map(([k, label]) => <button type="button" data-qz-a={k}>{label}<span aria-hidden="true">→</span></button>)}</div>
+        {n > 0 && <button class="qz__back" type="button" data-qz-back>← {q.back}</button>}
+      </section>
+    ))}
+    <section class="qz__res" data-qz-res hidden>
+      <p class="qz__step">{q.resultEyebrow}</p>
+      <h3 data-qz-name></h3>
+      <em data-qz-time></em>
+      <p class="qz__why" data-qz-why></p>
+      <ul data-qz-list></ul>
+      <p class="qz__price"><small>{q.price}</small>{q.afterInspection}</p>
+      <div class="qz__cta">
+        <button class="dl-pill dl-pill--accent" type="button" data-qz-book>{q.book}</button>
+        {wa && <a class="dl-pill dl-pill--ghost" href={wa} target="_blank" rel="noopener" data-qz-wa>{q.ask}</a>}
+      </div>
+      <button class="qz__back" type="button" data-qz-restart>↺ {q.restart}</button>
+    </section>
+  </div>
+</dialog>
 
 <style>
   /* ---------------------------------------------------------- 5 quiz */
@@ -44,4 +87,111 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
   @media (max-width: 900px) {
     .dl-quiz__float figure { width: 90px !important; }
   }
+
+  /* ---------------------------------------------------------- quiz pop-up (same glass as the booking pop-up) */
+  .qz { width: min(640px, calc(100% - 24px)); max-width: none; max-height: calc(100dvh - 24px); padding: 0; border: 0; background: none; color: #fff; overflow: visible; }
+  .qz::backdrop { background: rgb(12 10 9 / 0.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .qz[open] { animation: qz-in 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes qz-in { from { opacity: 0; transform: translateY(60px) scale(0.96); } }
+  .qz__card {
+    position: relative; overflow: auto; max-height: calc(100dvh - 24px); padding: 44px 34px 32px; border-radius: 28px;
+    background: linear-gradient(130deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.04) 45%, rgb(255 255 255 / 0.1)), rgb(28 24 21 / 0.78);
+    -webkit-backdrop-filter: blur(30px) saturate(1.5); backdrop-filter: blur(30px) saturate(1.5);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), inset 0 0 0 1px rgb(255 255 255 / 0.16), 0 40px 100px rgb(0 0 0 / 0.5);
+  }
+  .qz__x { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; cursor: pointer; color: #fff; background: rgb(255 255 255 / 0.1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18); }
+  .qz__x svg { width: 18px; height: 18px; }
+  .qz__bar { height: 3px; margin: 0 52px 26px 0; border-radius: 3px; background: rgb(255 255 255 / 0.12); overflow: hidden; }
+  .qz__bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .qz__q[hidden], .qz__res[hidden] { display: none; }
+  .qz__q, .qz__res { display: grid; gap: 14px; animation: qz-step 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes qz-step { from { opacity: 0; transform: translateX(24px); } }
+  .qz__step { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(255 255 255 / 0.6); }
+  .qz h3 { margin: 0 0 6px; font-size: clamp(24px, 4vw, 32px); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; }
+  .qz__opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .qz__opts button {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 64px; padding: 14px 18px; border: 0; border-radius: 18px;
+    font: 500 16px var(--font-sans); text-align: left; color: #fff; cursor: pointer;
+    background: rgb(255 255 255 / 0.08); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); transition: background 0.3s, box-shadow 0.3s, transform 0.3s;
+  }
+  .qz__opts button span { opacity: 0.4; transition: opacity 0.3s, transform 0.3s; }
+  .qz__opts button:hover { background: rgb(255 255 255 / 0.14); }
+  .qz__opts button:hover span { opacity: 1; transform: translateX(3px); }
+  .qz__opts button.is-picked { background: rgb(var(--accent-rgb) / 0.55); box-shadow: inset 0 0 0 1px rgb(255 160 160 / 0.6); }
+  .qz__back { justify-self: start; padding: 6px 0; border: 0; font: 500 14px var(--font-sans); color: rgb(255 255 255 / 0.6); background: none; cursor: pointer; }
+  .qz__back:hover { color: #fff; }
+  .qz__res h3 { margin: 0; font-size: clamp(36px, 7vw, 54px); font-weight: 600; text-transform: uppercase; letter-spacing: -0.05em; line-height: 0.95; }
+  .qz__res em { font-weight: 200; font-size: 17px; opacity: 0.85; margin-top: -6px; }
+  .qz__why { margin: 0; font-size: 16px; line-height: 1.5; color: rgb(255 255 255 / 0.82); }
+  .qz__res ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15px; }
+  .qz__res li::before { content: '✓'; margin-right: 10px; font-weight: 600; color: #ff8a8f; }
+  .qz__price { margin: 4px 0 0; padding-top: 14px; border-top: 1px dashed rgb(255 255 255 / 0.3); font-size: 18px; }
+  .qz__price small { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.6; }
+  .qz__cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .qz :global(.dl-pill--ghost) { color: #fff; background: rgb(255 255 255 / 0.1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22); }
+  @media (max-width: 600px) {
+    .qz__card { padding: 40px 20px 24px; }
+    .qz__opts { grid-template-columns: 1fr; }
+    .qz__cta > * { flex: 1 1 100%; justify-content: center; }
+  }
 </style>
+
+<script>
+  // quiz pop-up: answers → one of six tickets (scoring below) → the booking pop-up with that ticket filled in
+  type Pick = 'express' | 'premium' | 'signature' | 'ceramic' | 'ppfFront' | 'ppfFull';
+  const score = ([need, age, where, time]: string[]): Pick => {
+    if (need === 'wash') return time === 'hours' ? (where === 'city' ? 'premium' : 'express') : 'signature';
+    if (need === 'protect') return age === 'new' ? (time === 'week' ? 'ppfFull' : 'ppfFront') : age === 'mid' ? 'ppfFront' : 'ceramic';
+    if (need === 'refresh') return time === 'hours' ? 'signature' : 'ceramic';
+    return where === 'road' ? 'ppfFront' : where === 'sun' ? 'ceramic' : time === 'hours' ? 'premium' : 'signature';
+  };
+  document.querySelectorAll<HTMLDialogElement>('[data-qz]').forEach((dlg) => {
+    const picks = JSON.parse(dlg.dataset.picks || '{}') as Record<Pick, { set: string; name: string; time: string; list: string[]; why: string }>;
+    const qs = Array.from(dlg.querySelectorAll<HTMLElement>('[data-qz-q]'));
+    const res = dlg.querySelector<HTMLElement>('[data-qz-res]')!;
+    const bar = dlg.querySelector<HTMLElement>('[data-qz-bar]')!;
+    const wa = dlg.querySelector<HTMLAnchorElement>('[data-qz-wa]');
+    const waBase = wa?.href.split('?')[0];
+    let answers: string[] = [];
+    let current: Pick = 'premium';
+    const show = (n: number) => {
+      qs.forEach((q, i) => (q.hidden = i !== n));
+      res.hidden = n < qs.length;
+      bar.style.width = `${(Math.min(n, qs.length) / qs.length) * 100}%`;
+      if (n >= qs.length) {
+        current = score(answers);
+        const p = picks[current];
+        dlg.querySelector('[data-qz-name]')!.textContent = p.name;
+        dlg.querySelector('[data-qz-time]')!.textContent = `${p.set} · ${p.time}`;
+        dlg.querySelector('[data-qz-why]')!.textContent = p.why;
+        dlg.querySelector('[data-qz-list]')!.innerHTML = p.list.map((x) => `<li>${x}</li>`).join('');
+        if (wa && waBase) wa.href = `${waBase}?text=${encodeURIComponent(`VIK Cars — ${p.set} · ${p.name}`)}`;
+      }
+    };
+    const reset = () => { answers = []; qs.forEach((q) => q.querySelectorAll('.is-picked').forEach((b) => b.classList.remove('is-picked'))); show(0); };
+    // any «quiz» button or #quiz link on this page opens it; arriving with #quiz (footer links from other pages) too
+    const openQuiz = () => { reset(); if (!dlg.open) dlg.showModal(); };
+    document.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-quiz-open], a[href="#quiz"]');
+      if (!a) return; e.preventDefault(); openQuiz();
+    });
+    if (location.hash === '#quiz') setTimeout(openQuiz, 600);
+    qs.forEach((q, n) => {
+      q.querySelectorAll<HTMLButtonElement>('[data-qz-a]').forEach((b) => b.addEventListener('click', () => {
+        q.querySelectorAll('.is-picked').forEach((x) => x.classList.remove('is-picked'));
+        b.classList.add('is-picked');
+        answers[n] = b.dataset.qzA!;
+        setTimeout(() => show(n + 1), 220);   // a beat to see the pick light up
+      }));
+      q.querySelector('[data-qz-back]')?.addEventListener('click', () => show(n - 1));
+    });
+    dlg.querySelector('[data-qz-restart]')!.addEventListener('click', reset);
+    dlg.querySelector('[data-qz-close]')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.querySelector('[data-qz-book]')!.addEventListener('click', () => {
+      const p = picks[current];
+      dlg.close();
+      document.dispatchEvent(new CustomEvent('vik:book', { detail: { tfPick: `${p.set} · ${p.name}`, time: p.time, list: p.list.join('|') } }));
+    });
+  });
+</script>

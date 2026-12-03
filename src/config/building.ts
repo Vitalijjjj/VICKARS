@@ -32,7 +32,7 @@ export const DEPTH_SRC_MOBILE = { sky: '/media/depth-sky-mobile-v5-1.webp', scen
  */
 export const MOBILE_PLATE = {
   src: '/media/vikcars-plate-mobile-v5.webp',
-  video: '/media/vikcars-intro-mobile-v5.mp4',
+  video: '/media/vikcars-intro-mobile-v5-sm.mp4',   // 720×1280 crf 24 (≈ 580 KB); full 1080×1920 master: materials/approved/v5/mobile/
   media: '(max-aspect-ratio: 1/1)',
   x0: 249, y0: 480, w: 1152, h: 2048,
 } as const;

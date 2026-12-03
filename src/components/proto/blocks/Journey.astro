@@ -21,7 +21,7 @@ const icons: Record<string, string> = {
     <div class="dl-journey__stage">
       <div class="dl-journey__media" aria-hidden="true">
         <!-- Kling 3.0 from the branded still (materials/working/journey-video), played forward + reversed = seamless 10 s loop -->
-        <video class="dl-journey__bg" src="/media/journey-wash-v1.mp4" poster="/media/journey-wash-v1-poster.webp" muted loop playsinline preload="metadata" disablepictureinpicture data-journey-bg></video>
+        <video class="dl-journey__bg" poster="/media/journey-wash-v1-poster.webp" muted loop playsinline preload="metadata" disablepictureinpicture data-journey-bg><source src="/media/journey-wash-v1-sm.mp4" type="video/mp4" media="(max-width: 900px)" /><source src="/media/journey-wash-v1.mp4" type="video/mp4" /></video>
       </div>
       <div class="dl-journey__in">
         <div class="dl-journey__head">

@@ -68,7 +68,7 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
     <div class="dl-garage__mid">
       <h2 class="dl-display dl-display--m" data-lines><span class="ln"><span set:html={c.garage.title} /></span></h2>
       <p class="dl-lead dl-lead--c" data-up>{c.garage.lead}</p>
-      <div class="dl-cta dl-cta--c" data-up><a class="dl-pill" href="#">{c.garage.portfolio}</a><a class="dl-round dl-round--ghost" href="#" aria-label="Instagram" set:html={'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14L14 6M7 6h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'} /></div>
+      <div class="dl-cta dl-cta--c" data-up><a class="dl-pill" href="#cases">{c.garage.portfolio}</a>{business.instagram && <a class="dl-round dl-round--ghost" href={business.instagram} target="_blank" rel="noopener" aria-label="Instagram" set:html={'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14L14 6M7 6h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'} />}</div>
     </div>
     <!-- curved «wagon» carousel: cards turn to face the centre like a concave wall; the top/bottom arcs cut the strip -->
     <div class="dl-marquee" aria-hidden="true" data-curve><div class="dl-marquee__track">{[...rowA, ...rowA].map((s) => <figure><img src={img(s, true)} alt="" loading="lazy" /></figure>)}</div></div>

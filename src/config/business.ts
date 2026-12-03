@@ -16,6 +16,9 @@ export const business = {
   instagram: null as string | null,
   /** WhatsApp chat (wa.me, digits only). ASSUMPTION: the same number as `phone` — confirm with the client. */
   whatsapp: '35799571407' as string | null,
+  /** Telegram / Viber by phone number (same ASSUMPTION) — replace with the client's handles when they send them */
+  telegram: 'https://t.me/+35799571407' as string | null,
+  viber: 'viber://chat?number=%2B35799571407' as string | null,
 
   /** prices per service (EUR) — null shows "price on request / soon" */
   prices: {

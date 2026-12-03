@@ -18,7 +18,7 @@ const { cases, isNew = true, locale = 'uk' } = Astro.props;
 const t = dirBlocksCopy[locale].cases;
 ---
 
-<section class="cs dl-sec" data-bg="#f6e4d6" data-theme="light" data-cs>
+<section class="cs dl-sec" id="cases" data-bg="#f6e4d6" data-theme="light" data-cs>
   {isNew && <span class="pt-new">Новий блок · Кейси до/після</span>}
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
     <filter id="grime"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="4" /><feColorMatrix values="0 0 0 0 0.33  0 0 0 0 0.27  0 0 0 0 0.2  0 0 0 0.95 0" /><feComposite in2="SourceGraphic" operator="in" /><feBlend in="SourceGraphic" mode="multiply" /></filter>
@@ -45,6 +45,7 @@ const t = dirBlocksCopy[locale].cases;
           <!-- real project: the film plays while it is on screen (muted loop), photos scroll sideways under it -->
           <div class="cs__film">
             <video muted loop playsinline preload="none" poster={c.film.poster} disablepictureinpicture aria-label={`${c.name} — ${t.film}`} data-cs-video>
+              {c.film.mp4Sm && <source src={c.film.mp4Sm} type="video/mp4" media="(max-width: 900px)" />}
               {c.film.webm && <source src={c.film.webm} type="video/webm" />}
               <source src={c.film.mp4} type="video/mp4" />
             </video>
