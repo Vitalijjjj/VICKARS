@@ -1,6 +1,6 @@
 # VIK Cars — website
 
-Astro + GSAP (ScrollTrigger). Languages: UA (default, `/`), RU (`/ru/`), EL (`/el/`).
+Astro + GSAP (ScrollTrigger). Languages: UA (default, `/`), RU (`/ru/`), EL (`/el/`), EN (`/en/`).
 
 ```bash
 npm install
@@ -68,7 +68,8 @@ hovered/selected (`.cinema.is-xray`). Sources and the alternative wireframe vari
 src/
   config/site.ts        site map: home sections, nav groups, future pages ('live' | 'planned')
   config/building.ts    render geometry (v3): building box, markers, level zones, zoom focus, DETAILING (= roof width), depth
-  i18n/ui.ts            UA / RU / EL dictionaries (RU, EL: review with a native speaker)
+  i18n/ui.ts            UA / RU / EL / EN UI dictionaries (RU, EL, EN: review with a native speaker)
+  i18n/sections.ts      home-block copy · i18n/directions.ts — level pages, cases, quiz
   layouts/BaseLayout.astro
   components/header/LiquidGlassHeader.astro   floating glass capsule, dropdown, mobile sheet
   components/home/HomePage.astro              page composition (future sections go here)
@@ -132,6 +133,14 @@ Cross-document view transitions (`@view-transition` in `global.css`) carry `leve
 and `level-title` (marker label → h1); the header keeps `site-header` so it never flickers. Browsers without them
 get a plain navigation from an already full-screen interior; reduced motion navigates directly. Back/forward
 cache: `pageshow` restores the building exactly as it was.
+
+### Languages
+UA is the source; RU, EL and EN are working translations (review with a native speaker before launch). Adding a
+language = add it to `locales` in `i18n/ui.ts`, then TypeScript lists every dictionary that needs it (`ui.ts`,
+`sections.ts`, `directions.ts`, `business.city`, the tilt hint in `CinemaStage.astro`), plus `src/pages/<lang>/`
+(index + levels). Footer language links point to the same page in every language. The old RU/EL-only pieces
+(`LevelPage`, `HomeSections`, `SiteFooter`, `i18n/home.ts`, `i18n/levels.ts`) were removed on 2026-12-03 — every page
+runs the new design; see git history if needed.
 
 ### Cases: real projects
 `blocks/Cases.astro` shows two kinds of case: before/after (`image`, the «before» is still a filter mock-up) and a real

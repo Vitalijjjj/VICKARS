@@ -1,13 +1,13 @@
 /**
- * UI dictionaries. RU and EL are working translations — review with a native speaker before launch.
+ * UI dictionaries. RU, EL and EN are working translations — review with a native speaker before launch.
  */
-export const locales = ['uk', 'ru', 'el'] as const;
+export const locales = ['uk', 'ru', 'el', 'en'] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = 'uk';
 
 /** Label shown in the language switcher (brief requires UA / RU / EL). */
-export const localeLabel: Record<Locale, string> = { uk: 'UA', ru: 'RU', el: 'EL' };
-export const localeName: Record<Locale, string> = { uk: 'Українська', ru: 'Русский', el: 'Ελληνικά' };
+export const localeLabel: Record<Locale, string> = { uk: 'UA', ru: 'RU', el: 'EL', en: 'EN' };
+export const localeName: Record<Locale, string> = { uk: 'Українська', ru: 'Русский', el: 'Ελληνικά', en: 'English' };
 
 const uk = {
   'meta.title': 'VIK Cars — преміум-мийка та детейлінг у Лімасолі',
@@ -129,6 +129,45 @@ export const ui: Record<Locale, Record<UIKey, string>> = {
     'level.down1.text': 'Detailing, PPF, κεραμική, tuning',
     'level.up1.short': 'Lounge',
     'level.ground.short': 'Πλύσιμο',
+    'level.down1.short': 'Detailing',
+  },
+  en: {
+    'meta.title': 'VIK Cars — premium hand wash and detailing in Limassol',
+    'meta.description': 'VIK Cars — premium hand wash, detailing, PPF, ceramic coating, tinting and tuning, with a lounge while you wait. Limassol, Cyprus.',
+    'nav.label': 'Main navigation',
+    'nav.complex': 'Complex',
+    'nav.services': 'Services',
+    'nav.selfWash': 'Self-service wash',
+    'nav.process': 'How it works',
+    'nav.clients': 'Our clients',
+    'nav.pricing': 'Prices',
+    'nav.benefits': 'Why VIK',
+    'nav.reviews': 'Reviews',
+    'nav.contacts': 'Contacts',
+    'nav.more': 'More',
+    'nav.menu': 'Menu',
+    'nav.close': 'Close',
+    'nav.home': 'VIK Cars — home',
+    'nav.language': 'Site language',
+    'nav.group.space': 'Space',
+    'nav.group.service': 'Service',
+    'nav.group.trust': 'Trust',
+    'nav.group.contact': 'Contact',
+    'cta.book': 'Book',
+    'state.soon': 'Soon',
+    'hero.label': 'VIK Cars — intro',
+    'hero.alt': 'VIK Cars — the facade of the complex',
+    'hero.caption': 'Detailing centre · Limassol',
+    'hero.scroll': 'Scroll to explore',
+    'levels.title': 'Levels of the complex',
+    'levels.hint': 'Choose a level',
+    'levels.open': 'Direction page',
+    'levels.close': 'Close preview',
+    'level.up1.text': 'Lounge and showroom',
+    'level.ground.text': 'Premium hand wash',
+    'level.down1.text': 'Detailing, PPF, ceramic, tuning',
+    'level.up1.short': 'Lounge',
+    'level.ground.short': 'Wash',
     'level.down1.short': 'Detailing',
   },
 };

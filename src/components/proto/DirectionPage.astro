@@ -80,7 +80,7 @@ const steps = t.steps.map(([a, b], i) => [a, b, d.stepImages[i]] as [string, str
 const benefits = t.benefits.map(([a, b], i) => [a, b, d.icons[i]] as [string, string, string]);
 ---
 
-<BaseLayout locale={locale} path={`/levels/${slug}/`} title={`${t.title} — ${tb.titleSuffix}`} footer={false} preload={d.image}>
+<BaseLayout locale={locale} path={`/levels/${slug}/`} title={`${t.title} — ${tb.titleSuffix}`} preload={d.image}>
   <div class="dl" data-pt style="background:#1d1815">
     <Ambience />
     <DirHero code={d.code} title={t.title} lead={t.lead} image={d.image} video={d.video} facts={t.facts} cta={tb.book} />

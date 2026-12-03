@@ -15,7 +15,7 @@ const { locale } = Astro.props;
 ---
 
 <!-- every locale runs the new design; the glass footer lives inside DeltaSections, so no site footer here -->
-<BaseLayout locale={locale} path="/" footer={false} preload={STILL}>
+<BaseLayout locale={locale} path="/" preload={STILL}>
   <CinemaStage locale={locale} />
   <DeltaSections locale={locale} />
 </BaseLayout>

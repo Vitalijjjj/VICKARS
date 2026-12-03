@@ -4,7 +4,7 @@ import type { Locale } from './ui';
  * Copy of the direction (level) pages in the new design — components/proto/DirectionPage.astro and the blocks it
  * uses (DirHero, Cases, DirProcess, Journey, Story, Protect, Quiz, Journal, GlassFooter). Images, codes and block
  * flags stay in DirectionPage; the arrays here line up with it by index. UA is the source (a DRAFT for the client);
- * RU and EL are working translations — review with a native speaker before launch.
+ * RU, EL and EN are working translations — review with a native speaker before launch.
  * Paths are locale-relative (DirectionPage / the blocks run them through localePath).
  */
 export type DirSlug = 'car-wash' | 'detailing-studio' | 'lounge-showroom' | 'self-wash';
@@ -358,8 +358,115 @@ const elBlocks: DirBlocksCopy = {
   },
 };
 
-export const dirCopy: Record<Locale, Record<DirSlug, DirCopy>> = { uk: ukDirs, ru: ruDirs, el: elDirs };
-export const dirBlocksCopy: Record<Locale, DirBlocksCopy> = { uk: ukBlocks, ru: ruBlocks, el: elBlocks };
+const enDirs: Record<DirSlug, DirCopy> = {
+  'car-wash': {
+    title: 'Hand wash',
+    lead: 'Six premium hand-wash bays. Foam, microfibre and no automatic brushes — from inspection to hand-over.',
+    facts: [['6', 'bays'], ['≈ 60', 'min per car'], ['0', 'brushes'], ['+01', 'lounge upstairs']],
+    cases: [
+      { name: 'Porsche 911 · ceramic', service: 'Wash + ceramic', time: '1 day', note: 'Two-phase wash, decontamination, one-step polish and one layer of ceramic.' },
+      { name: 'Range Rover · Signature', service: 'Signature hand wash', time: '3 h', note: 'Tar and iron removal, deep interior clean, protective sealant.' },
+      { name: 'Mercedes S · Premium', service: 'Premium hand wash', time: '90 min', note: 'Body, wheels and arches, interior, glass inside and out, quick wax.' },
+    ],
+    steps: [
+      ['Inspection and photos', 'We meet you, record the car’s condition and send the photos to your messenger.'],
+      ['Active foam', 'We soften the dirt without contact — no scratches from sand.'],
+      ['Hand wash', 'Two-bucket method and separate microfibre for every zone.'],
+      ['Drying', 'Warm air and microfibre towels — no spots.'],
+      ['Check and hand-over', 'The technician runs the checklist and hands you the keys in the lounge.'],
+    ],
+    benefits: [
+      ['Before and after photos', 'We record the car at check-in and after the wash.'], ['No brushes', 'Only hands, foam and microfibre — the paint stays intact.'],
+      ['Your own time', 'Booked by the hour, no queue in the street.'], ['Lounge', 'Coffee and Wi-Fi upstairs while we wash the car.'],
+      ['Checklist', 'The technician signs every hand-over.'], ['Fair price', 'The price after inspection — no extras along the way.'],
+    ],
+  },
+  'detailing-studio': {
+    title: 'Detailing studio',
+    lead: 'An underground floor for PPF, ceramic, tint and tuning. A clean zone with controlled light; the car comes down by lift.',
+    facts: [['PPF', 'film'], ['9H', 'ceramic'], ['1–4', 'days'], ['10', 'years warranty']],
+    cases: [
+      { name: 'Porsche 911 · PPF Full', service: 'Full PPF wrap', time: '4 days', note: 'Badges removed, self-healing film over the whole body, edges wrapped.' },
+      { name: 'BMW M5 · ceramic', service: 'Polish + ceramic', time: '2 days', note: 'Two-step polish, panel wipe, two layers of ceramic, wheels and glass.' },
+      { name: 'Range Rover · tint', service: 'Tint + headlight PPF', time: '1 day', note: 'Heat-rejecting film on the rear windows and headlight protection.' },
+    ],
+    steps: [
+      ['Inspection and measuring', 'We check the paint under light, measure its thickness and agree the plan.'],
+      ['Decontamination', 'Clay, iron and tar removers — the surface back to zero.'],
+      ['Polishing', 'We remove holograms and fine scratches before protecting.'],
+      ['Protection', 'PPF, ceramic or tint — in a dust-free clean zone.'],
+      ['Check and hand-over', 'Checked under different lights, warranty card, care instructions.'],
+    ],
+    benefits: [
+      ['Clean zone', 'A separate floor with no dust or drafts — the film goes on without specks.'], ['Warranty', 'Up to 10 years on PPF and a ceramic maintenance schedule.'],
+      ['Light', 'Inspection lighting shows every flaw before and after.'], ['Report', 'Photos of every stage in your messenger.'],
+      ['Lift', 'The car goes down to −01 without extra miles.'], ['Lounge', 'Wait upstairs or pick the car up later.'],
+    ],
+  },
+  'lounge-showroom': {
+    title: 'Lounge & showroom',
+    lead: 'While the car is in work — coffee, quiet and a view of the hills. The showroom is here too, with advice on detailing and films.',
+    facts: [['360°', 'panorama'], ['Wi-Fi', 'work area'], ['24', 'kinds of coffee and tea'], ['4', 'seats in the meeting room']],
+    steps: [
+      ['Hand over the keys', 'Check-in at 00 takes a few minutes — with photos and a checklist.'],
+      ['Go upstairs', 'Lift or stairs — and you’re in the lounge at +01.'],
+      ['Relax', 'Coffee, a desk or the meeting room — as you like.'],
+      ['Follow the work', 'Photos of every stage arrive in your messenger.'],
+      ['Collect the car', 'The technician brings the keys and shows the result.'],
+    ],
+    benefits: [
+      ['Not in the street', 'No stools next to the wash — you wait with a view of the hills.'], ['Work area', 'Quiet, Wi-Fi and chargers, so no time is lost.'],
+      ['Meeting room', 'Hold a meeting while the car is being washed.'], ['Advice', 'Choose film and ceramic right in the showroom.'],
+      ['Presentations', 'Private car viewings and evenings for clients.'], ['Online report', 'Photos of the process — on your phone.'],
+    ],
+  },
+  'self-wash': {
+    title: 'Self-service wash',
+    lead: 'Professional products and equipment — you’re in control. No booking, pay by card right at the bay.',
+    facts: [['4', 'programmes'], ['€ —', 'per minute'], ['0', 'bookings'], ['NFC', 'card payment']],
+    steps: [
+      ['Drive into a bay', 'A free bay is visible from the road — no booking, no queue.'],
+      ['Pay', 'By card or phone at the bay terminal.'],
+      ['Choose a programme', 'Foam, water, wax or osmosis — switch any time.'],
+      ['Wash', 'The timer counts only while a programme runs.'],
+      ['Finish', 'Osmosis rinse without spots — and you’re off.'],
+    ],
+    benefits: [
+      ['No booking', 'Come whenever it suits you.'], ['Pro products', 'The same as in the hand wash.'],
+      ['Fair minutes', 'You pay only while a programme runs.'], ['Osmosis', 'A final rinse without spots.'],
+      ['Card', 'Pay at the bay — no tokens.'], ['Help nearby', 'A hand-wash technician will help if needed.'],
+    ],
+  },
+};
+
+const enBlocks: DirBlocksCopy = {
+  titleSuffix: 'VIK Cars, Limassol',
+  book: 'Book', pickPack: 'Choose a package',
+  cases: { title: 'Cases', before: 'Before', after: 'After', compare: 'Compare before and after', service: 'Service', time: 'Time', done: 'What we did', draft: '“Before” is a filter mock-up — real before/after photos will be shot for every case', film: 'Project film', photos: 'Project photos', prev: 'Previous photos', next: 'Next photos', projectDraft: 'scope of work to be confirmed with the client' },
+  process: '<small>How</small> we work',
+  directions: { title: 'Four directions<br />of one service', lead: 'The building works like a route: the car drives into the wash, goes down to the studio if needed, and you go up to the lounge. Every floor has its own team, its own light and its own quality standard — and one entrance for you.', more: 'Learn more' },
+  journey: { title: '<small>Your</small> car’s journey', stations: [
+    ['Inspection', 'We meet you, inspect and photograph the car'], ['Wash', 'Hand wash in one of 6 bays'],
+    ['Lounge', 'While the car is washed — you’re upstairs in the lounge'], ['Hand-over', 'The technician checks the car and hands it to you'],
+  ] },
+  story: { lines: ['First in Cyprus,', 'detailing <small>that</small> gives you', 'time'], cta: 'How a visit goes', lead: 'Hand wash, detailing studio and lounge — in one building. While you relax upstairs, your car goes from inspection to hand-over.' },
+  protect: { eyebrow: 'PPF · ceramic · tint', lines: ['Protection <small>from</small>', 'the Cyprus sun,', '<small>salt and</small> dust'], cta: 'Choose protection' },
+  quiz: { eyebrow: 'VIK quiz', title: 'Which care programme<br />does your car need?', lead: 'From a wash to PPF — four questions, thirty seconds and a ready recommendation.', cta: 'Take the quiz' },
+  journal: { title: 'VIK<br />journal', lead: 'Care tips, car stories and news from the complex', all: 'Ask a technician', posts: [
+    ['How to get through a Cyprus summer without faded paint', 'Tips'], ['PPF or ceramic: what to choose for a new car', 'Detailing'], ['VIK Cars opens in Limassol', 'News'],
+  ] },
+  footer: {
+    tagline: 'Premium wash<br />and detailing',
+    cols: [
+      ['Directions', [['00 · Hand wash', '/levels/car-wash/'], ['−01 · Detailing', '/levels/detailing-studio/'], ['+01 · Lounge', '/levels/lounge-showroom/'], ['Self-service', '/levels/self-wash/']]],
+      ['Service', [['Prices', '#pricing'], ['Reviews', '#reviews'], ['How to find us', '#contacts']]],
+    ],
+    phone: 'Phone', hours: 'Hours', daily: 'Daily', address: 'Address', addressValue: 'Limassol · directions ↗',
+  },
+};
+
+export const dirCopy: Record<Locale, Record<DirSlug, DirCopy>> = { uk: ukDirs, ru: ruDirs, el: elDirs, en: enDirs };
+export const dirBlocksCopy: Record<Locale, DirBlocksCopy> = { uk: ukBlocks, ru: ruBlocks, el: elBlocks, en: enBlocks };
 
 /** Real projects shown in the cases block (media: config/cases.ts). What was done is read off the photos — a DRAFT
  *  until the client confirms it. */
@@ -367,6 +474,7 @@ export const caseProjects: Record<Locale, { urus: { name: string; service: strin
   uk: { urus: { name: 'Lamborghini Urus', service: 'Плівка, карбон, тюнінг', time: '—', note: 'Графітова сатинова плівка, карбоновий капот і обвіс, помаранчеві акценти на решітках, сплітері й дифузорі, чорні диски.' } },
   ru: { urus: { name: 'Lamborghini Urus', service: 'Плёнка, карбон, тюнинг', time: '—', note: 'Графитовая сатиновая плёнка, карбоновый капот и обвес, оранжевые акценты на решётках, сплиттере и диффузоре, чёрные диски.' } },
   el: { urus: { name: 'Lamborghini Urus', service: 'Μεμβράνη, carbon, tuning', time: '—', note: 'Σατινέ μεμβράνη γραφίτη, καπό και body kit από carbon, πορτοκαλί λεπτομέρειες στις γρίλιες, το splitter και τον διαχύτη, μαύρες ζάντες.' } },
+  en: { urus: { name: 'Lamborghini Urus', service: 'Film, carbon, tuning', time: '—', note: 'Graphite satin wrap, carbon bonnet and body kit, orange accents on the grilles, splitter and diffuser, black wheels.' } },
 };
 
 /** Quiz pop-up (blocks/Quiz.astro): four questions → one package from the tariffs (sections.ts → tariffs.sets).
@@ -433,4 +541,22 @@ const quizEl: QuizCopy = {
     ppfFull: 'Πλήρης επένδυση PPF — για καινούργιο αυτοκίνητο, ώστε το χρώμα να μείνει εργοστασιακό για χρόνια.',
   },
 };
-export const quizCopy: Record<Locale, QuizCopy> = { uk: quizUk, ru: quizRu, el: quizEl };
+const quizEn: QuizCopy = {
+  step: 'Question {n} of {total}', back: 'Back', restart: 'Start again', close: 'Close',
+  questions: [
+    { q: 'What does your car need?', options: [['wash', 'A proper wash'], ['protect', 'Protect the body'], ['refresh', 'Bring back the shine'], ['unsure', 'Not sure — advise me']] },
+    { q: 'How old is the car?', options: [['new', 'New, under a year'], ['mid', '1–4 years'], ['old', 'Over 4 years']] },
+    { q: 'Where does it spend most of its time?', options: [['city', 'City and parking'], ['road', 'Highway, sand, gravel'], ['sun', 'Outside in the sun']] },
+    { q: 'How long can the car stay with us?', options: [['hours', 'A few hours'], ['days', '1–2 days'], ['week', 'As long as it takes']] },
+  ],
+  resultEyebrow: 'Your programme', price: 'Price', afterInspection: 'after inspection', book: 'Book this package', ask: 'Ask on WhatsApp',
+  results: {
+    express: 'A quick hand wash between trips — a clean car and you’re back on the road within the hour.',
+    premium: 'A wash with interior and glass — just right for a city car that spends a lot of time parked.',
+    signature: 'A deep clean of body and interior with a protective sealant — for a car that hasn’t seen a wash in a while.',
+    ceramic: 'Polishing and ceramic bring back the shine and protect the paint from the Cyprus sun and salt.',
+    ppfFront: 'Film on the bonnet, bumper, lights and mirrors — the parts that catch sand and stones on the highway first.',
+    ppfFull: 'A full PPF wrap — for a new car, so the paint stays factory-fresh for years.',
+  },
+};
+export const quizCopy: Record<Locale, QuizCopy> = { uk: quizUk, ru: quizRu, el: quizEl, en: quizEn };

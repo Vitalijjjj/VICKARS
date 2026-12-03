@@ -1,0 +1,12 @@
+---
+/** EN direction pages in the new design (copy in i18n/directions.ts). */
+import DirectionPage, { type DirSlug } from '@/components/proto/DirectionPage.astro';
+import { levels } from '@/config/building';
+
+export function getStaticPaths() {
+  return levels.map((l) => ({ params: { slug: l.slug } }));
+}
+const { slug } = Astro.params;
+---
+
+<DirectionPage slug={slug as DirSlug} locale="en" />

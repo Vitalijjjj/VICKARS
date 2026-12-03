@@ -26,7 +26,7 @@ import { dirCopy, caseProjects } from '@/i18n/directions';
 import { urusMedia } from '@/config/cases';
 import BottomNav from './blocks/BottomNav.astro';
 import { sectionsCopy } from '@/i18n/sections';
-import type { Locale } from '@/i18n/ui';
+import { locales, localeLabel, localePath, type Locale } from '@/i18n/ui';
 
 interface Props { locale?: Locale }
 const { locale = 'uk' } = Astro.props;
@@ -103,7 +103,7 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
         <small>{c.footer.hours}</small><span>{c.footer.daily} {business.hours}</span>
         <small>{c.footer.address}</small><a href={business.mapsUrl ?? '#'} target="_blank" rel="noopener">{c.footer.addressValue}</a>
       </div>
-      <div class="dl-glass__bar"><span>© 2026 VIK Cars</span><span>UA · RU · EL</span></div>
+      <div class="dl-glass__bar"><span>© 2026 VIK Cars</span><span class="dl-langs">{locales.map((l, i) => <>{i > 0 && ' · '}<a href={localePath(l, '/')} hreflang={l} aria-current={l === locale ? 'true' : undefined}>{localeLabel[l]}</a></>)}</span></div>
     </footer>
   </section>
 </div>
@@ -195,6 +195,8 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
   .dl-glass__contact small:first-child { margin-top: 0; }
   .dl-glass__contact a, .dl-glass__contact span { font-size: 22px; letter-spacing: -0.02em; }
   .dl-glass__bar { grid-column: 1 / -1; display: flex; justify-content: space-between; padding-top: 18px; border-top: 1px solid rgb(255 255 255 / 0.16); font-size: 12px; color: rgb(255 255 255 / 0.6); }
+  .dl-langs a { color: inherit; transition: color 0.3s; }
+  .dl-langs a:hover, .dl-langs a[aria-current] { color: #fff; }
 
   :global(html.js) .dl [data-up] { opacity: 0; }
 

@@ -1,7 +1,6 @@
 ---
 import '@/styles/global.css';
 import LiquidGlassHeader from '@/components/header/LiquidGlassHeader.astro';
-import SiteFooter from '@/components/SiteFooter.astro';
 import { locales, localePath, useTranslations, type Locale } from '@/i18n/ui';
 import { srcset } from '@/lib/img';
 import interCyr from '@fontsource-variable/inter-tight/files/inter-tight-cyrillic-wght-normal.woff2?url';
@@ -11,13 +10,12 @@ interface Props {
   path?: string;     // locale-relative path of this page, for hreflang + switcher
   title?: string;    // defaults to the site title
   preload?: string;  // hero image to preload
-  footer?: boolean;  // render the site footer (default true)
   noindex?: boolean;
 }
 
-const { locale, path = '/', title, preload, footer = true, noindex = false } = Astro.props;
+const { locale, path = '/', title, preload, noindex = false } = Astro.props;
 const t = useTranslations(locale);
-const htmlLang = { uk: 'uk', ru: 'ru', el: 'el' }[locale];
+const htmlLang = { uk: 'uk', ru: 'ru', el: 'el', en: 'en' }[locale];
 ---
 
 <!doctype html>
@@ -41,6 +39,5 @@ const htmlLang = { uk: 'uk', ru: 'ru', el: 'el' }[locale];
     <main id="main">
       <slot />
     </main>
-    {footer && <SiteFooter locale={locale} path={path} />}
   </body>
 </html>

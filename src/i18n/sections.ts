@@ -361,4 +361,106 @@ const el: SectionsCopy = {
   },
 };
 
-export const sectionsCopy: Record<Locale, SectionsCopy> = { uk, ru, el };
+const en: SectionsCopy = {
+  selfWash: {
+    progs: [
+      ['Foam', 'Active foam softens the dirt without touching the paint'],
+      ['Water', 'High pressure rinses it all away with the foam'],
+      ['Wax', 'Gloss and a thin protective film'],
+      ['Osmosis', 'Pure water — dries without spots'],
+    ],
+    time: 'Time at the bay', bill: 'To pay', dock: 'Self-service programmes',
+    note: 'minutes count only while a programme runs', draft: 'rate to be confirmed',
+    welcome: 'Welcome to VIK Cars',
+    end: ['5 minutes <small>and you’re</small>', 'on the road'],
+    cta: 'How it works',
+  },
+  garage: {
+    title: 'Garage <small>by</small> VIK',
+    lead: 'Supercars, classics and everyday cars — with the same level of care. Before-and-after work with the details of every project: film, ceramic, tint, tuning.',
+    portfolio: 'Portfolio',
+  },
+  tariffs: {
+    title: 'Pull <small>your</small> ticket',
+    sets: {
+      wash: { name: 'Hand wash', packs: [
+        ['Express', '≈ 40 min', ['Two-phase body wash', 'Wheels and arches', 'Microfibre drying']],
+        ['Premium', '≈ 90 min', ['Everything in Express', 'Interior: vacuum and trim', 'Glass inside and out', 'Quick wax']],
+        ['Signature', '≈ 3 h', ['Everything in Premium', 'Deep interior clean', 'Tar and iron removal', 'Protective sealant']],
+      ] },
+      studio: { name: 'Detailing', packs: [
+        ['Ceramic', 'from 1 day', ['Prep and polishing', 'Ceramic, 1 layer', '1-year warranty']],
+        ['PPF Front', 'from 2 days', ['Bonnet, bumper, lights, mirrors', 'Self-healing film', '5-year warranty']],
+        ['PPF Full', 'from 4 days', ['Full-body wrap', 'Matte or gloss', '10-year warranty']],
+      ] },
+      lounge: { name: 'Lounge', packs: [
+        ['Guest', 'while we work', ['Coffee, tea and water', 'Wi-Fi and chargers', 'Progress photos to your messenger']],
+        ['Work visit', 'up to 3 h', ['Quiet work area', 'Meeting room for 4', 'Unlimited coffee']],
+        ['Presentation', 'by arrangement', ['Car in the showroom', 'Lighting and photo zone', 'Private evening']],
+      ] },
+      self: { name: 'Self-service', packs: [
+        ['Start', '5 min', ['Foam + water', 'Card payment at the bay']],
+        ['Full cycle', '10 min', ['Foam, water, wax, osmosis', 'Dries without spots']],
+        ['Pass', '10 visits', ['Discount on minutes', 'Weekend priority']],
+      ] },
+    },
+    hot: 'Most popular', price: 'Price', afterInspection: 'after inspection', pick: 'Choose',
+    hint: 'Tap a ticket to pull it out', call: 'or call', draft: 'prices will be added once the client sends them',
+    close: 'Close', ticket: 'Your ticket', formTitle: 'Book an inspection',
+    formLead: 'Leave your number — we’ll call back within 15 minutes and find a time that suits you.',
+    name: 'Name', phone: 'Phone', send: 'Book', or: 'or',
+    thanks: 'Thank you!', thanksText: 'We’ll call you shortly to confirm the time.', done: 'Done',
+  },
+  benefits: {
+    t1: 'What', t2: 'you get',
+    lead: 'The VIK standard — the same for every car, whatever the service and the bill.',
+    cta: 'Leave a request',
+    items: [
+      ['Photo check-in', 'We record the car’s condition before work and send the photos to your messenger.', 'cam'],
+      ['A lounge, not a stool', 'Coffee, Wi-Fi and quiet on the first floor while we work on your car.', 'cup'],
+      ['One person in charge', 'One technician takes your car from check-in to hand-over and signs the checklist.', 'user'],
+      ['No queue', 'Six bays and booked slots — you arrive in your own window.', 'clock'],
+      ['Fair price after inspection', 'We name the price before work starts and don’t change it along the way.', 'tag'],
+      ['Protection warranty', 'PPF and ceramic come with a warranty card and a care schedule.', 'shield'],
+    ],
+  },
+  reviews: {
+    label: 'Google reviews', count: '6 reviews', write: 'Write a review',
+    prevAria: 'Previous reviews', nextAria: 'Next reviews',
+    guides: ['Local Guide · 34 reviews', '12 reviews', 'Local Guide · 58 reviews', '7 reviews', 'Local Guide · 21 reviews', '19 reviews'],
+    when: ['2 weeks ago', 'a month ago', 'a month ago', '2 months ago', '2 months ago', '3 months ago'],
+    owner: 'Response from the owner', helpful: 'Helpful', share: 'Share', dot: 'Review',
+    draft: 'Sample layout — real Google reviews will be pulled in before launch',
+  },
+  contacts: {
+    eyebrow: 'Limassol · Cyprus', title: '<small>Find</small> us on the map',
+    address: 'Address', addressValue: 'Limassol, Cyprus', addressDraft: 'exact address to be confirmed',
+    phone: 'Phone', hours: 'Hours', daily: 'Daily', hoursDraft: 'preliminary',
+    call: 'Call', route: 'Directions', formPlaceholder: 'Your number — we’ll call back', formAria: 'Phone',
+    send: 'Send', sent: 'Thank you! We’ll call back.',
+  },
+  map: {
+    from: 'Old Port', pois: ['Limassol Marina', 'Limassol Castle', 'Municipal Garden', 'Molos Promenade'],
+    aria: 'Map: route from the Old Port to VIK Cars', legend: 'Marker · VIK Cars', fromLabel: 'from:',
+    me: 'Route from me', route: 'Route', zoomIn: 'Zoom in', zoomOut: 'Zoom out', fit: 'Show the whole route',
+    h: 'h', min: 'min', km: 'km',
+    noGeo: 'Your browser does not support geolocation.',
+    notCyprus: 'Looks like you’re not in Cyprus right now — showing the route from the Old Port.',
+    here: 'your location', update: 'Update',
+    denied: 'Location access is blocked — allow it in your browser settings.',
+    failed: 'Couldn’t find your location. Please try again.',
+  },
+  place: { eyebrow: 'Detailing centre · Limassol', title: '<small>First</small> in Cyprus' },
+  bnav: { aria: 'Quick navigation', services: 'Services', pricing: 'Prices', book: 'Book', contacts: 'Contacts', whatsapp: 'WhatsApp' },
+  footer: {
+    tagline: 'Premium wash<br />and detailing',
+    cols: [
+      ['Complex', [['About the complex', '/en/levels/lounge-showroom/'], ['The car’s journey', '#process'], ['VIK Garage', '#clients'], ['Journal', '#journal']]],
+      ['Levels', [['00 · Hand wash', '/en/levels/car-wash/'], ['−01 · Detailing', '/en/levels/detailing-studio/'], ['+01 · Lounge', '/en/levels/lounge-showroom/']]],
+      ['Service', [['Prices', '#pricing'], ['Quiz', '#quiz'], ['Book an inspection', '#booking']]],
+    ],
+    phone: 'Phone', hours: 'Hours', daily: 'Daily', address: 'Address', addressValue: 'Limassol · directions ↗',
+  },
+};
+
+export const sectionsCopy: Record<Locale, SectionsCopy> = { uk, ru, el, en };

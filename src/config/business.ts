@@ -6,7 +6,7 @@ export const business = {
   phone: '+357 99 571407' as string | null,
   email: null as string | null,
   address: null as string | null,        // official street address — not issued yet
-  city: { uk: 'Лімасол, Кіпр', ru: 'Лимасол, Кипр', el: 'Λεμεσός, Κύπρος' },
+  city: { uk: 'Лімасол, Кіпр', ru: 'Лимасол, Кипр', el: 'Λεμεσός, Κύπρος', en: 'Limassol, Cyprus' },
   /** pin from the client (Google Maps) */
   geo: { lat: 34.7224344, lng: 33.0291954 },
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=34.7224344,33.0291954' as string | null,
