@@ -1,8 +1,9 @@
 ---
 /**
- * UA home below the hero, in the client's sitemap order: logo-mask transition · самомийка · наші клієнти ·
- * CTA форма + тарифи · що ви отримаєте · відгуки Google · CTA + контакти + карта · підвал (glass footer).
- * Blocks that are not on the home sitemap live on the direction / contacts pages (blocks/Story, Journey, …).
+ * Home below the hero (UA · RU · EL; copy in i18n/sections.ts + i18n/directions.ts): logo-mask transition · самомийка ·
+ * «перший на Кіпрі» · чотири напрямки (lead, facts, steps of each floor) · шлях авто · кейси до/після · наші клієнти ·
+ * захист · CTA форма + тарифи (4 напрямки) · що ви отримаєте · квіз · відгуки Google · журнал · CTA + контакти + карта ·
+ * підвал (glass footer). 2026-12-03: the direction pages' key blocks are repeated here — not every visitor opens a floor.
  */
 import badge from '@/assets/brand/vikcars-badge.svg?raw';
 import { business } from '@/config/business';
@@ -14,6 +15,28 @@ import Benefits from './blocks/Benefits.astro';
 import Tariffs from './blocks/Tariffs.astro';
 import Reviews from './blocks/Reviews.astro';
 import ContactsMap from './blocks/ContactsMap.astro';
+import Story from './blocks/Story.astro';
+import Directions from './blocks/Directions.astro';
+import Journey from './blocks/Journey.astro';
+import Cases from './blocks/Cases.astro';
+import Protect from './blocks/Protect.astro';
+import Quiz from './blocks/Quiz.astro';
+import Journal from './blocks/Journal.astro';
+import { dirCopy } from '@/i18n/directions';
+import { sectionsCopy } from '@/i18n/sections';
+import type { Locale } from '@/i18n/ui';
+
+interface Props { locale?: Locale }
+const { locale = 'uk' } = Astro.props;
+const c = sectionsCopy[locale];
+// before/after cases from the direction pages (studio + wash), so they are on the home page too
+const dc = dirCopy[locale];
+const cases = [
+  { ...dc['detailing-studio'].cases![0], image: '/media/level-detailing-studio-v2-s1.webp' },
+  { ...dc['car-wash'].cases![1], image: '/media/level-car-wash-v2-s1.webp' },
+  { ...dc['detailing-studio'].cases![1], image: '/media/level-detailing-studio-v2-s2.webp' },
+  { ...dc['detailing-studio'].cases![2], image: '/media/level-detailing-studio-v2-s3.webp' },
+];
 
 const m = '/media/';
 const img = (n: string, sm = false) => `${m}${n}${sm ? '-sm' : ''}.webp`;
@@ -30,24 +53,32 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
   <Ambience />
   <!-- sitemap order: самомийка · наші клієнти · CTA форма + тарифи · що ви отримаєте · відгуки · CTA + контакти + карта · підвал -->
   <!-- opens from the hero through the VIK shield (intro), then the scroll runs the wash -->
-  <SelfWashScrub intro />
+  <SelfWashScrub intro locale={locale} />
+  <!-- the direction pages' key information, repeated here: not every visitor opens a floor -->
+  <Story locale={locale} visit="#process" />
+  <Directions locale={locale} />
+  <Journey locale={locale} />
+  <Cases cases={cases} isNew={false} locale={locale} />
 
   <!-- ============================================================ 3 · VIK garage: two marquees of finished cars -->
   <section class="dl-garage" id="clients" data-bg="#1d1815" data-theme="dark">
     <div class="dl-garage__mid">
-      <h2 class="dl-display dl-display--m" data-lines><span class="ln"><span>Гараж <small>від</small> VIK</span></span></h2>
-      <p class="dl-lead dl-lead--c" data-up>Суперкари, класика й щоденні авто — з однаковим рівнем уваги. Показуємо роботи до і після, з деталями кожного проєкту: плівка, кераміка, тонування, тюнінг.</p>
-      <div class="dl-cta dl-cta--c" data-up><a class="dl-pill" href="#">Портфоліо</a><a class="dl-round dl-round--ghost" href="#" aria-label="Instagram" set:html={'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14L14 6M7 6h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'} /></div>
+      <h2 class="dl-display dl-display--m" data-lines><span class="ln"><span set:html={c.garage.title} /></span></h2>
+      <p class="dl-lead dl-lead--c" data-up>{c.garage.lead}</p>
+      <div class="dl-cta dl-cta--c" data-up><a class="dl-pill" href="#">{c.garage.portfolio}</a><a class="dl-round dl-round--ghost" href="#" aria-label="Instagram" set:html={'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14L14 6M7 6h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'} /></div>
     </div>
     <!-- curved «wagon» carousel: cards turn to face the centre like a concave wall; the top/bottom arcs cut the strip -->
     <div class="dl-marquee" aria-hidden="true" data-curve><div class="dl-marquee__track">{[...rowA, ...rowA].map((s) => <figure><img src={img(s, true)} alt="" loading="lazy" /></figure>)}</div></div>
   </section>
 
-  <Tariffs isNew={false} />
-  <Benefits isNew={false} />
-  <Reviews isNew={false} />
+  <Protect locale={locale} />
+  <Tariffs isNew={false} locale={locale} />
+  <Benefits isNew={false} locale={locale} />
+  <Quiz locale={locale} />
+  <Reviews isNew={false} locale={locale} />
+  <Journal locale={locale} />
 
-  <ContactsMap isNew={false} />
+  <ContactsMap isNew={false} locale={locale} />
 
   <!-- ============================================================ 8 · full-bleed Limassol + glass footer over it -->
   <!-- the photo stops (pinned) and the glass footer rides up over it on the last scroll -->
@@ -55,20 +86,18 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
     <div class="dl-place__stage" data-place-stage>
       <img class="dl-place__bg" src={img('level-lounge-showroom-v2')} srcset={srcset(img('level-lounge-showroom-v2'))} sizes="100vw" alt="" loading="lazy" decoding="async" data-place-img />
       <div class="dl-place__title" data-place-title>
-        <p class="dl-eyebrow">Детейлінг-центр · Лімасол</p>
-        <h2 class="dl-display" data-lines><span class="ln"><span><small>Перший</small> на Кіпрі</span></span></h2>
+        <p class="dl-eyebrow">{c.place.eyebrow}</p>
+        <h2 class="dl-display" data-lines><span class="ln"><span set:html={c.place.title} /></span></h2>
       </div>
     </div>
     <i class="dl-place__gap" aria-hidden="true"></i>
     <footer class="dl-glass" data-place-foot>
-      <div class="dl-glass__brand"><span set:html={badge} /><p>Преміум-мийка<br />та детейлінг</p></div>
-      <nav><b>Комплекс</b><a href="/levels/lounge-showroom/">Про комплекс</a><a href="/levels/car-wash/#process">Шлях авто</a><a href="#clients">Гараж VIK</a><a href="/levels/detailing-studio/#journal">Журнал</a></nav>
-      <nav><b>Рівні</b><a href="/levels/car-wash/">00 · Ручна мийка</a><a href="/levels/detailing-studio/">−01 · Детейлінг</a><a href="/levels/lounge-showroom/">+01 · Лаунж</a></nav>
-      <nav><b>Сервіс</b><a href="#pricing">Ціни</a><a href="/levels/detailing-studio/#quiz">Квіз</a><a href="#booking">Запис на огляд</a></nav>
+      <div class="dl-glass__brand"><span set:html={badge} /><p set:html={c.footer.tagline} /></div>
+      {c.footer.cols.map(([h, links]) => <nav><b>{h}</b>{links.map(([label, href]) => <a href={href}>{label}</a>)}</nav>)}
       <div class="dl-glass__contact">
-        <small>Телефон</small><a href={tel}>{business.phone}</a>
-        <small>Графік</small><span>Щодня {business.hours}</span>
-        <small>Адреса</small><a href={business.mapsUrl ?? '#'} target="_blank" rel="noopener">Лімасол · маршрут ↗</a>
+        <small>{c.footer.phone}</small><a href={tel}>{business.phone}</a>
+        <small>{c.footer.hours}</small><span>{c.footer.daily} {business.hours}</span>
+        <small>{c.footer.address}</small><a href={business.mapsUrl ?? '#'} target="_blank" rel="noopener">{c.footer.addressValue}</a>
       </div>
       <div class="dl-glass__bar"><span>© 2026 VIK Cars</span><span>UA · RU · EL</span></div>
     </footer>
@@ -176,7 +205,7 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   gsap.registerPlugin(ScrollTrigger);
-  // the new design runs on the UA home only; elsewhere this script must stay inert
+  // the new design runs on the home pages only; elsewhere this script must stay inert
   const root = document.querySelector<HTMLElement>('[data-dl]') ?? document.createElement('div');
   const $ = (s: string, r: ParentNode = root) => Array.from(r.querySelectorAll<HTMLElement>(s));
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

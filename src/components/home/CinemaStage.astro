@@ -7,7 +7,8 @@
  * falls outside the frame — every other pixel lands exactly where the render's pixel is.
  * All interactive zones are SVG/HTML layered over the render, in render-pixel coordinates.
  */
-import { RENDER, VIDEO, WORD, DEPTH, BUILDING, MARKERS, XRAY, MOBILE_PLATE, levels } from '@/config/building';
+import { RENDER, VIDEO, STILL, DEPTH_SRC, DEPTH_SRC_MOBILE, WORD, DEPTH, BUILDING, MARKERS, XRAY, MOBILE_PLATE, SELF_WASH, levels } from '@/config/building';
+import { homeSectionsFor } from '@/config/site';
 import { useTranslations, localePath, type Locale } from '@/i18n/ui';
 
 interface Props { locale: Locale }
@@ -15,6 +16,8 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
+// the self-service wash marker links to its home section, which only the UA page has for now
+const hasSelfWash = homeSectionsFor(locale).some((sec) => sec.id === SELF_WASH.section);
 const levelData = levels.map((l) => ({
   id: l.id,
   code: l.code,
@@ -25,13 +28,34 @@ const levelData = levels.map((l) => ({
   window: l.window,
   move: l.move,
 }));
-// overscanned layer images (W+2M × H+2M) positioned so their centre M..M+W/H lines up with the frame
-const depthStyle = [
-  `--d-l:${(-DEPTH.overscan / RENDER.width) * 100}%`,
-  `--d-t:${(-DEPTH.overscan / RENDER.height) * 100}%`,
-  `--d-w:${((RENDER.width + 2 * DEPTH.overscan) / RENDER.width) * 100}%`,
-  `--d-h:${((RENDER.height + 2 * DEPTH.overscan) / RENDER.height) * 100}%`,
+// overscanned layer images (W+2M × H+2M) positioned so their centre M..M+W/H lines up with their plate
+const overscanStyle = (w: number, h: number, m: number) => [
+  `--d-l:${(-m / w) * 100}%`,
+  `--d-t:${(-m / h) * 100}%`,
+  `--d-w:${((w + 2 * m) / w) * 100}%`,
+  `--d-h:${((h + 2 * m) / h) * 100}%`,
 ].join(';');
+/* Two depth stacks with the same four layers: the 16:9 frame's, and the portrait plate's (tall viewports).
+ * The layer images load from data-src (cinema.ts loads only the stack the current layout shows). The plate's
+ * DETAILING keeps render-pixel coordinates: its viewBox starts at (x0, −y0), i.e. render px → plate px.
+ * `shift` = how far the word sinks during the zoom, in % of its svg's height (4.5 % of the frame). */
+const stacks = {
+  frame: {
+    src: DEPTH_SRC, overscan: DEPTH.overscan, style: overscanStyle(RENDER.width, RENDER.height, DEPTH.overscan),
+    box: `0 0 ${RENDER.width} ${RENDER.height}`, fill: 'word-fill', shift: 4.5,
+  },
+  plate: {
+    src: DEPTH_SRC_MOBILE, overscan: DEPTH.plateOverscan, style: overscanStyle(MOBILE_PLATE.w, MOBILE_PLATE.h, DEPTH.plateOverscan),
+    box: `${MOBILE_PLATE.x0} ${-MOBILE_PLATE.y0} ${MOBILE_PLATE.w} ${MOBILE_PLATE.h}`, fill: 'word-fill-plate',
+    shift: (4.5 * RENDER.height) / MOBILE_PLATE.h,
+  },
+};
+// tilt hint (touch screens): iOS asks for motion access on a tap first
+const tiltCopy = {
+  uk: { move: 'Нахиляйте телефон', tap: 'Торкніться — і нахиляйте телефон' },
+  ru: { move: 'Наклоняйте телефон', tap: 'Коснитесь — и наклоняйте телефон' },
+  el: { move: 'Γείρετε το τηλέφωνο', tap: 'Αγγίξτε και γείρετε το τηλέφωνο' },
+}[locale];
 ---
 
 <section class="cinema" id="hero" aria-label={t('hero.label')} data-cinema>
@@ -40,7 +64,30 @@ const depthStyle = [
       <!-- tall viewports: 9:16 plate under the frame (same pixels in the band), so the hero fills the screen;
            the portrait intro video is moved in here by cinema.ts. Positioned in render pixels by layout(). -->
       <div class="cinema__underlay" data-underlay aria-hidden="true">
-        <img src={MOBILE_PLATE.src} width={MOBILE_PLATE.w} height={MOBILE_PLATE.h} alt="" loading="lazy" decoding="async" data-underlay-still />
+        <div class="cinema__uplate" data-underlay-still>
+          <img src={MOBILE_PLATE.src} width={MOBILE_PLATE.w} height={MOBILE_PLATE.h} alt="" loading="lazy" decoding="async" />
+          {[stacks.plate].map((d) => (
+            <div class="depth" data-depth-stack data-overscan={d.overscan} aria-hidden="true" style={d.style}>
+              <div class="depth__layer" data-depth="sky"><img class="depth__img" data-src={d.src.sky} alt="" decoding="async" /></div>
+              <div class="depth__layer" data-depth="word">
+                <svg class="cinema__word" viewBox={d.box} preserveAspectRatio="none" aria-hidden="true" data-word data-word-shift={d.shift}>
+                  <defs>
+                    <linearGradient id={d.fill} gradientUnits="userSpaceOnUse" x1="0" y1={WORD.baseline - WORD.size * 0.73} x2="0" y2={WORD.baseline}>
+                      <stop offset="0" stop-color="#ffffff" stop-opacity="0.96" />
+                      <stop offset="0.45" stop-color="#f7fbff" stop-opacity="0.94" />
+                      <stop offset="1" stop-color="#cfe1f6" stop-opacity="0.9" />
+                    </linearGradient>
+                  </defs>
+                  <g data-word-inner>
+                    <text x={WORD.x} y={WORD.baseline} font-size={WORD.size} text-anchor="middle" textLength={WORD.w} lengthAdjust="spacingAndGlyphs" fill={`url(#${d.fill})`}>{WORD.text}</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="depth__layer" data-depth="scene"><img class="depth__img" data-src={d.src.scene} alt="" decoding="async" /></div>
+              <div class="depth__layer" data-depth="near"><img class="depth__img" data-src={d.src.near} alt="" decoding="async" /></div>
+            </div>
+          ))}
+        </div>
       </div>
       <div class="cinema__frame" data-frame style={`--iw:${RENDER.width};--ih:${RENDER.height};--vw:${VIDEO.width};--vh:${VIDEO.height}`}>
         <!-- plate = approved still (handoff / fallback) + depth stack that reproduces it pixel-for-pixel at rest:
@@ -49,17 +96,17 @@ const depthStyle = [
         <div class="cinema__plate" data-still>
           <img
             class="cinema__still"
-            src="/media/vikcars-render-v3-1.webp"
+            src={STILL}
             width={RENDER.width}
             height={RENDER.height}
             alt={t('hero.alt')}
             decoding="async"
             fetchpriority="high"
           />
-          <div class="depth" data-depth-stack aria-hidden="true" style={depthStyle}>
-            <div class="depth__layer" data-depth="sky"><img class="depth__img" src="/media/depth-sky-v3-1.webp" alt="" decoding="async" /></div>
+          <div class="depth" data-depth-stack data-overscan={stacks.frame.overscan} aria-hidden="true" style={stacks.frame.style}>
+            <div class="depth__layer" data-depth="sky"><img class="depth__img" data-src={DEPTH_SRC.sky} alt="" decoding="async" /></div>
             <div class="depth__layer" data-depth="word">
-              <svg class="cinema__word" viewBox={`0 0 ${RENDER.width} ${RENDER.height}`} preserveAspectRatio="none" aria-hidden="true" data-word>
+              <svg class="cinema__word" viewBox={stacks.frame.box} preserveAspectRatio="none" aria-hidden="true" data-word data-word-shift={stacks.frame.shift}>
                 <defs>
                   <!-- cap top → baseline: white that settles into the pale sky near the roof (Inter cap height ≈ 0.73em) -->
                   <linearGradient id="word-fill" gradientUnits="userSpaceOnUse" x1="0" y1={WORD.baseline - WORD.size * 0.73} x2="0" y2={WORD.baseline}>
@@ -73,8 +120,8 @@ const depthStyle = [
                 </g>
               </svg>
             </div>
-            <div class="depth__layer" data-depth="scene"><img class="depth__img" src="/media/depth-scene-v3-1.webp" alt="" decoding="async" /></div>
-            <div class="depth__layer" data-depth="near"><img class="depth__img" src="/media/depth-near-v3-1.webp" alt="" decoding="async" /></div>
+            <div class="depth__layer" data-depth="scene"><img class="depth__img" data-src={DEPTH_SRC.scene} alt="" decoding="async" /></div>
+            <div class="depth__layer" data-depth="near"><img class="depth__img" data-src={DEPTH_SRC.near} alt="" decoding="async" /></div>
           </div>
         </div>
         <video
@@ -90,7 +137,7 @@ const depthStyle = [
           data-handoff={VIDEO.handoffAt}
         >
           <source src={MOBILE_PLATE.video} type="video/mp4" media={MOBILE_PLATE.media} />
-          <source src="/media/vikcars-intro-v3-3.mp4" type="video/mp4" />
+          <source src={VIDEO.src} type="video/mp4" />
         </video>
 
         <!-- −01: X-ray of the underground car park, revealed while the level is hovered / selected -->
@@ -155,6 +202,20 @@ const depthStyle = [
               </button>
             );
           })}
+          {hasSelfWash && (
+            <a
+              class="marker marker--self"
+              href={`#${SELF_WASH.section}`}
+              style={`left:${pct(SELF_WASH.marker.x, RENDER.width)};top:${pct(SELF_WASH.marker.y, RENDER.height)}`}
+            >
+              <span class="marker__dot" aria-hidden="true"></span>
+              <span class="marker__txt">
+                <span class="marker__code">{t('nav.selfWash')}</span>
+                <span class="marker__name">Self Wash</span>
+              </span>
+              <svg class="marker__go" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+          )}
         </div>
       </div>
     </div>
@@ -169,6 +230,12 @@ const depthStyle = [
 
       <!-- hero foot — editorial line: brand · scroll (a glass node on the line) · what comes next -->
       <div class="foot">
+        <!-- touch screens: the depth answers the phone's tilt; this chip says so (iOS: a tap grants motion access) -->
+        <button type="button" class="tilt" data-tilt data-state="move" hidden>
+          <span class="tilt__phone" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="4.5" y="1.5" width="7" height="13" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.2" /><path d="M7 12.4h2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" /></svg></span>
+          <span class="tilt__move">{tiltCopy.move}</span>
+          <span class="tilt__tap">{tiltCopy.tap}</span>
+        </button>
         <p class="foot__brand">
           <span class="foot__name">VIK Cars</span>
           <span class="foot__meta">{t('hero.caption')}</span>
@@ -230,7 +297,6 @@ const depthStyle = [
 <div class="lvt" data-lvt aria-hidden="true" hidden>
   <div class="lvt__win" data-lvt-win>
     <img class="lvt__img" data-lvt-img alt="" decoding="async" />
-    <div class="lvt__doors" data-lvt-doors></div>
     <i class="lvt__glare" data-lvt-glare></i>
   </div>
   <p class="lvt__title" data-lvt-title><span data-lvt-code></span><span data-lvt-name></span></p>
@@ -240,7 +306,7 @@ const depthStyle = [
 
 <noscript>
   <style>
-    .cinema__video { display: none; }
+    .cinema__video, .depth { display: none; }
     .cinema__plate { opacity: 1 !important; }
   </style>
 </noscript>
@@ -344,9 +410,14 @@ const depthStyle = [
   .cinema__underlay { position: absolute; left: 0; top: 0; display: none; overflow: hidden; background: var(--paper); }
   :global(.cinema.is-portrait) .cinema__underlay { display: block; }
   :global(.cinema.is-portrait) .cinema__frame { background: transparent; }
-  .cinema__underlay > img,
+  .cinema__uplate { position: absolute; inset: 0; }
+  .cinema__uplate > img,
   .cinema__underlay > .cinema__video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
-  :global(html.js) .cinema__underlay > img { opacity: 0; }
+  :global(html.js) .cinema__uplate { opacity: 0; }
+  :global(html.js) .cinema__uplate.is-depth-ready .depth { visibility: visible; }
+  :global(html.js) .cinema__uplate.is-depth-ready > img { visibility: hidden; }
+  /* the plate's own depth stack (same pixels as frame-over-plate, incl. the fade) takes over the whole picture */
+  :global(.cinema.has-plate-depth) .cinema__plate { visibility: hidden; }
 
   /* ---------------------------------------------------------- building → level transition */
   .lvt { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
@@ -358,8 +429,6 @@ const depthStyle = [
     view-transition-name: level-window;
   }
   .lvt__img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; will-change: transform, filter; }
-  .lvt__doors { position: absolute; inset: 0; }
-  .lvt__doors i { position: absolute; left: 0; right: 0; background-repeat: no-repeat; will-change: transform; }
   .lvt__glare {
     position: absolute;
     inset: -20% -60%;
@@ -792,6 +861,76 @@ const depthStyle = [
     .foot__scroll { margin-top: -22px; }
     .foot__ring { width: 44px; height: 44px; }
     .levels__opt { min-width: 0; padding: 8px 12px; }
+  }
+
+  /* ---------------------------------------------------------- tilt hint (touch screens) */
+  .tilt {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 22px);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 14px 0 10px;
+    border: 0;
+    border-radius: 999px;
+    font: 500 0.8125rem/1 var(--font-sans);
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    color: rgb(255 251 244 / 0.96);
+    background: rgb(255 255 255 / 0.14);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28), 0 6px 24px rgb(0 0 0 / 0.12);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    backdrop-filter: blur(14px) saturate(1.3);
+    pointer-events: auto;
+    opacity: 0;
+    transform: translate(-50%, 6px);
+    transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+  }
+  .tilt[hidden] { display: none; }
+  .tilt.is-on { opacity: 1; transform: translate(-50%, 0); }
+  .tilt__phone { display: grid; width: 18px; height: 18px; animation: tilt-rock 2.6s var(--ease-out) infinite; }
+  .tilt__phone svg { width: 100%; height: 100%; }
+  @keyframes tilt-rock {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(-16deg); }
+    45% { transform: rotate(14deg); }
+    65% { transform: rotate(0deg); }
+  }
+  .tilt[data-state='move'] .tilt__tap,
+  .tilt[data-state='tap'] .tilt__move { display: none; }
+
+  /* ---------------------------------------------------------- phones (portrait): a quieter first screen
+   * Just the picture, DETAILING and one centred line: the glass scroll node sits in the middle of the rule,
+   * the place under it; the logo is already in the header. A soft shade keeps the light type readable. */
+  @media (max-width: 720px) and (max-aspect-ratio: 1/1) {
+    .cinema__ui::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 34%;
+      background: linear-gradient(180deg, rgb(20 22 26 / 0) 0%, rgb(20 22 26 / 0.14) 55%, rgb(20 22 26 / 0.34) 100%);
+      opacity: 0;
+      transition: opacity 1.4s var(--ease-out) 0.2s;
+    }
+    :global(.cinema.is-ready) .cinema__ui::before { opacity: 1; }
+    .foot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      bottom: calc(var(--gutter) * 0.75 + env(safe-area-inset-bottom, 0px));
+    }
+    .foot__scroll { order: 1; }
+    .foot__brand { order: 2; padding-top: 0; justify-items: center; text-align: center; }
+    .foot__name { display: none; }
+    .foot__meta { font-size: 0.8125rem; letter-spacing: 0.01em; color: rgb(255 251 244 / 0.86); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tilt__phone { animation: none; }
   }
 </style>
 

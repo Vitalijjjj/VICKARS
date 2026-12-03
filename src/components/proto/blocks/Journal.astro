@@ -2,20 +2,21 @@
 /** «Журнал VIK» — tips and news cards (moved from home). Topics are drafts. */
 const m = '/media/';
 const img = (n: string, sm = false) => `${m}${n}${sm ? '-sm' : ''}.webp`;
-const posts = [
-  ['level-detailing-studio-v2-s2', 'Як пережити кіпрське літо без вигорілого лаку', 'Поради', '2026-06-02'],
-  ['level-detailing-studio-v2-s1', 'PPF чи кераміка: що обрати для нового авто', 'Детейлінг', '2026-05-14'],
-  ['level-lounge-showroom-v2-s1', 'VIK Cars відкривається в Лімасолі', 'Новини', '2026-04-20'],
-];
+import { dirBlocksCopy } from '@/i18n/directions';
+import type { Locale } from '@/i18n/ui';
+interface Props { locale?: Locale }
+const t = dirBlocksCopy[Astro.props.locale ?? 'uk'].journal;
+const meta = [['level-detailing-studio-v2-s2', '2026-06-02'], ['level-detailing-studio-v2-s1', '2026-05-14'], ['level-lounge-showroom-v2-s1', '2026-04-20']];
+const posts = t.posts.map(([title, tag], i) => [meta[i][0], title, tag, meta[i][1]]);
 const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
 
   <!-- ============================================================ 6 · journal -->
   <section class="dl-sec dl-journal" id="journal" data-bg="#f6e4d6" data-theme="light">
     <div class="dl-journal__l" data-up>
-      <h2 class="dl-serif">Журнал<br />VIK</h2>
-      <p class="dl-body">Поради з догляду, історії авто й новини комплексу</p>
-      <div class="dl-cta"><a class="dl-pill dl-pill--light" href="#">Усі статті</a><a class="dl-round" href="#" aria-label="Усі статті" set:html={arrow} /></div>
+      <h2 class="dl-serif" set:html={t.title} />
+      <p class="dl-body">{t.lead}</p>
+      <div class="dl-cta"><a class="dl-pill dl-pill--light" href="#">{t.all}</a><a class="dl-round" href="#" aria-label={t.all} set:html={arrow} /></div>
     </div>
     <div class="dl-journal__cards">
       {posts.map(([src, t, tag, date], i) => (

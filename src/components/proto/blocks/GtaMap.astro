@@ -7,20 +7,24 @@
  */
 import badge from '@/assets/brand/vikcars-badge.svg?raw';
 import { business } from '@/config/business';
+import { sectionsCopy } from '@/i18n/sections';
+import type { Locale } from '@/i18n/ui';
+interface Props { locale?: Locale }
+const c = sectionsCopy[Astro.props.locale ?? 'uk'].map;
 const { lat, lng } = business.geo;
-const from = { lat: 34.6714, lng: 33.0433, name: 'Старий порт' };
+const from = { lat: 34.6714, lng: 33.0433, name: c.from };
 // real places nearby, approximate positions: [lat, lng, label, colour, svg icon]
 const pois: [number, number, string, string, string][] = [
-  [34.6706, 33.0409, 'Марина Лімасолу', '#43b5ff', '<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v13M8 11h8M5 14a7 7 0 0 0 14 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'],
-  [34.6722, 33.0418, 'Лімасольський замок', '#ffcf3d', '<svg viewBox="0 0 24 24"><path d="M5 21h14M7 21V10h10v11M7 10V5h2v2h2V5h2v2h2V5h2v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'],
-  [34.6826, 33.0386, 'Міський сад', '#4ed37a', '<svg viewBox="0 0 24 24"><path d="M12 21v-7M12 14c-4 0-6-3-6-6a6 6 0 0 1 12 0c0 3-2 6-6 6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'],
-  [34.6788, 33.0496, 'Набережна Молос', '#ff6fb5', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'],
+  [34.6706, 33.0409, c.pois[0], '#43b5ff', '<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v13M8 11h8M5 14a7 7 0 0 0 14 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'],
+  [34.6722, 33.0418, c.pois[1], '#ffcf3d', '<svg viewBox="0 0 24 24"><path d="M5 21h14M7 21V10h10v11M7 10V5h2v2h2V5h2v2h2V5h2v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'],
+  [34.6826, 33.0386, c.pois[2], '#4ed37a', '<svg viewBox="0 0 24 24"><path d="M12 21v-7M12 14c-4 0-6-3-6-6a6 6 0 0 1 12 0c0 3-2 6-6 6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'],
+  [34.6788, 33.0496, c.pois[3], '#ff6fb5', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'],
 ];
 ---
 
-<div class="gm" data-gm data-lat={lat} data-lng={lng} data-from-lat={from.lat} data-from-lng={from.lng} data-pois={JSON.stringify(pois)}>
+<div class="gm" data-gm data-lat={lat} data-lng={lng} data-from-lat={from.lat} data-from-lng={from.lng} data-pois={JSON.stringify(pois)} data-i18n={JSON.stringify({ h: c.h, min: c.min, km: c.km, noGeo: c.noGeo, notCyprus: c.notCyprus, here: c.here, update: c.update, denied: c.denied, failed: c.failed })}>
   <div class="gm__scene" aria-hidden="true"><img src="/media/level-lounge-showroom-v2-sm.webp" alt="" loading="lazy" /></div>
-  <div class="gm__map" data-gm-map aria-label="Карта: маршрут від Старого порту до VIK Cars" role="img"></div>
+  <div class="gm__map" data-gm-map aria-label={c.aria} role="img"></div>
   <i class="gm__vignette" aria-hidden="true"></i>
 
   <!-- crosshair: follows the pointer, rests on the VIK blip -->
@@ -30,25 +34,25 @@ const pois: [number, number, string, string, string][] = [
   </div>
 
   <div class="gm__legend">
-    <p class="gm__legend-h">Мітка · VIK Cars</p>
-    <p class="gm__eta"><b data-gm-time>≈ 13 хв</b><span data-gm-dist>7,6 км</span></p>
-    <p class="gm__from">від: <span data-gm-from>{from.name}</span></p>
+    <p class="gm__legend-h">{c.legend}</p>
+    <p class="gm__eta"><b data-gm-time>≈ 13 {c.min}</b><span data-gm-dist>7,6 {c.km}</span></p>
+    <p class="gm__from">{c.fromLabel} <span data-gm-from>{from.name}</span></p>
     <button class="gm__me" type="button" data-gm-me>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M12 2.5v3.2M12 18.3v3.2M2.5 12h3.2M18.3 12h3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-      <span data-gm-me-label>Маршрут від мене</span>
+      <span data-gm-me-label>{c.me}</span>
     </button>
     <p class="gm__note" data-gm-note hidden></p>
     <ul class="gm__keys">
       <li><span class="gm__k gm__k--vik" set:html={badge} />VIK Cars</li>
-      <li><span class="gm__k gm__k--route"></span>Маршрут</li>
+      <li><span class="gm__k gm__k--route"></span>{c.route}</li>
       {pois.map(([, , n, c, g]) => <li><span class="gm__k gm__k--poi" style={`--c:${c}`} set:html={g} />{n}</li>)}
     </ul>
   </div>
 
   <div class="gm__zoom">
-    <button type="button" data-gm-in aria-label="Наблизити">+</button>
-    <button type="button" data-gm-out aria-label="Віддалити">−</button>
-    <button type="button" data-gm-fit aria-label="Показати весь маршрут"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <button type="button" data-gm-in aria-label={c.zoomIn}>+</button>
+    <button type="button" data-gm-out aria-label={c.zoomOut}>−</button>
+    <button type="button" data-gm-fit aria-label={c.fit}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   </div>
 
   <p class="gm__attr">Map © Esri, HERE, Garmin, OpenStreetMap · Route © OSRM</p>
@@ -154,6 +158,7 @@ const pois: [number, number, string, string, string][] = [
   document.querySelectorAll<HTMLElement>('[data-gm]').forEach((root) => {
     const ll = () => ({ to: L.latLng(Number(root.dataset.lat), Number(root.dataset.lng)), from: L.latLng(Number(root.dataset.fromLat), Number(root.dataset.fromLng)) });
     const pois = JSON.parse(root.dataset.pois || '[]') as [number, number, string, string, string][];
+    const tx = JSON.parse(root.dataset.i18n || '{}') as Record<'h' | 'min' | 'km' | 'noGeo' | 'notCyprus' | 'here' | 'update' | 'denied' | 'failed', string>;
     const badge = (root.querySelector('template[data-gm-badge]') as HTMLTemplateElement).innerHTML;
     const cross = root.querySelector<HTMLElement>('[data-gm-cross]')!;
     const narrow = () => innerWidth < 900;
@@ -188,8 +193,8 @@ const pois: [number, number, string, string, string][] = [
           if (rt) {
             line = rt.geometry.coordinates.map(([x, y]: [number, number]) => L.latLng(y, x));
             const min = Math.max(1, Math.round(rt.duration / 60));
-            root.querySelector<HTMLElement>('[data-gm-time]')!.textContent = min >= 60 ? `≈ ${Math.floor(min / 60)} год ${min % 60} хв` : `≈ ${min} хв`;
-            root.querySelector<HTMLElement>('[data-gm-dist]')!.textContent = `${(rt.distance / 1000).toFixed(1).replace('.', ',')} км`;
+            root.querySelector<HTMLElement>('[data-gm-time]')!.textContent = min >= 60 ? `≈ ${Math.floor(min / 60)} ${tx.h} ${min % 60} ${tx.min}` : `≈ ${min} ${tx.min}`;
+            root.querySelector<HTMLElement>('[data-gm-dist]')!.textContent = `${(rt.distance / 1000).toFixed(1).replace('.', ',')} ${tx.km}`;
           }
         } catch { /* offline → straight line */ }
         glow.setLatLngs(line); main.setLatLngs(line);
@@ -223,19 +228,19 @@ const pois: [number, number, string, string, string][] = [
       const meBtn = root.querySelector<HTMLButtonElement>('[data-gm-me]')!, note = root.querySelector<HTMLElement>('[data-gm-note]')!;
       const say = (t: string) => { note.textContent = t; note.hidden = !t; };
       meBtn.addEventListener('click', () => {
-        if (!('geolocation' in navigator)) { say('Ваш браузер не підтримує геолокацію.'); return; }
+        if (!('geolocation' in navigator)) { say(tx.noGeo); return; }
         meBtn.classList.add('is-busy'); say('');
         navigator.geolocation.getCurrentPosition(async (pos) => {
           const me = L.latLng(pos.coords.latitude, pos.coords.longitude);
-          if (me.distanceTo(to) > 250_000) { meBtn.classList.remove('is-busy'); say('Схоже, ви зараз не на Кіпрі — показуємо маршрут від Старого порту.'); return; }
+          if (me.distanceTo(to) > 250_000) { meBtn.classList.remove('is-busy'); say(tx.notCyprus); return; }
           await route(me);
-          root.querySelector<HTMLElement>('[data-gm-from]')!.textContent = 'ваше місце';
+          root.querySelector<HTMLElement>('[data-gm-from]')!.textContent = tx.here;
           meBtn.classList.remove('is-busy');
-          root.querySelector<HTMLElement>('[data-gm-me-label]')!.textContent = 'Оновити';
+          root.querySelector<HTMLElement>('[data-gm-me-label]')!.textContent = tx.update;
           fit();
         }, (err) => {
           meBtn.classList.remove('is-busy');
-          say(err.code === err.PERMISSION_DENIED ? 'Доступ до геолокації заборонено — дозвольте його в налаштуваннях браузера.' : 'Не вдалося визначити місце. Спробуйте ще раз.');
+          say(err.code === err.PERMISSION_DENIED ? tx.denied : tx.failed);
         }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
       });
       addEventListener('resize', () => { map.invalidateSize(); rest(); });

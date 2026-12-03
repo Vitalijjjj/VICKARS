@@ -10,13 +10,40 @@ npm run build    # astro check + static build → dist/
 
 ## Approved materials — do not edit
 
-**Current — v3** (`materials/approved/v3/`, approved 2026-11-18 against drawings 3425-22 and the site video):
+**Current — v5** (`materials/approved/v5/`, 2026-12-01): v4 + the client's comments on it (`materials/working/review/VIKCARS_v4_client-comments_markup.jpg`):
+half wall left of the bays (not in the drawings until the licence), roller shutters on the bays (shown open), entrance door on the
+core, bin store with louvre doors in front of the core, walls in smooth concrete-grey render, exit driveway instead of the
+right planter; on the left a one-lane driveway along the building, the boundary fence, and behind it, on the neighbouring
+plot, the touchless self-service wash (follow-up comment; left zone redone in `materials/working/plan-v5b/`). First floor unchanged; bay lighting
+and slab-edge finish still open. Same frame as v4 — only `materials/working/plan-v5/render_v5_mask.png` changed.
+Served as `vikcars-render-v5-1.webp`, `depth-*-v5-1.webp`, `vikcars-intro-v5-1.mp4`, `vikcars-plate-mobile-v5.webp`,
+`vikcars-intro-mobile-v5.mp4`. The scroll camera frames `SHOT` (self-wash → building), and the self-wash marker links to
+`#self-wash` (UA only). Made in `materials/working/plan-v5/` (variant B, `prompt_render.txt`, `prompt_sketch.txt`,
+`compose_v5.py`, then `plan-v5b/compose_v5b.py`); Higgsfield spend: 12 credits.
+
+**Previous — v4** (`materials/approved/v4/`, 2026-12-01, against drawings REV 2026-11-30 —
+`materials/source/client/SAVVAS CAR WASH_REV_2026-11-30_BINDER.pdf`, west elevation 203 = the street view):
 
 | File | Role |
 |---|---|
-| `04_VIKCARS_render_v3_1633x963.png` | Render per the drawings: flat roof (no tower), ground floor 5.50 m / first floor 3.75 m, two car-wash bays with automatic glazed sectional doors, entrance door, solid concrete core, 1.5 m right overhang with the driveway; first floor = veranda + continuous glass (office, showroom) + A/C niche. Served as `public/media/vikcars-render-v3-1.png`. |
+| `04_VIKCARS_render_v4_1633x963.png` | Same camera/frame as v3. Building per the new elevations: two open drive-through car-wash bays (no doors), slab edges clad in white alucobond, smooth rendered core and end wall (STOLIT), glass balustrade along the first floor, low electricity room (ΑΗΚ) + tall-grass planter in front of the core, lift overrun on the roof; the long planter in front of the bays removed. Everything outside the building/forecourt mask is v3 pixel-for-pixel. (was `public/media/vikcars-render-v4-1.webp`). |
+| `02_sketch_START_FRAME_v4_aligned_1633x963.png` | Intro start frame: v3 sketch with the v4 building drawn in (lines aligned to the photo by edge matching). |
+| `VIKCARS_intro_v4_sketch_to_photo.mp4` | Intro, 4 s, 1634×964 (`render_transition.py … 30 4`, right/bottom edge smeared). (was `public/media/vikcars-intro-v4-1.mp4`). |
+| `mobile/*_mobile_v4_1152x2048.png`, `mobile/VIKCARS_intro_mobile_v4_…mp4` | 9:16 plates = v3 mobile plates with the v4 band pasted under the same mask; vertical intro 1080×1920. (were `vikcars-plate-mobile-v4.webp`, `vikcars-intro-mobile-v4.mp4`). |
+
+How v4 was made (`materials/working/plan-v4/`): GPT Image 2.6 edit of the v3 render with elevation 203 as a reference
+(`prompt_render.txt`, variant A) → bays cleaned of automatic-wash brushes (`prompt_bays.txt`, crop edit) → aligned to
+the v3 frame on the surroundings (`align_to_v3.py`) and blended in through `render_v4_mask.png` (`compose_v4.py`) →
+sketch edited from the v3 sketch with the v4 render as reference (`prompt_sketch.txt`), aligned to the photo by building
+edges (`align_building.py`), paper tone matched, same mask. Higgsfield spend: 8 credits.
+
+**Archive — v3** (`materials/approved/v3/`, approved 2026-11-18 against drawings 3425-22 and the site video):
+
+| File | Role |
+|---|---|
+| `04_VIKCARS_render_v3_1633x963.png` | Render per the drawings: flat roof (no tower), ground floor 5.50 m / first floor 3.75 m, two car-wash bays with automatic glazed sectional doors, entrance door, solid concrete core, 1.5 m right overhang with the driveway; first floor = veranda + continuous glass (office, showroom) + A/C niche. (was `public/media/vikcars-render-v3-1.webp`). |
 | `02_sketch_START_FRAME_v3_aligned_1633x963.png` | Intro start frame (v1 sketch surroundings + new building sketch). |
-| `VIKCARS_intro_v3_sketch_to_photo.mp4` | Intro, 4 s, 1634×964 (`materials/approved/v3/render_transition.py … 30 4`). Served as `public/media/vikcars-intro-v3-3.mp4`. |
+| `VIKCARS_intro_v3_sketch_to_photo.mp4` | Intro, 4 s, 1634×964 (`materials/approved/v3/render_transition.py … 30 4`). (was `public/media/vikcars-intro-v3-3.mp4`). |
 
 How v3 was made (`materials/working/client-edit/`): geometry block-out drawn from the drawings (`blockout.py`)
 → Nano Banana Pro → building fitted to the drawing box and pasted into the original scene (`fit_building.py`)
@@ -25,7 +52,7 @@ How v3 was made (`materials/working/client-edit/`): geometry block-out drawn fro
 render, aligned and merged (`sketch_align.py`, `sketch_merge.py`). Client inputs: `materials/source/client/`
 (drawings PDF + plan crops, site photo, site video + Ukrainian transcript, comments).
 
-**X-ray of −01** (`public/media/vikcars-xray-v3-2.webp`): the underground car park per basement plan 101 and a geometry guide tied to the building (`xray_guide.py`), generated
+**X-ray of −01** (`public/media/vikcars-xray-v3-2.webp`, placed 25 px lower for v4's ground line): the underground car park per basement plan 101 and a geometry guide tied to the building (`xray_guide.py`), generated
 by Nano Banana Pro on the v3 render, region pasted locally aligned and cut with a feathered edge; shown while −01 is
 hovered/selected (`.cinema.is-xray`). Sources and the alternative wireframe variant: `materials/working/client-edit/xray/`.
 
@@ -66,14 +93,34 @@ the pavement under the road is the pavement mirrored about the kerb, edge pixels
 layer carries a 48 px mirrored overscan so a shifted layer never shows an edge.
 
 Mouse parallax (`DEPTH` in `config/building.ts`, `cinema.ts`): `gsap.quickTo` on the layer *wrappers* only —
-the scroll timeline keeps sole ownership of the camera and the word's svg. Desktop fine pointers only (off for
-touch, reduced motion, Save-Data); armed after the intro hands over to the still; returns to rest when the
+the scroll timeline keeps sole ownership of the camera and the word's svg. Desktop fine pointers; armed after the
+intro hands over to the still; returns to rest when the
 cursor leaves the window or the hero scrolls away; settles to rest between 30 % and 55 % of the zoom so the
-level outlines, hit areas and markers stay locked to the facade.
+level outlines, hit areas and markers stay locked to the facade. Off for reduced motion and Save-Data.
+
+**Phones — tilt parallax.** On touch screens the same layers follow the phone's tilt (`deviceorientation`;
+`DEPTH.tilt`, full deflection at `DEPTH.tiltRange` = 16° away from a resting hold that follows the phone over ~4 s,
+so a held tilt eases back to the centre; axes follow the screen orientation). iOS 13+ asks for motion access
+on the first tap on the hero (a glass chip «Торкніться — і нахиляйте телефон» says so); Android starts at once
+and shows «Нахиляйте телефон» until the first tilt. Needs HTTPS — on `http://<LAN-IP>` a phone sends no
+events (no chip either). Tall viewports use their own stack for the whole 9:16 plate
+(`depth-*-mobile-v5-1.webp`, 1344×2240 with a 96 px overscan, a second DETAILING whose viewBox starts at
+(x0, −y0)), built from the plate exactly as the phone shows it (render over the plate through the frame's fade):
+`python3 materials/working/build_depth_layers.py materials/approved/v5/mobile/04_VIKCARS_render_mobile_v5_1152x2048.png <out> --plate materials/approved/v5/04_VIKCARS_render_v5_1633x963.png 249 480 [--preview]`.
+Once decoded it replaces the frame's plate (`.has-plate-depth`). Layer images load from `data-src`, so a device
+downloads only the stack its layout shows. The phone hero is also quieter: no brand line (the logo is in the
+header), the glass scroll node centred on the rule with «Детейлінг-центр · Лімасол» under it, a soft shade
+behind the type.
 
 ### Level landings + building → level transition
-Pages: `/levels/{lounge-showroom,car-wash,underground-parking}/` (+ `/ru/`, `/el/`), component
-`components/levels/LevelPage.astro`, copy in `i18n/levels.ts` (facts from drawings 3425-22). Interiors:
+**Current (all locales):** `/levels/{car-wash,detailing-studio,lounge-showroom,self-wash}/` (+ `/ru/`, `/el/`) run
+`components/proto/DirectionPage.astro` in the new design; the words of the page and its blocks live in
+`i18n/directions.ts` (UA source, RU/EL working translations), images and block flags stay in DirectionPage. The
+first-screen title is capped by its longest word (`DirHero`), so long single words (EL «Αυτοεξυπηρέτηση», UA
+«Детейлінг-студія») never run off a phone screen. The contacts page (`/contacts/`) is UA only; RU/EL footers point to
+the map section on the same page.
+
+**Previous:** `components/levels/LevelPage.astro` (no longer routed), copy in `i18n/levels.ts` (facts from drawings 3425-22). Interiors:
 `materials/approved/v3/interiors/` (Nano Banana Pro, prompts in `materials/working/client-edit/interiors/`).
 
 Transition (`cinema.ts → goToLevel`, ~2.3 s): UI steps back → the camera pushes in on the floor → signature move
@@ -90,6 +137,19 @@ Four photos per level (`level-<slug>-v2.webp` + `-v2-s1..s3`; sources in `materi
 advances; hover / hidden tab pauses; reduced motion: manual only.
 
 ### Home sections + business data
+**Current (all locales):** below the hero every home page runs the new design — `components/proto/DeltaSections.astro`
+with the blocks `SelfWashScrub` · `Story` · `Directions` (`#services`: lead, key facts and the five visit steps of each
+floor) · `Journey` (`#process`) · `Cases` (before/after) · garage (`#clients`) · `Protect` · `Tariffs` (four direction tabs
+\+ booking pop-up) · `Benefits` · `Quiz` · `Reviews` · `Journal` · `ContactsMap` (+ `GtaMap`) · Limassol finale with the
+glass footer. Since 2026-12-03 the direction pages' key blocks are repeated on the home page — not every visitor opens a
+floor; their words come from `i18n/directions.ts`, so a change there updates both. Their copy lives in `i18n/sections.ts`
+(UA source, RU/EL working translations — review with a native speaker); every block takes `locale` (default `uk`,
+so the UA direction/contacts pages are unchanged). RU/EL differences: the self-wash CTA goes to the self-wash tariffs
+(`#pricing`) and the footer links only to pages that exist in that language; review texts stay in the language they
+were written in. The previous RU/EL sections (`components/home/HomeSections.astro`, `i18n/home.ts`) are no longer
+rendered on the home page (`SiteFooter` still reads its footer copy from `i18n/home.ts`).
+
+**Previous layout:**
 Client brief: `materials/source/client/2026-11-18_brief_vik_cars.txt` (00 = hand wash, 6 posts; −01 = detailing
 studio: PPF, ceramic, tint, tuning; +01 = lounge). Layout after vonder.ai, in Inter Tight: centred statement
 (words light up, inline glyphs) · hand-wash full bleed · three floor cards · detailing studio list with a sticky

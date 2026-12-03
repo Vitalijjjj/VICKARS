@@ -1,15 +1,18 @@
 ---
 /** NEW · Процес роботи (direction page). Dark. Pinned horizontal track of step cards that slides with the scroll,
  *  a thin progress line under it. Phones: vertical list. */
-interface Props { steps: [string, string, string][]; isNew?: boolean }
-const { steps, isNew = true } = Astro.props;
+import { dirBlocksCopy } from '@/i18n/directions';
+import type { Locale } from '@/i18n/ui';
+interface Props { steps: [string, string, string][]; isNew?: boolean; locale?: Locale }
+const { steps, isNew = true, locale = 'uk' } = Astro.props;
+const t = dirBlocksCopy[locale];
 ---
 
 <section class="dp" data-bg="#1d1815" data-theme="dark" data-dp>
   {isNew && <span class="pt-new">Новий блок · Процес роботи</span>}
   <div class="dp__stage">
     <header class="dp__head">
-      <h2 class="dl-display dl-display--m" data-lines><span class="ln"><span><small>Процес</small> роботи</span></span></h2>
+      <h2 class="dl-display dl-display--m" data-lines><span class="ln"><span set:html={t.process} /></span></h2>
     </header>
     <div class="dp__track" data-dp-track>
       {steps.map(([t, d, img], i) => (

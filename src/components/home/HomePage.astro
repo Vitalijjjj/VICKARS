@@ -1,12 +1,12 @@
 ---
 /**
- * Home page composition. Blocks 01–02 are one continuous pinned stage (CinemaStage).
- * Future sections (see src/config/site.ts → homeSections) will be appended below in this order:
- * self-wash · clients · pricing (CTA form) · benefits · reviews · contacts (CTA) · map · footer.
+ * Home page composition. Blocks 01–02 are one continuous pinned stage (CinemaStage); below it the new design
+ * (DeltaSections, copy in i18n/sections.ts) in the sitemap order of src/config/site.ts → homeSections:
+ * self-wash · clients · pricing (CTA form) · benefits · reviews · contacts (CTA + map) · glass footer.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import CinemaStage from '@/components/home/CinemaStage.astro';
-import HomeSections from '@/components/home/HomeSections.astro';
+import { STILL } from '@/config/building';
 import DeltaSections from '@/components/proto/DeltaSections.astro';
 import type { Locale } from '@/i18n/ui';
 
@@ -14,9 +14,8 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 ---
 
-<!-- UA runs the new design (blocks + glass footer inside DeltaSections); RU/EL keep the previous sections
-     until the new copy is translated. -->
-<BaseLayout locale={locale} path="/" footer={locale !== 'uk'} preload="/media/vikcars-render-v3-1.webp">
+<!-- every locale runs the new design; the glass footer lives inside DeltaSections, so no site footer here -->
+<BaseLayout locale={locale} path="/" footer={false} preload={STILL}>
   <CinemaStage locale={locale} />
-  {locale === 'uk' ? <DeltaSections /> : <HomeSections locale={locale} />}
+  <DeltaSections locale={locale} />
 </BaseLayout>

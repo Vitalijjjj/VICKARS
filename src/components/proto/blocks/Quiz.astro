@@ -1,5 +1,9 @@
 ---
 /** «Яка програма догляду потрібна вашому авто?» — quiz CTA over floating tiles at depth (moved from home). */
+import { dirBlocksCopy } from '@/i18n/directions';
+import type { Locale } from '@/i18n/ui';
+interface Props { locale?: Locale }
+const t = dirBlocksCopy[Astro.props.locale ?? 'uk'].quiz;
 const m = '/media/';
 const img = (n: string, sm = false) => `${m}${n}${sm ? '-sm' : ''}.webp`;
 const floaters: [string, number, number, number, number, number][] = [
@@ -21,10 +25,10 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
       ))}
     </div>
     <div class="dl-quiz__mid">
-      <p class="dl-body">Квіз VIK</p>
-      <h2 class="dl-serif dl-serif--l" data-up>Яка програма догляду<br />потрібна вашому авто?</h2>
-      <p class="dl-body" data-up>Від мийки до PPF — чотири питання, тридцять секунд і готова рекомендація з ціною.</p>
-      <div class="dl-cta dl-cta--c" data-up><a class="dl-pill dl-pill--dark" href="#">Пройти квіз</a><a class="dl-round dl-round--accent" href="#" aria-label="Пройти квіз" set:html={arrow} /></div>
+      <p class="dl-body">{t.eyebrow}</p>
+      <h2 class="dl-serif dl-serif--l" data-up set:html={t.title} />
+      <p class="dl-body" data-up>{t.lead}</p>
+      <div class="dl-cta dl-cta--c" data-up><a class="dl-pill dl-pill--dark" href="#">{t.cta}</a><a class="dl-round dl-round--accent" href="#" aria-label={t.cta} set:html={arrow} /></div>
     </div>
   </section>
 

@@ -3,8 +3,12 @@
 import badge from '@/assets/brand/vikcars-badge.svg?raw';
 import { business } from '@/config/business';
 import { srcset } from '@/lib/img';
-interface Props { image?: string }
-const { image = '/media/level-lounge-showroom-v2.webp' } = Astro.props;
+import { dirBlocksCopy } from '@/i18n/directions';
+import { localePath, type Locale } from '@/i18n/ui';
+interface Props { image?: string; locale?: Locale }
+const { image = '/media/level-lounge-showroom-v2.webp', locale = 'uk' } = Astro.props;
+const t = dirBlocksCopy[locale].footer;
+const href = (h: string) => (h.startsWith('/') ? localePath(locale, h) : h);
 const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : '#';
 ---
 
@@ -13,13 +17,12 @@ const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : '#';
   <div class="gf__stage" data-gf-stage><img class="gf__bg" src={image} srcset={srcset(image)} sizes="100vw" alt="" loading="lazy" decoding="async" data-gf-img /></div>
   <i class="gf__gap" aria-hidden="true"></i>
   <footer class="gf__glass" data-gf-foot>
-    <div class="gf__brand"><span set:html={badge} /><p>Преміум-мийка<br />та детейлінг</p></div>
-    <nav><b>Напрямки</b><a href="/levels/car-wash/">00 · Ручна мийка</a><a href="/levels/detailing-studio/">−01 · Детейлінг</a><a href="/levels/lounge-showroom/">+01 · Лаунж</a><a href="/levels/self-wash/">Самомийка</a></nav>
-    <nav><b>Сервіс</b><a href="#pricing">Тарифи</a><a href="#reviews">Відгуки</a><a href="/contacts/">Як нас знайти</a></nav>
+    <div class="gf__brand"><span set:html={badge} /><p set:html={t.tagline} /></div>
+    {t.cols.map(([h, links]) => <nav><b>{h}</b>{links.map(([label, to]) => <a href={href(to)}>{label}</a>)}</nav>)}
     <div class="gf__contact">
-      <small>Телефон</small><a href={tel}>{business.phone}</a>
-      <small>Графік</small><span>Щодня {business.hours}</span>
-      <small>Адреса</small><a href={business.mapsUrl ?? '#'} target="_blank" rel="noopener">Лімасол · маршрут ↗</a>
+      <small>{t.phone}</small><a href={tel}>{business.phone}</a>
+      <small>{t.hours}</small><span>{t.daily} {business.hours}</span>
+      <small>{t.address}</small><a href={business.mapsUrl ?? '#'} target="_blank" rel="noopener">{t.addressValue}</a>
     </div>
     <div class="gf__bar"><span>© 2026 VIK Cars</span><span>UA · RU · EL</span></div>
   </footer>

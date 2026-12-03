@@ -1,11 +1,12 @@
 ---
-import LevelPage from '@/components/levels/LevelPage.astro';
+/** EL direction pages in the new design (copy in i18n/directions.ts). */
+import DirectionPage, { type DirSlug } from '@/components/proto/DirectionPage.astro';
 import { levels } from '@/config/building';
 
 export function getStaticPaths() {
-  return levels.map((l) => ({ params: { slug: l.slug }, props: { id: l.id } }));
+  return levels.map((l) => ({ params: { slug: l.slug } }));
 }
-const { id } = Astro.props;
+const { slug } = Astro.params;
 ---
 
-<LevelPage locale="el" id={id} />
+<DirectionPage slug={slug as DirSlug} locale="el" />

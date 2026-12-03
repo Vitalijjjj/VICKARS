@@ -1,5 +1,9 @@
 ---
 /** «Захист від кіпрського сонця, солі і пилу» — line-art ornament section (moved from home). */
+import { dirBlocksCopy } from '@/i18n/directions';
+import type { Locale } from '@/i18n/ui';
+interface Props { locale?: Locale }
+const t = dirBlocksCopy[Astro.props.locale ?? 'uk'].protect;
 const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
 
@@ -17,13 +21,11 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
       </g>
     </svg>
     <div class="dl-protect__in">
-      <p class="dl-eyebrow">PPF · кераміка · тонування</p>
+      <p class="dl-eyebrow">{t.eyebrow}</p>
       <h2 class="dl-display" data-lines>
-        <span class="ln"><span>Захист <small>від</small></span></span>
-        <span class="ln"><span>кіпрського сонця,</span></span>
-        <span class="ln"><span><small>солі і</small> пилу</span></span>
+        {t.lines.map((l) => <span class="ln"><span set:html={l} /></span>)}
       </h2>
-      <div class="dl-cta dl-cta--c" data-up><a class="dl-pill dl-pill--mint" href="#pricing">Обрати захист</a><a class="dl-round dl-round--ghost" href="#pricing" aria-label="Обрати захист" set:html={arrow} /></div>
+      <div class="dl-cta dl-cta--c" data-up><a class="dl-pill dl-pill--mint" href="#pricing">{t.cta}</a><a class="dl-round dl-round--ghost" href="#pricing" aria-label={t.cta} set:html={arrow} /></div>
     </div>
   </section>
 

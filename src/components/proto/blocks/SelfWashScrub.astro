@@ -7,18 +7,18 @@
  * Sources: materials/working/self-wash-scene. Price per minute is a placeholder.
  */
 import badge from '@/assets/brand/vikcars-badge.svg?raw';
+import { sectionsCopy } from '@/i18n/sections';
+import { localePath, type Locale } from '@/i18n/ui';
 /** intro = the home hand-off from the hero: a light screen with the VIK badge; a shield-shaped hole grows in it
  *  on scroll and opens straight onto this scene (one pinned stage, so there is no seam between the two). */
-interface Props { ctaLabel?: string; ctaHref?: string; intro?: boolean }
-const { ctaLabel = 'Як це працює', ctaHref = '/levels/self-wash/', intro = false } = Astro.props;
+interface Props { ctaLabel?: string; ctaHref?: string; intro?: boolean; locale?: Locale }
+const { locale = 'uk', intro = false } = Astro.props;
+const c = sectionsCopy[locale].selfWash;
+const { ctaLabel = c.cta, ctaHref = localePath(locale, '/levels/self-wash/') } = Astro.props;
 const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // [name, caption, programme colour, icon]
-const progs = [
-  ['Піна', 'Активна піна розм’якшує бруд без контакту', '#ffffff', 'foam'],
-  ['Вода', 'Високий тиск змиває все разом із піною', '#8fd0ff', 'drop'],
-  ['Віск', 'Блиск і тонка захисна плівка', '#ffc76b', 'wax'],
-  ['Осмос', 'Чиста вода — висихає без розводів', '#9ff0d4', 'osmo'],
-];
+const tone = [['#ffffff', 'foam'], ['#8fd0ff', 'drop'], ['#ffc76b', 'wax'], ['#9ff0d4', 'osmo']];
+const progs = c.progs.map(([n, d], i) => [n, d, ...tone[i]]);
 const ic: Record<string, string> = {
   foam: '<circle cx="9" cy="14" r="4.5"/><circle cx="16.5" cy="9" r="3.5"/><circle cx="17" cy="17" r="2.5"/><circle cx="8" cy="6" r="1.8"/>',
   drop: '<path d="M12 3.5s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/><path d="M9.2 15.2a3 3 0 0 0 2.8 2.8"/>',
@@ -41,11 +41,11 @@ const ic: Record<string, string> = {
           ))}
         </div>
         <i class="swk__sep"></i>
-        <b class="swk__time" data-swk-time aria-label="Час на посту">00:00</b>
+        <b class="swk__time" data-swk-time aria-label={c.time}>00:00</b>
         <i class="swk__sep"></i>
-        <b class="swk__bill" data-swk-bill aria-label="До сплати">€ 0.00</b>
+        <b class="swk__bill" data-swk-bill aria-label={c.bill}>€ 0.00</b>
       </div>
-      <ol class="swk__dock glass" aria-label="Програми самомийки">
+      <ol class="swk__dock glass" aria-label={c.dock}>
         {progs.map(([t, , c, k], i) => (
           <li data-swk-dot={i} style={`--c:${c}`}>
             <span class="swk__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ic[k]} /></span>
@@ -54,18 +54,18 @@ const ic: Record<string, string> = {
           </li>
         ))}
       </ol>
-      <p class="swk__note">хвилини рахуються лише поки працює програма · <i class="pt-draft">тариф уточнюється</i></p>
+      <p class="swk__note">{c.note} · <i class="pt-draft">{c.draft}</i></p>
     </div>
 
     {intro && (
       <div class="swk__intro" aria-hidden="true" data-swk-intro>
         <span class="swk__badge" set:html={badge} data-swk-badge />
-        <p class="swk__hint" data-swk-hint>Ласкаво просимо до VIK Cars</p>
+        <p class="swk__hint" data-swk-hint>{c.welcome}</p>
       </div>
     )}
 
     <div class="swk__end" data-swk-end>
-      <h2 class="dl-display dl-display--m"><span class="ln"><span>5 хвилин <small>і ви</small></span></span><span class="ln"><span>на дорозі</span></span></h2>
+      <h2 class="dl-display dl-display--m"><span class="ln"><span set:html={c.end[0]} /></span><span class="ln"><span set:html={c.end[1]} /></span></h2>
       <div class="dl-cta dl-cta--c"><a class="dl-pill" href={ctaHref}>{ctaLabel}</a><a class="dl-round" href={ctaHref} aria-label={ctaLabel} set:html={arrow} /></div>
     </div>
   </div>

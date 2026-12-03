@@ -2,8 +2,11 @@
 import { srcset } from '@/lib/img';
 /** NEW · Кейси (до / після). Light. Case tabs + a draggable before/after slider. In the mockup the "before"
  *  side is the same photo with a grime filter — real before/after shots will replace it. */
-interface Props { cases: { name: string; service: string; time: string; image: string; note: string }[]; isNew?: boolean }
-const { cases, isNew = true } = Astro.props;
+import { dirBlocksCopy } from '@/i18n/directions';
+import type { Locale } from '@/i18n/ui';
+interface Props { cases: { name: string; service: string; time: string; image: string; note: string }[]; isNew?: boolean; locale?: Locale }
+const { cases, isNew = true, locale = 'uk' } = Astro.props;
+const t = dirBlocksCopy[locale].cases;
 ---
 
 <section class="cs dl-sec" data-bg="#f6e4d6" data-theme="light" data-cs>
@@ -12,7 +15,7 @@ const { cases, isNew = true } = Astro.props;
     <filter id="grime"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="4" /><feColorMatrix values="0 0 0 0 0.33  0 0 0 0 0.27  0 0 0 0 0.2  0 0 0 0.95 0" /><feComposite in2="SourceGraphic" operator="in" /><feBlend in="SourceGraphic" mode="multiply" /></filter>
   </svg>
   <header class="cs__head">
-    <h2 class="dl-serif" data-up>Кейси:<br /><em>до</em> і після</h2>
+    <h2 class="dl-serif" data-up set:html={t.title} />
     <div class="cs__tabs" role="tablist" data-up>
       {cases.map((c, i) => <button type="button" role="tab" class:list={{ 'is-on': i === 0 }} aria-selected={i === 0 ? 'true' : 'false'} data-cs-tab={i}>{c.name}</button>)}
     </div>
@@ -20,20 +23,20 @@ const { cases, isNew = true } = Astro.props;
   {cases.map((c, i) => (
     <div class="cs__case" data-cs-case={i} hidden={i !== 0}>
       <div class="cs__ba" style="--p:50%" data-cs-ba>
-        <img class="cs__after" src={c.image} srcset={srcset(c.image)} sizes="(max-width: 900px) 100vw, 90vw" alt={`${c.name} — після`} loading="lazy" draggable="false" />
-        <div class="cs__before"><img src={c.image} srcset={srcset(c.image)} sizes="(max-width: 900px) 100vw, 90vw" alt={`${c.name} — до`} loading="lazy" draggable="false" /></div>
-        <span class="cs__lbl cs__lbl--b">До</span><span class="cs__lbl cs__lbl--a">Після</span>
+        <img class="cs__after" src={c.image} srcset={srcset(c.image)} sizes="(max-width: 900px) 100vw, 90vw" alt={`${c.name} — ${t.after}`} loading="lazy" draggable="false" />
+        <div class="cs__before"><img src={c.image} srcset={srcset(c.image)} sizes="(max-width: 900px) 100vw, 90vw" alt={`${c.name} — ${t.before}`} loading="lazy" draggable="false" /></div>
+        <span class="cs__lbl cs__lbl--b">{t.before}</span><span class="cs__lbl cs__lbl--a">{t.after}</span>
         <span class="cs__handle" aria-hidden="true"><i>‹ ›</i></span>
-        <input type="range" min="0" max="100" value="50" aria-label="Порівняти до і після" data-cs-range />
+        <input type="range" min="0" max="100" value="50" aria-label={t.compare} data-cs-range />
       </div>
       <dl class="cs__meta" data-up>
-        <div><dt>Послуга</dt><dd>{c.service}</dd></div>
-        <div><dt>Час</dt><dd>{c.time}</dd></div>
-        <div><dt>Що зробили</dt><dd>{c.note}</dd></div>
+        <div><dt>{t.service}</dt><dd>{c.service}</dd></div>
+        <div><dt>{t.time}</dt><dd>{c.time}</dd></div>
+        <div><dt>{t.done}</dt><dd>{c.note}</dd></div>
       </dl>
     </div>
   ))}
-  <p class="pt-draft cs__draft">«До» імітоване фільтром — під кожен кейс знімемо справжні фото до і після</p>
+  <p class="pt-draft cs__draft">{t.draft}</p>
 </section>
 
 <style>

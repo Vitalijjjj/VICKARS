@@ -1,5 +1,12 @@
 ---
 /** «Перший на Кіпрі, детейлінг, що дарує час» — statement over a depth collage (moved from the home page). */
+import { dirBlocksCopy } from '@/i18n/directions';
+import { localePath, type Locale } from '@/i18n/ui';
+/** `visit` = where «Як проходить візит» leads: the car-wash page's journey, or #process when the journey is on the same page */
+interface Props { locale?: Locale; visit?: string }
+const locale = Astro.props.locale ?? 'uk';
+const t = dirBlocksCopy[locale].story;
+const visit = Astro.props.visit ?? localePath(locale, '/levels/car-wash/#process');
 const m = '/media/';
 const img = (n: string, sm = false) => `${m}${n}${sm ? '-sm' : ''}.webp`;
 const collage: [string, number, number, number, number, number][] = [
@@ -26,14 +33,12 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
     </div>
     <div class="dl-story__head">
       <h2 class="dl-display" data-lines>
-        <span class="ln"><span>Перший на Кіпрі,</span></span>
-        <span class="ln"><span>детейлінг <small>що</small> дарує</span></span>
-        <span class="ln"><span>час</span></span>
+        {t.lines.map((l) => <span class="ln"><span set:html={l} /></span>)}
       </h2>
       <div class="dl-cta" data-up>
-        <a class="dl-pill" href="/levels/car-wash/#process">Як проходить візит</a><a class="dl-round" href="/levels/car-wash/#process" aria-label="Як проходить візит" set:html={arrow} />
+        <a class="dl-pill" href={visit}>{t.cta}</a><a class="dl-round" href={visit} aria-label={t.cta} set:html={arrow} />
       </div>
-      <p class="dl-lead" data-up>Ручна мийка, детейлінг-студія і лаунж — в одній будівлі. Поки ви відпочиваєте нагорі, ваше авто проходить шлях від огляду до видачі.</p>
+      <p class="dl-lead" data-up>{t.lead}</p>
     </div>
   </section>
 

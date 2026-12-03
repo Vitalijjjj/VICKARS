@@ -2,9 +2,11 @@
 /** Direction page — first screen. The level still is the base layer and carries `view-transition-name: level-window`,
  *  so the building → level transition from the home page lands on the same picture; an optional video loop fades
  *  in over it once it can play. Giant caps title, glass fact chips, CTA to the packages. */
-interface Props { code: string; title: string; lead: string; image: string; video?: string; facts: [string, string][]; isNew?: boolean }
-const { code, title, lead, image, video, facts, isNew = false } = Astro.props;
+interface Props { code: string; title: string; lead: string; image: string; video?: string; facts: [string, string][]; isNew?: boolean; cta?: string }
+const { code, title, lead, image, video, facts, isNew = false, cta = 'Записатися' } = Astro.props;
 import { srcset } from '@/lib/img';
+// the longest word sets a size cap so one long word (e.g. EL «Αυτοεξυπηρέτηση») never runs off a phone screen
+const longest = Math.max(...title.split(/\s+/).map((w) => w.length));
 const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
 
@@ -16,9 +18,9 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
   </div>
   <div class="dh__in">
     <p class="dh__code"><span class="dl-num">{code}</span></p>
-    <h1 class="dl-display" data-lines><span class="ln"><span>{title}</span></span></h1>
+    <h1 class="dl-display" style={`--chars:${longest}`} data-lines><span class="ln"><span>{title}</span></span></h1>
     <p class="dl-lead dl-lead--c" data-up>{lead}</p>
-    <div class="dl-cta dl-cta--c" data-up><a class="dl-pill" href="#pricing">Записатися</a><a class="dl-round" href="#pricing" aria-label="Записатися" set:html={arrow} /></div>
+    <div class="dl-cta dl-cta--c" data-up><a class="dl-pill" href="#pricing">{cta}</a><a class="dl-round" href="#pricing" aria-label={cta} set:html={arrow} /></div>
   </div>
   <ul class="dh__facts" data-up>
     {facts.map(([b, t]) => <li class="dl-glass-card"><b>{b}</b><span>{t}</span></li>)}
@@ -36,6 +38,8 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
   .dh__code { margin: 0; }
   .dh__code .dl-num { font-size: 30px; }
   .dh h1 { view-transition-name: level-title; }
+  /* ≈ 0.64 em per uppercase glyph at the display tracking; 0.68 leaves a little air */
+  .dh h1.dl-display { font-size: min(clamp(3rem, 1rem + 7.4vw, 9.6rem), calc((100vw - 2 * var(--gutter)) / (var(--chars) * 0.68))); }
   .dh__facts { position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter); bottom: 28px; display: flex; justify-content: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
   .dh__facts li { display: flex; align-items: baseline; gap: 10px; padding: 14px 20px; border-radius: 999px; }
   .dh__facts b { font-size: 24px; font-weight: 200; font-style: italic; letter-spacing: -0.03em; }

@@ -1,6 +1,6 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { RENDER, SAFE_BOX, FOCUS, BUILDING, DEPTH, MOBILE_PLATE, type DepthLayer } from '@/config/building';
+import { RENDER, SAFE_BOX, FOCUS, SHOT, BUILDING, DEPTH, MOBILE_PLATE, type DepthLayer } from '@/config/building';
 import { registerScrollTarget, scrollToSection } from './navigation';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -10,7 +10,7 @@ type LevelId = 'up1' | 'ground' | 'down1';
 interface Rect { x: number; y: number; w: number; h: number }
 interface LevelInfo {
   id: LevelId; code: string; name: string; text: string; page: string;
-  image: string; window: Rect; move: 'glass' | 'doors' | 'dive';
+  image: string; window: Rect; move: 'glass' | 'bay' | 'dive';
 }
 
 
@@ -25,9 +25,10 @@ export function initCinemaStage() {
   const camera = section.querySelector<HTMLElement>('[data-camera]')!;
   const frame = section.querySelector<HTMLElement>('[data-frame]')!;
   const still = section.querySelector<HTMLElement>('[data-still]')!;
-  const word = section.querySelector<SVGSVGElement>('[data-word]');
-  const wordInner = section.querySelector<SVGGElement>('[data-word-inner]');
-  const depthStack = section.querySelector<HTMLElement>('[data-depth-stack]');
+  // DETAILING lives in both depth stacks (16:9 frame, portrait plate): every animation drives both
+  const words = Array.from(section.querySelectorAll<SVGSVGElement>('[data-word]'));
+  const wordInners = Array.from(section.querySelectorAll<SVGGElement>('[data-word-inner]'));
+  const depthStacks = Array.from(section.querySelectorAll<HTMLElement>('[data-depth-stack]'));
   const depthLayers = Array.from(section.querySelectorAll<HTMLElement>('[data-depth]'));
   const video = section.querySelector<HTMLVideoElement>('[data-video]')!;
   const underlay = section.querySelector<HTMLElement>('[data-underlay]');
@@ -42,7 +43,9 @@ export function initCinemaStage() {
   const veil = section.querySelector<HTMLElement>('[data-veil]');
   const levelsTitle = section.querySelector<HTMLElement>('[data-levels-title]')!;
   const sw = section.querySelector<HTMLElement>('[data-switch]')!;
-  const markers = Array.from(section.querySelectorAll<HTMLButtonElement>('.marker'));
+  // pins = every label on the facade (show/hide together); markers = the level buttons among them
+  const pins = Array.from(section.querySelectorAll<HTMLElement>('.marker'));
+  const markers = pins.filter((m): m is HTMLButtonElement => !!m.dataset.level);
   const options = Array.from(section.querySelectorAll<HTMLButtonElement>('.levels__opt'));
   const hits = Array.from(section.querySelectorAll<HTMLElement>('[data-hit]'));
   const zones = Array.from(section.querySelectorAll<SVGGElement>('[data-zone]'));
@@ -57,6 +60,7 @@ export function initCinemaStage() {
    * Fit the render so the building (safe box) is never cropped, cover the viewport when that is
    * possible, and compute where the scroll camera should end up. */
   const L = { s: 1, left: 0, top: 0, fw: 0, fh: 0, zoom: 1.2, tx: 0, ty: 0, compact: false, contained: false };
+  let afterLayout = () => {};   // set by the depth-stack loader below
 
   function layout() {
     const vw = pin.clientWidth;
@@ -76,9 +80,9 @@ export function initCinemaStage() {
     let top = vh * (narrow ? 0.47 : 0.52) - safeCy;
     top = fh > vh ? Math.min(0, Math.max(vh - fh, top)) : Math.max(0, Math.min(vh - fh, top));
 
-    // zoom: bring the facade closer while keeping all of it in frame
-    const bw = BUILDING.w * s;
-    const bh = BUILDING.h * s;
+    // zoom: bring the facade closer while keeping all of it (and the self-service wash) in frame
+    const bw = SHOT.w * s;
+    const bh = SHOT.h * s;
     const maxZ = narrow ? 1.12 : 1.4;
     const zoom = Math.max(1.04, Math.min(maxZ, (vw * (narrow ? 0.96 : 0.86)) / bw, (vh * (narrow ? 0.5 : 0.64)) / bh));
 
@@ -111,6 +115,7 @@ export function initCinemaStage() {
     section.classList.toggle('is-contained', L.contained);
     section.classList.toggle('is-compact', L.compact);
     syncScale();
+    afterLayout();
   }
 
   function syncScale() {
@@ -127,13 +132,13 @@ export function initCinemaStage() {
 
   // DETAILING rises from behind the roof once the approved frame is on screen
   const revealWord = () => {
-    if (!wordInner) return;
-    if (reduced) { gsap.set(wordInner, { opacity: 1 }); return; }
-    gsap.fromTo(wordInner, { opacity: 0, y: 150 }, { opacity: 1, duration: 1.4, ease: 'power2.out', delay: 0.15 });
-    gsap.fromTo(wordInner, { y: 150 }, { y: 0, duration: 2.2, ease: 'expo.out', delay: 0.15, immediateRender: false });
+    if (!wordInners.length) return;
+    if (reduced) { gsap.set(wordInners, { opacity: 1 }); return; }
+    gsap.fromTo(wordInners, { opacity: 0, y: 150 }, { opacity: 1, duration: 1.4, ease: 'power2.out', delay: 0.15 });
+    gsap.fromTo(wordInners, { y: 150 }, { y: 0, duration: 2.2, ease: 'expo.out', delay: 0.15, immediateRender: false });
   };
 
-  // set up by the mouse-parallax block below (desktop only); armed once the still is on screen
+  // set up by the depth-parallax block below (mouse or phone tilt); armed once the still is on screen
   let armParallax = () => {};
 
   const showHeroUI = () => {
@@ -227,21 +232,49 @@ export function initCinemaStage() {
     });
   });
 
-  /* ================================================================ depth stack
-   * Three layers that recompose the approved still exactly at rest. Swap them in only once all are decoded;
-   * if any fails, the plain still stays (and the word, which needs the occluding layers, goes with the stack). */
+  /* ================================================================ depth stacks
+   * Two stacks of three layers that recompose a plate exactly at rest: the 16:9 frame's, and on tall
+   * viewports (.is-portrait) the portrait plate's, which then replaces the frame's plate as a whole (same
+   * pixels, incl. the frame's fade). Only the stack the current layout shows is loaded (data-src); it is swapped
+   * in once all its layers are decoded. A failed stack is dropped (its word with it) and the plain still stays. */
   let depthReady = false;
   let onDepthReady = () => {};
-  if (depthStack) {
-    const imgs = Array.from(depthStack.querySelectorAll('img'));
+  const frameStack = still.querySelector<HTMLElement>('[data-depth-stack]');
+  const plateStack = underStill?.querySelector<HTMLElement>('[data-depth-stack]') ?? null;
+  const stackState = new Map<HTMLElement, 'loading' | 'ready' | 'failed'>();
+
+  function loadStack(stack: HTMLElement) {
+    if (stackState.has(stack)) return;
+    stackState.set(stack, 'loading');
+    const imgs = Array.from(stack.querySelectorAll<HTMLImageElement>('img[data-src]'));
+    imgs.forEach((img) => { img.src = img.dataset.src!; });
     Promise.all(imgs.map((img) => img.decode()))
       .then(() => {
-        depthReady = true;
-        still.classList.add('is-depth-ready');
-        onDepthReady();
+        stackState.set(stack, 'ready');
+        stack.parentElement!.classList.add('is-depth-ready');
+        syncDepth();
       })
-      .catch(() => depthStack.remove());
+      .catch(() => {
+        stackState.set(stack, 'failed');
+        stack.remove();
+        syncDepth();
+      });
   }
+
+  function syncDepth() {
+    const portrait = section.classList.contains('is-portrait');
+    let want = portrait && plateStack && stackState.get(plateStack) !== 'failed' ? plateStack : frameStack;
+    if (want && stackState.get(want) === 'failed') want = null;
+    if (want) loadStack(want);
+    const ready = !!want && stackState.get(want) === 'ready';
+    section.classList.toggle('has-plate-depth', ready && want === plateStack);
+    if (ready && !depthReady) {
+      depthReady = true;
+      onDepthReady();
+    }
+  }
+  afterLayout = syncDepth;
+  syncDepth();
 
   /* ================================================================ levels interaction */
   let opened: LevelId | null = null;
@@ -374,7 +407,7 @@ export function initCinemaStage() {
 
   /* ================================================================ building → level transition
    * 1 · focus   the UI steps back, the camera pushes in on the chosen floor (scroll stays where it is)
-   * 2 · signature  00: the glazed sectional doors roll up · +01: light sweeps the glass · −01: dive into the x-ray
+   * 2 · signature  00: we roll into the open car-wash bay · +01: light sweeps the glass · −01: dive into the x-ray
    * 3 · window  the facade opening grows to fill the screen, revealing the level interior
    * 4 · arrive  navigate; the cross-document view transition hands the window + title to the level page */
   const lvt = document.querySelector<HTMLElement>('[data-lvt]');
@@ -404,13 +437,11 @@ export function initCinemaStage() {
 
     const win = lvt.querySelector<HTMLElement>('[data-lvt-win]')!;
     const img = lvt.querySelector<HTMLImageElement>('[data-lvt-img]')!;
-    const doors = lvt.querySelector<HTMLElement>('[data-lvt-doors]')!;
     const glare = lvt.querySelector<HTMLElement>('[data-lvt-glare]')!;
     const title = lvt.querySelector<HTMLElement>('[data-lvt-title]')!;
     lvt.querySelector('[data-lvt-code]')!.textContent = info.code;
     lvt.querySelector('[data-lvt-name]')!.textContent = info.name;
     img.src = info.image;
-    doors.replaceChildren();
 
     // the marker label becomes the page title (view-transition-name: level-title)
     const mk = markers.find((m) => m.dataset.level === id);
@@ -423,8 +454,8 @@ export function initCinemaStage() {
     const fy0 = gsap.getProperty(frame, 'y');
     restore = () => {
       gsap.set(camera, cam0); gsap.set(underlay ? [frame, underlay] : frame, { y: fy0 }); syncScale();
-      gsap.set([...markers, ...levelsUI], { autoAlpha: 1 });
-      lvt.hidden = true; gsap.set([img, doors, glare, title], { clearProps: 'all' }); doors.replaceChildren();
+      gsap.set([...pins, ...levelsUI], { autoAlpha: 1 });
+      lvt.hidden = true; gsap.set([img, glare, title], { clearProps: 'all' });
       closePreview(); setActive(null); leaving = false;
     };
 
@@ -440,28 +471,16 @@ export function initCinemaStage() {
     const push = { x: vc.x - O.x - f * (wc.x - O.x - X), y: vc.y - O.y - f * (wc.y - O.y - Y), scale: Z * f };
 
     const tl = gsap.timeline({ defaults: { ease: 'power3.inOut' } });
-    tl.to([preview, ...markers, ...levelsUI], { autoAlpha: 0, duration: 0.35, ease: 'power2.out' }, 0)
+    tl.to([preview, ...pins, ...levelsUI], { autoAlpha: 0, duration: 0.35, ease: 'power2.out' }, 0)
       .to(camera, { ...push, duration: 0.95, onUpdate: syncScale }, 0)
       .add(() => {
         // the window as it sits on screen after the push
         const r = windowRect(info.window);
         clipTo(win, r, info.move === 'dive' ? 2 : 3);
         lvt.hidden = false;
-        if (info.move === 'doors') {
-          // the doors themselves, cut from the facade on screen, in five sections
-          const n = 5;
-          for (let i = 0; i < n; i++) {
-            const s = document.createElement('i');
-            const top = r.y + (r.h * i) / n;
-            Object.assign(s.style, {
-              top: `${top}px`, height: `${r.h / n + 0.5}px`,
-              backgroundImage: `url(${still.querySelector('img')?.getAttribute('src')})`,
-              backgroundSize: `${r.fr.width}px ${r.fr.height}px`,
-              backgroundPosition: `${r.fr.left}px ${r.fr.top - top}px`,
-            });
-            doors.append(s);
-          }
-          gsap.set(img, { scale: 1.12, transformOrigin: `${r.x + r.w / 2}px ${r.y + r.h / 2}px` });
+        if (info.move === 'bay') {
+          // the bay is open: the interior is already there, deep inside, and we roll towards it
+          gsap.set(img, { opacity: 0, scale: 1.28, transformOrigin: `${r.x + r.w / 2}px ${r.y + r.h * 0.62}px` });
         } else if (info.move === 'glass') {
           gsap.set(img, { opacity: 0, scale: 1.12, transformOrigin: `${r.x + r.w / 2}px ${r.y + r.h / 2}px` });
         } else {
@@ -471,17 +490,15 @@ export function initCinemaStage() {
       .addLabel('sig', 0.92);
 
     // 2 · signature
-    if (info.move === 'doors') {
-      tl.add(() => {
-        gsap.to(doors.children, { yPercent: -102, duration: 0.7, ease: 'power2.in', stagger: { each: 0.05, from: 'end' } });
-      }, 'sig');
+    if (info.move === 'bay') {
+      tl.to(img, { opacity: 1, scale: 1.12, duration: 0.55, ease: 'power2.in' }, 'sig');
     } else if (info.move === 'glass') {
       tl.fromTo(glare, { opacity: 0.9, xPercent: -40 }, { xPercent: 40, opacity: 0, duration: 0.8, ease: 'power2.out' }, 'sig')
         .to(img, { opacity: 1, duration: 0.6, ease: 'power2.out' }, 'sig+=0.15');
     }
 
     // 3 · the window opens to the full screen, the interior settles, the building keeps moving in behind it
-    const open = 0.92 + (info.move === 'doors' ? 0.55 : 0.3);
+    const open = 0.92 + (info.move === 'bay' ? 0.45 : 0.3);
     tl.to(win, { '--t': '0px', '--l': '0px', '--r': '0px', '--b': '0px', '--rad': '0px', duration: 0.9, ease: 'expo.inOut' }, open)
       .to(img, { scale: 1, filter: 'grayscale(0) contrast(1)', duration: 1.0, ease: 'expo.out' }, open)
       .to(camera, { scale: Z * f * 1.12, duration: 0.9, ease: 'power2.in', onUpdate: syncScale }, open)
@@ -497,7 +514,7 @@ export function initCinemaStage() {
   const levelsUI = [levelsTitle, sw];
 
   if (reduced) {
-    gsap.set([...levelsUI, ...markers], { autoAlpha: 1 });
+    gsap.set([...levelsUI, ...pins], { autoAlpha: 1 });
     setInteractive(true);
     window.addEventListener('resize', layout);
     return;
@@ -529,29 +546,42 @@ export function initCinemaStage() {
       0,
     )
     // depth: as the camera moves in, the word sinks behind the building, then clears the stage for the levels
-    .fromTo(word, { yPercent: 0, autoAlpha: 1 }, { yPercent: 4.5, duration: 0.62, ease: 'power2.inOut' }, 0)
-    .to(word, { autoAlpha: 0, duration: 0.12, ease: 'power1.in' }, 0.4)
+    .fromTo(words, { yPercent: 0, autoAlpha: 1 }, { yPercent: (_i: number, el: SVGSVGElement) => Number(el.dataset.wordShift) || 4.5, duration: 0.62, ease: 'power2.inOut' }, 0)
+    .to(words, { autoAlpha: 0, duration: 0.12, ease: 'power1.in' }, 0.4)
     // a quiet "survey" line runs around each level as the levels arrive
     .fromTo(scans, { opacity: 0, strokeDashoffset: 1 }, { opacity: 0.9, strokeDashoffset: 0, duration: 0.14, stagger: 0.05, ease: 'power1.inOut' }, 0.52)
     .to(scans, { opacity: 0, duration: 0.1 }, 0.74)
-    .fromTo(markers, { autoAlpha: 0, filter: 'blur(4px)' }, { autoAlpha: 1, filter: 'blur(0px)', duration: 0.12, stagger: 0.05, ease: 'power2.out' }, 0.6)
+    .fromTo(pins, { autoAlpha: 0, filter: 'blur(4px)' }, { autoAlpha: 1, filter: 'blur(0px)', duration: 0.12, stagger: 0.05, ease: 'power2.out' }, 0.6)
     .fromTo(levelsUI, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.12, stagger: 0.04 }, 0.66)
     .to({}, { duration: 0.2 }); // rest: interactive hold before the next section
 
   const st = tl.scrollTrigger!;
   registerScrollTarget('complex', () => st.start + (st.end - st.start) * 0.86);
 
-  /* ================================================================ mouse depth parallax
-   * Independent of the scroll camera: the timeline owns `camera` (scale/x/y) and the word's <svg>; the cursor
-   * only translates the depth-layer wrappers inside the frame, so no element has two writers.
-   * Desktop pointers only; off for touch, reduced motion (returned above) and Save-Data. */
-  if (depthStack && !saveData && mq('(hover: hover) and (pointer: fine)')) {
-    const glide = { duration: 1.25, ease: 'power3.out' };
-    const movers = depthLayers.map((el) => ({
-      amp: DEPTH.layers[el.dataset.depth as DepthLayer],
-      x: gsap.quickTo(el, 'x', glide),
-      y: gsap.quickTo(el, 'y', glide),
-    }));
+  /* ================================================================ depth parallax: mouse / phone tilt
+   * Independent of the scroll camera: the timeline owns `camera` (scale/x/y) and the words' <svg>; the input
+   * only translates the depth-layer wrappers inside the plates, so no element has two writers.
+   * Desktop: the cursor. Touch screens: the phone's tilt (DeviceOrientation) relative to how it is being held —
+   * a slowly following baseline, so the picture always returns to rest. Off for reduced motion (returned
+   * above) and Save-Data. */
+  const finePointer = mq('(hover: hover) and (pointer: fine)');
+  type OrientationCtor = typeof DeviceOrientationEvent & { requestPermission?: () => Promise<'granted' | 'denied'> };
+  const Orientation = (window as Window & { DeviceOrientationEvent?: OrientationCtor }).DeviceOrientationEvent;
+  const useTilt = !finePointer && !!Orientation;
+  if (depthStacks.length && !saveData && (finePointer || useTilt)) {
+    const amps = finePointer ? DEPTH.layers : DEPTH.tilt;
+    const glide = { duration: finePointer ? 1.25 : 0.8, ease: 'power3.out' };
+    const movers = depthLayers.map((el) => {
+      const a = amps[el.dataset.depth as DepthLayer];
+      // never move a layer further than its stack's mirrored overscan
+      const room = Number(el.closest<HTMLElement>('[data-depth-stack]')?.dataset.overscan) || DEPTH.overscan;
+      const fit = Math.min(1, (room - 2) / Math.max(a.x, a.y));
+      return {
+        amp: { x: a.x * fit, y: a.y * fit },
+        x: gsap.quickTo(el, 'x', glide),
+        y: gsap.quickTo(el, 'y', glide),
+      };
+    });
     let armed = false;
     let inView = true;
     let nx = 0;
@@ -571,25 +601,111 @@ export function initCinemaStage() {
     };
     const toNeutral = () => { nx = 0; ny = 0; apply(); };
 
-    window.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      nx = (e.clientX / window.innerWidth) * 2 - 1;
-      ny = (e.clientY / window.innerHeight) * 2 - 1;
-      if (armed) apply();
-    }, { passive: true });
-    document.documentElement.addEventListener('mouseleave', toNeutral);
-    window.addEventListener('blur', toNeutral);
     window.addEventListener('scroll', () => { if (armed) apply(); }, { passive: true });
     new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; apply(); }).observe(section);
 
     let wanted = false;
+    let onArmed = () => {};
     armParallax = () => {
       wanted = true;
       if (!depthReady) return; // arms as soon as the layers are decoded
       armed = true;
-      apply(); // glides from rest to the cursor — no jump at handoff
+      apply(); // glides from rest to the input — no jump at handoff
+      onArmed();
     };
     onDepthReady = () => { if (wanted) armParallax(); };
+
+    if (finePointer) {
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        nx = (e.clientX / window.innerWidth) * 2 - 1;
+        ny = (e.clientY / window.innerHeight) * 2 - 1;
+        if (armed) apply();
+      }, { passive: true });
+      document.documentElement.addEventListener('mouseleave', toNeutral);
+      window.addEventListener('blur', toNeutral);
+    } else {
+      /* ---- phone tilt */
+      const hint = section.querySelector<HTMLElement>('[data-tilt]');
+      let hintTimer = 0;
+      const dropHint = (delay = 0) => {
+        if (!hint) return;
+        window.clearTimeout(hintTimer);
+        hintTimer = window.setTimeout(() => {
+          hint.classList.remove('is-on');
+          window.setTimeout(() => { hint.hidden = true; }, 900);
+        }, delay);
+      };
+      const showHint = (state: 'move' | 'tap') => {
+        if (!hint) return;
+        hint.dataset.state = state;
+        hint.hidden = false;
+        requestAnimationFrame(() => hint.classList.add('is-on'));
+      };
+
+      let base: { x: number; y: number } | null = null;
+      let lastT = 0;
+      let seen = false;
+      let moved = false;
+      const onOrient = (e: DeviceOrientationEvent) => {
+        if (e.beta == null || e.gamma == null) return;
+        seen = true;
+        // device axes → screen axes (a phone held sideways swaps them)
+        const angle = screen.orientation?.angle ?? Number((window as Window & { orientation?: number }).orientation) ?? 0;
+        let x = e.gamma;
+        let y = e.beta;
+        if (angle === 90) { x = e.beta; y = -e.gamma; }
+        else if (angle === -90 || angle === 270) { x = -e.beta; y = e.gamma; }
+        else if (angle === 180) { x = -e.gamma; y = -e.beta; }
+        const now = performance.now();
+        if (!base) base = { x, y };
+        else {
+          // the resting hold: follows the phone over ~4 s, so a held tilt eases back to the centre
+          const f = 1 - Math.exp(-Math.min(500, now - lastT) / 4000);
+          base.x += (x - base.x) * f;
+          base.y += (y - base.y) * f;
+        }
+        lastT = now;
+        const dx = x - base.x;
+        const dy = y - base.y;
+        nx = gsap.utils.clamp(-1, 1, dx / DEPTH.tiltRange);
+        ny = gsap.utils.clamp(-1, 1, dy / DEPTH.tiltRange);
+        if (!moved && armed && Math.hypot(dx, dy) > 7) { moved = true; dropHint(1600); }
+        if (armed) apply();
+      };
+
+      let listening = false;
+      const listen = () => {
+        if (listening) return;
+        listening = true;
+        window.addEventListener('deviceorientation', onOrient, { passive: true });
+      };
+      document.addEventListener('visibilitychange', () => { if (document.hidden) { base = null; toNeutral(); } });
+
+      const needsTap = typeof Orientation!.requestPermission === 'function';
+      if (needsTap) {
+        // iOS 13+: motion access needs a tap; any tap on the hero (or the chip) asks once
+        let asked = false;
+        const ask = () => {
+          if (asked) return;
+          asked = true;
+          Orientation!.requestPermission!()
+            .then((r) => {
+              if (r === 'granted') { if (hint && !hint.hidden) hint.dataset.state = 'move'; }
+              else dropHint();
+            })
+            .catch(() => { asked = false; }); // not a user gesture (e.g. the end of a scroll) — try the next tap
+        };
+        hint?.addEventListener('click', ask);
+        section.addEventListener('touchend', ask, { passive: true });
+        listen(); // access already granted earlier in this session: events simply start arriving
+        onArmed = () => { if (!seen) showHint('tap'); };
+      } else {
+        listen();
+        // no sensor or no secure context (http): no events, so no hint
+        onArmed = () => { if (seen && !moved) { showHint('move'); dropHint(6000); } };
+      }
+    }
   }
 
   ScrollTrigger.addEventListener('refreshInit', layout);

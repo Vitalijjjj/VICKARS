@@ -1,34 +1,49 @@
 ---
-/** «Чотири напрямки одного сервісу» — editorial list of the four directions (moved from home). */
+/** «Чотири напрямки одного сервісу» — the four directions on the home page, each with its lead, key facts and the
+ *  five steps of a visit, so the floors' information is there even for visitors who never open a level page.
+ *  Words: i18n/directions.ts (the same copy the direction pages use). */
+import { dirCopy, dirBlocksCopy, type DirSlug } from '@/i18n/directions';
+import { localePath, type Locale } from '@/i18n/ui';
+interface Props { locale?: Locale }
+const locale = Astro.props.locale ?? 'uk';
+const t = dirBlocksCopy[locale].directions;
 const m = '/media/';
 const img = (n: string, sm = false) => `${m}${n}${sm ? '-sm' : ''}.webp`;
-const floors = [
-  ['00', 'Ручна мийка', 'level-car-wash-v2', '/levels/car-wash/', 'Шість постів ручної мийки преміум-класу. Піна, мікрофібра й жодних автоматичних щіток — кожне авто миють руками від першого до останнього кроку.'],
-  ['−01', 'Детейлінг-студія', 'level-detailing-studio-v2', '/levels/detailing-studio/', 'Підземний поверх для PPF, кераміки, тонування й тюнінгу. Чиста зона з контрольованим світлом, куди авто опускається ліфтом.'],
-  ['+01', 'Лаунж і шоурум', 'level-lounge-showroom-v2-s1', '/levels/lounge-showroom/', 'Поки авто в роботі — кава, тиша й панорама на пагорби. Тут же консультація з детейлінгу та плівок.'],
-  ['SW', 'Самомийка', 'level-car-wash-v2-s3', '/levels/self-wash/', 'Професійні засоби й обладнання — керуєте ви. Без запису, оплата карткою на посту, чотири програми.'],
+const floors: [string, DirSlug, string][] = [
+  ['00', 'car-wash', 'level-car-wash-v2'],
+  ['−01', 'detailing-studio', 'level-detailing-studio-v2'],
+  ['+01', 'lounge-showroom', 'level-lounge-showroom-v2-s1'],
+  ['SW', 'self-wash', 'level-car-wash-v2-s3'],
 ];
 const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
 
-  <!-- ============================================================ 4 · three levels, editorial list (dark → light) -->
+  <!-- ============================================================ four directions, editorial list (dark → light) -->
   <section class="dl-sec dl-culture" id="services" data-bg="#f6e4d6" data-theme="light">
     <div class="dl-culture__l">
-      <h2 class="dl-serif" data-up>Чотири напрямки<br />одного сервісу</h2>
-      <p class="dl-body" data-up>Будівля працює як маршрут: авто заїжджає на мийку, за потреби опускається в студію, а ви піднімаєтеся в лаунж. Кожен поверх має свою команду, своє світло і свій стандарт якості — і один вхід для вас.</p>
+      <h2 class="dl-serif" data-up set:html={t.title} />
+      <p class="dl-body" data-up>{t.lead}</p>
     </div>
     <div class="dl-culture__r">
-      {floors.map(([code, name, src, href, text]) => (
-        <article class="dl-entry" data-up>
-          <div class="dl-entry__t">
-            <p class="dl-code">{code}</p>
-            <h3 class="dl-serif dl-serif--s">{name}</h3>
-            <div class="dl-cta"><a class="dl-pill dl-pill--light" href={href}>Детальніше</a><a class="dl-round" href={href} aria-label={name} set:html={arrow} /></div>
-          </div>
-          <figure><img src={img(src, true)} alt="" loading="lazy" /></figure>
-          <p class="dl-body dl-entry__d">{text}</p>
-        </article>
-      ))}
+      {floors.map(([code, slug, src]) => {
+        const d = dirCopy[locale][slug];
+        const href = localePath(locale, `/levels/${slug}/`);
+        return (
+          <article class="dl-entry" data-up>
+            <div class="dl-entry__t">
+              <p class="dl-code">{code}</p>
+              <h3 class="dl-serif dl-serif--s">{d.title}</h3>
+              <div class="dl-cta"><a class="dl-pill dl-pill--light" href={href}>{t.more}</a><a class="dl-round" href={href} aria-label={d.title} set:html={arrow} /></div>
+            </div>
+            <figure><img src={img(src, true)} alt="" loading="lazy" /></figure>
+            <div class="dl-entry__d">
+              <p class="dl-body">{d.lead}</p>
+              <ul class="dl-facts">{d.facts.map(([b, f]) => <li><b>{b}</b><span>{f}</span></li>)}</ul>
+              <ol class="dl-steps">{d.steps.map(([s]) => <li>{s}</li>)}</ol>
+            </div>
+          </article>
+        );
+      })}
     </div>
   </section>
 
@@ -43,7 +58,19 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
   .dl-entry figure { margin: 0; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; }
   .dl-entry img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
   .dl-entry:hover img { transform: scale(1.05); }
-  .dl-entry__d { grid-column: 2; font-size: 15px; }
+  /* under the title + photo: lead | facts, then the steps across the whole entry */
+  .dl-entry__d { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; align-items: start; }
+  .dl-steps { grid-column: 1 / -1; }
+  .dl-entry__d .dl-body { font-size: 15px; }
+  /* key facts: a small 2×2 grid of number + word */
+  .dl-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; margin: 0; padding: 0; list-style: none; }
+  .dl-facts li { display: grid; gap: 2px; padding-top: 10px; border-top: 1px solid rgb(36 28 23 / 0.14); }
+  .dl-facts b { font-size: 22px; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); }
+  .dl-facts span { font-size: 13px; color: var(--ink-2); }
+  /* the visit in five steps */
+  .dl-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; counter-reset: st; }
+  .dl-steps li { counter-increment: st; padding: 6px 12px; border-radius: 999px; font-size: 13px; color: var(--ink); background: rgb(36 28 23 / 0.06); }
+  .dl-steps li::before { content: '0' counter(st) ' '; font-weight: 600; color: var(--accent); }
 
   .dl-code { margin: 0 0 6px; font: 600 13px var(--font-sans); color: var(--accent); }
 
@@ -51,6 +78,6 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
     .dl-culture, .dl-journal { grid-template-columns: 1fr; }
     .dl-culture__l { position: static; min-height: 0; }
     .dl-entry { grid-template-columns: 1fr; padding-left: 18px; }
-    .dl-entry__d { grid-column: 1; }
+    .dl-entry__d { grid-column: 1; grid-template-columns: 1fr; }
   }
 </style>

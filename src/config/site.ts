@@ -15,20 +15,20 @@ export interface HomeSection {
   status: Status;
   group: 'space' | 'service' | 'trust' | 'contact';
   primary?: boolean;     // shown directly in the desktop capsule; others go to "More"
-  /** only on these locales' home pages (UA runs the new design, RU/EL still the previous sections) */
+  /** only on these locales' home pages (all locales run the new design now; kept for future per-locale blocks) */
   locales?: Locale[];
 }
 
 /** Home page sections in page order (block 01 hero has no nav entry). */
 export const homeSections: HomeSection[] = [
   { id: 'complex',   label: 'nav.complex',   status: 'live', group: 'space',   primary: true }, // hero + interactive building
-  { id: 'self-wash', label: 'nav.selfWash',  status: 'live', group: 'space',   primary: true, locales: ['uk'] }, // «Скрол = хвилини»
-  { id: 'services',  label: 'nav.services',  status: 'live', group: 'space',   primary: true, locales: ['ru', 'el'] },
-  { id: 'process',   label: 'nav.process',   status: 'live', group: 'service', locales: ['ru', 'el'] },
-  { id: 'clients',   label: 'nav.clients',   status: 'live', group: 'trust',   locales: ['uk'] },   // «Гараж VIK» (photos are placeholders)
+  { id: 'self-wash', label: 'nav.selfWash',  status: 'live', group: 'space',   primary: true }, // «Скрол = хвилини»
+  { id: 'services',  label: 'nav.services',  status: 'live', group: 'space' },   // four directions (facts + steps of each floor)
+  { id: 'process',   label: 'nav.process',   status: 'live', group: 'service' }, // the car's journey
+  { id: 'clients',   label: 'nav.clients',   status: 'live', group: 'trust' },   // «Гараж VIK» (photos are placeholders)
   { id: 'pricing',   label: 'nav.pricing',   status: 'live', group: 'service', primary: true }, // CTA form + packages
   { id: 'benefits',  label: 'nav.benefits',  status: 'live', group: 'service' },              // what you get
-  { id: 'reviews',   label: 'nav.reviews',   status: 'live', group: 'trust',   locales: ['uk'] },   // Google reviews (sample copy until opening)
+  { id: 'reviews',   label: 'nav.reviews',   status: 'live', group: 'trust' },   // Google reviews (sample copy until opening)
   { id: 'contacts',  label: 'nav.contacts',  status: 'live', group: 'contact', primary: true }, // CTA + contacts + map
 ];
 /** sections that exist on this locale's home page */
@@ -50,6 +50,7 @@ export const futurePages = {
   levelLounge: { path: '/levels/lounge-showroom/', status: 'live' as Status },
   levelWash: { path: '/levels/car-wash/', status: 'live' as Status },
   levelStudio: { path: '/levels/detailing-studio/', status: 'live' as Status },
-  selfWash: { path: '/self-wash/', status: 'planned' as Status },
-  contacts: { path: '/contacts/', status: 'planned' as Status },
+  // UA only so far (DirectionPage / contacts in the new design); RU/EL link to the home sections instead
+  selfWash: { path: '/levels/self-wash/', status: 'live' as Status },
+  contacts: { path: '/contacts/', status: 'live' as Status },
 };

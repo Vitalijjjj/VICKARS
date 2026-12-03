@@ -1,11 +1,12 @@
 ---
 /** «Шлях вашого авто» — pinned route through four glass stations; the car rides it with the scroll (moved from home). */
-const journey = [
-  ['Огляд', 'Зустрічаємо, оглядаємо й фотографуємо авто', 'eye', 21, 50],
-  ['Мийка', 'Ручна мийка на одному з 6 постів', 'drop', 44, 66],
-  ['Лаунж', 'Поки авто миють — ви нагорі, в лаунжі', 'cup', 67, 30],
-  ['Видача', 'Майстер перевіряє авто й передає вам', 'key', 89, 50],
-] as const;
+import { dirBlocksCopy } from '@/i18n/directions';
+import type { Locale } from '@/i18n/ui';
+interface Props { locale?: Locale }
+const t = dirBlocksCopy[Astro.props.locale ?? 'uk'].journey;
+// [icon, x %, y %] per station; the words come from i18n/directions.ts
+const place = [['eye', 21, 50], ['drop', 44, 66], ['cup', 67, 30], ['key', 89, 50]] as const;
+const journey = t.stations.map(([a, b], i) => [a, b, ...place[i]] as const);
 const icons: Record<string, string> = {
   eye: '<path d="M4 24s7-11 20-11 20 11 20 11-7 11-20 11S4 24 4 24z"/><circle cx="24" cy="24" r="6"/><path d="M34 9l3-4M14 9l-3-4M24 7V3"/>',
   drop: '<path d="M24 5s12 13 12 22a12 12 0 0 1-24 0C12 18 24 5 24 5z"/><path d="M18 29a6 6 0 0 0 6 6"/>',
@@ -24,7 +25,7 @@ const icons: Record<string, string> = {
       </div>
       <div class="dl-journey__in">
         <div class="dl-journey__head">
-          <h2 class="dl-display dl-display--m" data-lines><span class="ln"><span><small>Шлях</small> вашого авто</span></span></h2>
+          <h2 class="dl-display dl-display--m" data-lines><span class="ln"><span set:html={t.title} /></span></h2>
         </div>
         <div class="dl-track" data-track>
           <svg class="dl-route" aria-hidden="true" data-route><path class="dl-route__rail" data-rail /><path class="dl-route__fill" data-fill /></svg>

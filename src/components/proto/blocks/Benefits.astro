@@ -3,19 +3,15 @@
  *  the «Залишити заявку» button under it (opens the booking pop-up); right: a deck of big glass cards. The section pins and the cards
  *  ride up one by one and stack on each other (the ones below shrink and dim); after the last one the page moves on.
  *  `items` can be overridden per direction page; the third element of an item picks its icon. */
-interface Props { isNew?: boolean; items?: ([string, string] | [string, string, string])[]; image?: string; lead?: string }
+import { sectionsCopy } from '@/i18n/sections';
+import type { Locale } from '@/i18n/ui';
+interface Props { isNew?: boolean; items?: ([string, string] | [string, string, string])[]; image?: string; lead?: string; locale?: Locale }
+const c = sectionsCopy[Astro.props.locale ?? 'uk'].benefits;
 const {
   isNew = true,
   image = '/media/benefits-pedestal-a.webp',   // Higgsfield: the lounge with a lit concrete plinth (materials/working/benefits-pedestal/ped-a.png)
-  lead = 'Стандарт VIK — однаковий для кожного авто, незалежно від послуги й чека.',
-  items = [
-    ['Фотоогляд при прийомі', 'Фіксуємо стан авто до роботи — фото надсилаємо вам у месенджер.', 'cam'],
-    ['Лаунж замість табуретки', 'Кава, Wi-Fi і тиша на другому поверсі, поки працюємо з авто.', 'cup'],
-    ['Відповідальний майстер', 'Одна людина веде ваше авто від прийому до видачі й підписує чек-лист.', 'user'],
-    ['Без черги', 'Шість постів і запис на час — приїжджаєте у своє вікно.', 'clock'],
-    ['Чесна ціна після огляду', 'Називаємо вартість до старту робіт і не змінюємо її по ходу.', 'tag'],
-    ['Гарантія на захист', 'PPF і кераміка — з гарантійним талоном і графіком догляду.', 'shield'],
-  ],
+  lead = c.lead,
+  items = c.items,
 } = Astro.props;
 import { srcset } from '@/lib/img';
 const fallback = ['cam', 'cup', 'user', 'clock', 'tag', 'shield'];
@@ -47,11 +43,11 @@ const ic: Record<string, string> = {
     <div class="bn__media" data-bn-media><img class="bn__bg" src={image} srcset={srcset(image)} sizes="142vw" alt="" loading="lazy" decoding="async" /></div>
     <div class="bn__in">
       <header class="bn__head">
-        <h2 class="bn__title" data-lines><span class="ln"><span class="bn__t1">Що ви</span></span><span class="ln"><span class="bn__t2">отримаєте</span></span></h2>
+        <h2 class="bn__title" data-lines><span class="ln"><span class="bn__t1">{c.t1}</span></span><span class="ln"><span class="bn__t2">{c.t2}</span></span></h2>
         <p class="bn__lead" data-up>{lead}</p>
         <div class="bn__cta" data-up>
-          <a class="dl-pill dl-pill--accent" href="#booking">Залишити заявку</a>
-          <a class="dl-round dl-round--accent" href="#booking" aria-label="Залишити заявку"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="dl-pill dl-pill--accent" href="#booking">{c.cta}</a>
+          <a class="dl-round dl-round--accent" href="#booking" aria-label={c.cta}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </header>
       <div class="bn__side">
