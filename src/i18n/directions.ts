@@ -21,7 +21,7 @@ export interface DirBlocksCopy {
   titleSuffix: string;   // <title>: "<direction> — VIK Cars, Limassol"
   book: string;          // first-screen CTA
   pickPack: string;      // self-wash scene CTA on its own page
-  cases: { title: string; before: string; after: string; compare: string; service: string; time: string; done: string; draft: string };
+  cases: { title: string; before: string; after: string; compare: string; service: string; time: string; done: string; draft: string; film: string; photos: string; prev: string; next: string; projectDraft: string };
   process: string;
   /** home: the four directions with their key facts (so the floors' info is on the home page too) */
   directions: { title: string; lead: string; more: string };
@@ -283,7 +283,7 @@ const elDirs: Record<DirSlug, DirCopy> = {
 const ukBlocks: DirBlocksCopy = {
   titleSuffix: 'VIK Cars, Лімасол',
   book: 'Записатися', pickPack: 'Обрати пакет',
-  cases: { title: 'Кейси:<br /><em>до</em> і після', before: 'До', after: 'Після', compare: 'Порівняти до і після', service: 'Послуга', time: 'Час', done: 'Що зробили', draft: '«До» імітоване фільтром — під кожен кейс знімемо справжні фото до і після' },
+  cases: { title: 'Кейси', before: 'До', after: 'Після', compare: 'Порівняти до і після', service: 'Послуга', time: 'Час', done: 'Що зробили', draft: '«До» імітоване фільтром — під кожен кейс знімемо справжні фото до і після', film: 'Відео проєкту', photos: 'Фото проєкту', prev: 'Попередні фото', next: 'Наступні фото', projectDraft: 'опис робіт уточнюється з клієнтом' },
   process: '<small>Процес</small> роботи',
   directions: { title: 'Чотири напрямки<br />одного сервісу', lead: 'Будівля працює як маршрут: авто заїжджає на мийку, за потреби опускається в студію, а ви піднімаєтеся в лаунж. Кожен поверх має свою команду, своє світло і свій стандарт якості — і один вхід для вас.', more: 'Детальніше' },
   journey: { title: '<small>Шлях</small> вашого авто', stations: [
@@ -309,7 +309,7 @@ const ukBlocks: DirBlocksCopy = {
 const ruBlocks: DirBlocksCopy = {
   titleSuffix: 'VIK Cars, Лимасол',
   book: 'Записаться', pickPack: 'Выбрать пакет',
-  cases: { title: 'Кейсы:<br /><em>до</em> и после', before: 'До', after: 'После', compare: 'Сравнить до и после', service: 'Услуга', time: 'Время', done: 'Что сделали', draft: '«До» имитировано фильтром — под каждый кейс снимем настоящие фото до и после' },
+  cases: { title: 'Кейсы', before: 'До', after: 'После', compare: 'Сравнить до и после', service: 'Услуга', time: 'Время', done: 'Что сделали', draft: '«До» имитировано фильтром — под каждый кейс снимем настоящие фото до и после', film: 'Видео проекта', photos: 'Фото проекта', prev: 'Предыдущие фото', next: 'Следующие фото', projectDraft: 'описание работ уточняется у клиента' },
   process: '<small>Процесс</small> работы',
   directions: { title: 'Четыре направления<br />одного сервиса', lead: 'Здание работает как маршрут: авто заезжает на мойку, при необходимости опускается в студию, а вы поднимаетесь в лаунж. У каждого этажа своя команда, свой свет и свой стандарт качества — и один вход для вас.', more: 'Подробнее' },
   journey: { title: '<small>Путь</small> вашего авто', stations: [
@@ -335,7 +335,7 @@ const ruBlocks: DirBlocksCopy = {
 const elBlocks: DirBlocksCopy = {
   titleSuffix: 'VIK Cars, Λεμεσός',
   book: 'Κλείστε ραντεβού', pickPack: 'Επιλέξτε πακέτο',
-  cases: { title: 'Έργα:<br /><em>πριν</em> και μετά', before: 'Πριν', after: 'Μετά', compare: 'Σύγκριση πριν και μετά', service: 'Υπηρεσία', time: 'Χρόνος', done: 'Τι κάναμε', draft: 'Το «πριν» είναι φίλτρο — για κάθε έργο θα τραβήξουμε πραγματικές φωτογραφίες πριν και μετά' },
+  cases: { title: 'Έργα', before: 'Πριν', after: 'Μετά', compare: 'Σύγκριση πριν και μετά', service: 'Υπηρεσία', time: 'Χρόνος', done: 'Τι κάναμε', draft: 'Το «πριν» είναι φίλτρο — για κάθε έργο θα τραβήξουμε πραγματικές φωτογραφίες πριν και μετά', film: 'Βίντεο του έργου', photos: 'Φωτογραφίες του έργου', prev: 'Προηγούμενες φωτογραφίες', next: 'Επόμενες φωτογραφίες', projectDraft: 'η περιγραφή των εργασιών θα επιβεβαιωθεί με τον πελάτη' },
   process: '<small>Η</small> διαδικασία',
   directions: { title: 'Τέσσερις κατευθύνσεις<br />μίας υπηρεσίας', lead: 'Το κτίριο λειτουργεί σαν διαδρομή: το αυτοκίνητο μπαίνει για πλύσιμο, αν χρειαστεί κατεβαίνει στο studio, κι εσείς ανεβαίνετε στο lounge. Κάθε όροφος έχει τη δική του ομάδα, το δικό του φως και το δικό του πρότυπο ποιότητας — και μία είσοδο για εσάς.', more: 'Περισσότερα' },
   journey: { title: '<small>Η</small> διαδρομή του αυτοκινήτου', stations: [
@@ -360,3 +360,11 @@ const elBlocks: DirBlocksCopy = {
 
 export const dirCopy: Record<Locale, Record<DirSlug, DirCopy>> = { uk: ukDirs, ru: ruDirs, el: elDirs };
 export const dirBlocksCopy: Record<Locale, DirBlocksCopy> = { uk: ukBlocks, ru: ruBlocks, el: elBlocks };
+
+/** Real projects shown in the cases block (media: config/cases.ts). What was done is read off the photos — a DRAFT
+ *  until the client confirms it. */
+export const caseProjects: Record<Locale, { urus: { name: string; service: string; time: string; note: string } }> = {
+  uk: { urus: { name: 'Lamborghini Urus', service: 'Плівка, карбон, тюнінг', time: '—', note: 'Графітова сатинова плівка, карбоновий капот і обвіс, помаранчеві акценти на решітках, сплітері й дифузорі, чорні диски.' } },
+  ru: { urus: { name: 'Lamborghini Urus', service: 'Плёнка, карбон, тюнинг', time: '—', note: 'Графитовая сатиновая плёнка, карбоновый капот и обвес, оранжевые акценты на решётках, сплиттере и диффузоре, чёрные диски.' } },
+  el: { urus: { name: 'Lamborghini Urus', service: 'Μεμβράνη, carbon, tuning', time: '—', note: 'Σατινέ μεμβράνη γραφίτη, καπό και body kit από carbon, πορτοκαλί λεπτομέρειες στις γρίλιες, το splitter και τον διαχύτη, μαύρες ζάντες.' } },
+};

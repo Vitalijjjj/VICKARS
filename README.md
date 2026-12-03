@@ -131,6 +131,14 @@ and `level-title` (marker label → h1); the header keeps `site-header` so it ne
 get a plain navigation from an already full-screen interior; reduced motion navigates directly. Back/forward
 cache: `pageshow` restores the building exactly as it was.
 
+### Cases: real projects
+`blocks/Cases.astro` shows two kinds of case: before/after (`image`, the «before» is still a filter mock-up) and a real
+project (`film` + `gallery`: a muted loop that plays only while on screen and in the open tab, plus a sideways photo
+strip). Media of real projects: `config/cases.ts`; words: `i18n/directions.ts → caseProjects` (what was done is read
+off the photos — a draft until the client confirms). First project: **Lamborghini Urus** («Урус мюнхен 2», originals in
+`materials/source/client/urus-munich-2/`), leading the cases on the home page and the detailing studio page; the 9:16
+reel from that folder is not used (it carries promo titles).
+
 ### Level hero slider
 Four photos per level (`level-<slug>-v2.webp` + `-v2-s1..s3`; sources in `materials/approved/v3/slides-v2/`, hand wash + detailing studio regenerated to the brief), captions in
 `i18n/levels.ts → slides`. The active thumbnail's progress line is the clock (CSS animation, 6 s); `animationend`

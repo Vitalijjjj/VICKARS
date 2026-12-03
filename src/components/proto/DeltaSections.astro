@@ -22,7 +22,8 @@ import Cases from './blocks/Cases.astro';
 import Protect from './blocks/Protect.astro';
 import Quiz from './blocks/Quiz.astro';
 import Journal from './blocks/Journal.astro';
-import { dirCopy } from '@/i18n/directions';
+import { dirCopy, caseProjects } from '@/i18n/directions';
+import { urusMedia } from '@/config/cases';
 import BottomNav from './blocks/BottomNav.astro';
 import { sectionsCopy } from '@/i18n/sections';
 import type { Locale } from '@/i18n/ui';
@@ -33,6 +34,7 @@ const c = sectionsCopy[locale];
 // before/after cases from the direction pages (studio + wash), so they are on the home page too
 const dc = dirCopy[locale];
 const cases = [
+  { ...caseProjects[locale].urus, ...urusMedia, draft: true },   // real project (client, 2026-12-03)
   { ...dc['detailing-studio'].cases![0], image: '/media/level-detailing-studio-v2-s1.webp' },
   { ...dc['car-wash'].cases![1], image: '/media/level-car-wash-v2-s1.webp' },
   { ...dc['detailing-studio'].cases![1], image: '/media/level-detailing-studio-v2-s2.webp' },

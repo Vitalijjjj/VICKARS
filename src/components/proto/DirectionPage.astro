@@ -23,7 +23,8 @@ import Protect from './blocks/Protect.astro';
 import Quiz from './blocks/Quiz.astro';
 import Journal from './blocks/Journal.astro';
 
-import { dirCopy, dirBlocksCopy, type DirSlug } from '@/i18n/directions';
+import { dirCopy, dirBlocksCopy, caseProjects, type DirSlug } from '@/i18n/directions';
+import { urusMedia } from '@/config/cases';
 import type { Locale } from '@/i18n/ui';
 export type { DirSlug };
 
@@ -70,7 +71,11 @@ const D: Record<DirSlug, Dir> = {
 const d = D[slug];
 const t = dirCopy[locale][slug];
 const tb = dirBlocksCopy[locale];
-const cases = t.cases?.map((c, i) => ({ ...c, image: d.caseImages![i] }));
+// the real Urus project leads the detailing studio's cases
+const cases = t.cases && [
+  ...(slug === 'detailing-studio' ? [{ ...caseProjects[locale].urus, ...urusMedia, draft: true }] : []),
+  ...t.cases.map((c, i) => ({ ...c, image: d.caseImages![i] })),
+];
 const steps = t.steps.map(([a, b], i) => [a, b, d.stepImages[i]] as [string, string, string]);
 const benefits = t.benefits.map(([a, b], i) => [a, b, d.icons[i]] as [string, string, string]);
 ---
