@@ -108,7 +108,7 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
   .dl {
     --dk: #1d1815; --cream: #f4e6d8; --cream-2: rgb(244 230 216 / 0.66); --peach: #f6e4d6; --ink: #241c17; --ink-2: #6a5b50;
     --mint: #dff3e4;
-    position: relative; background: var(--paper); color: var(--ink); overflow: hidden;
+    position: relative; background: var(--paper); color: var(--ink); overflow: hidden; overflow: clip; /* clip, not hidden: hidden makes .dl a scroll container and breaks position: sticky inside (e.g. the four-directions title) */
     font-family: var(--font-sans);
   }
   .dl[data-theme='dark'] { color: var(--cream); }

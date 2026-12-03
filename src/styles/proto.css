@@ -3,7 +3,7 @@
 .dl {
   --dk: #1d1815; --cream: #f4e6d8; --cream-2: rgb(244 230 216 / 0.66); --peach: #f6e4d6; --ink: #241c17; --ink-2: #6a5b50;
   --mint: #dff3e4; --glass: rgb(255 255 255 / 0.07); --glass-line: rgb(255 255 255 / 0.18);
-  position: relative; background: var(--paper); color: var(--ink); overflow: hidden; font-family: var(--font-sans);
+  position: relative; background: var(--paper); color: var(--ink); overflow: hidden; overflow: clip; /* clip, not hidden: hidden makes .dl a scroll container and breaks position: sticky inside (e.g. the four-directions title) */ font-family: var(--font-sans);
 }
 .dl section[data-theme='dark'] { color: var(--cream); }
 .dl-sec { position: relative; padding: clamp(110px, 12vw, 190px) var(--gutter); }
