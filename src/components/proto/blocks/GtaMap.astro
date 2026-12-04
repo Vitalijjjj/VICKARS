@@ -122,6 +122,19 @@ const pois: [number, number, string, string, string][] = [
   .gm__note[hidden] { display: none; }
   .gm__keys { display: grid; gap: 7px; margin: 0; padding: 10px 0 0; list-style: none; font-size: 13px; border-top: 1px solid rgb(255 255 255 / 0.12); }
   .gm__keys li { display: flex; align-items: center; gap: 10px; }
+  /* compact legend (one-screen contacts block) */
+  :global(.cm:not(.cm--tall)) .gm__legend { top: 20px; right: 20px; gap: 8px; padding: 14px 16px; }
+  :global(.cm:not(.cm--tall)) .gm__eta b { font-size: 26px; }
+  :global(.cm:not(.cm--tall)) .gm__keys { gap: 5px; font-size: 12.5px; }
+  @media (max-width: 900px) {
+    /* phone, one-screen contacts: the legend shrinks to one strip — time · distance · «route from me» */
+    :global(.cm:not(.cm--tall)) .gm__legend { left: 10px; right: 10px; top: 10px; gap: 4px 10px; padding: 10px 12px; }
+    :global(.cm:not(.cm--tall)) .gm__legend-h, :global(.cm:not(.cm--tall)) .gm__from { display: none; }
+    :global(.cm:not(.cm--tall)) .gm__eta { grid-row: 1; white-space: nowrap; gap: 8px; }
+    :global(.cm:not(.cm--tall)) .gm__eta b { font-size: 18px; }
+    :global(.cm:not(.cm--tall)) .gm__eta span { font-size: 13px; }
+    :global(.cm:not(.cm--tall)) .gm__me { grid-row: 1; height: 34px; }
+  }
   .gm__k { display: grid; place-items: center; width: 20px; height: 20px; flex: none; border-radius: 50%; background: #111; box-shadow: 0 0 0 1.5px #fff; font: 700 11px/1 var(--font-sans); }
   .gm__k :global(svg) { width: 12px; height: auto; }
   .gm__k--route { height: 4px; border-radius: 2px; background: #a35cff; box-shadow: 0 0 8px #a35cff; }

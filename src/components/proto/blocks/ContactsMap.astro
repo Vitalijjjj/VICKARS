@@ -70,10 +70,41 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14L14 6M7
   .cm__ico :global(svg) { width: 16px; height: 16px; }
   .cm__form { display: flex; gap: 8px; margin-top: auto; }
   .cm__form .dl-field { flex: 1; min-width: 0; }
+  /* ---------- one screen (home + level pages; the contacts page keeps the tall map): a compact title, the map
+     fills the rest of the viewport, the card and the legend are tighter (client, 2026-12-04) */
+  .cm:not(.cm--tall) { display: flex; flex-direction: column; height: 100vh; height: 100svh; min-height: 640px; padding-bottom: var(--gutter); }
+  .cm:not(.cm--tall) .cm__title.dl-sec { padding: calc(var(--header-h, 72px) + 22px) var(--gutter) 18px; }
+  .cm:not(.cm--tall) .cm__title .dl-eyebrow { margin-bottom: 8px; }
+  .cm:not(.cm--tall) .cm__title .dl-display--m { font-size: clamp(2.2rem, 1rem + 3vw, 4.4rem); }
+  .cm:not(.cm--tall) .cm__map { flex: 1; height: auto; min-height: 420px; }
+  .cm:not(.cm--tall) .cm__card { left: 20px; top: 20px; bottom: auto; max-height: calc(100% - 40px); gap: 14px; padding: 24px; }   /* hugs its content */
+  .cm:not(.cm--tall) .cm__card h3 { font-size: 28px; }
+  .cm:not(.cm--tall) .cm__card dl { gap: 8px 14px; font-size: 15px; }
+  .cm:not(.cm--tall) .cm__msg a { width: 42px; height: 42px; }
+  .cm:not(.cm--tall) .cm__msg :global(svg) { width: 20px; height: 20px; }
+
   @media (max-width: 900px) {
     .cm__map { height: auto; min-height: 0; display: grid; margin: 0 12px; }
     .cm__canvas { position: relative; height: 62vh; }
     .cm__card { position: relative; left: auto; top: auto; bottom: auto; width: auto; border-radius: 0 0 26px 26px; background: rgb(24 20 18 / 0.92); }
+    /* phone, one screen: smaller title, a shorter map, the card in three tight rows (facts · chats + buttons · call-back) */
+    .cm:not(.cm--tall) { height: auto; min-height: 100svh; padding-bottom: calc(var(--bnav-lift, 0px) + 8px); }
+    .cm:not(.cm--tall) .cm__title.dl-sec { padding: calc(var(--header-h, 64px) + 14px) var(--gutter) 12px; }
+    .cm:not(.cm--tall) .cm__title .dl-display--m { font-size: 2.1rem; }
+    .cm:not(.cm--tall) .cm__map { flex: none; min-height: 0; }
+    .cm:not(.cm--tall) .cm__canvas { height: 38svh; min-height: 260px; }
+    .cm:not(.cm--tall) .cm__card { left: auto; top: auto; bottom: auto; max-height: none; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 8px; padding: 16px; }
+    .cm:not(.cm--tall) .cm__card > * { flex: 1 1 100%; }
+    .cm:not(.cm--tall) .cm__pin, .cm:not(.cm--tall) .cm__card h3 { display: none; }
+    .cm:not(.cm--tall) .cm__card dl { grid-template-columns: 74px 1fr; gap: 4px 10px; font-size: 14px; }
+    .cm:not(.cm--tall) .cm__card dt { font-size: 11px; }
+    .cm:not(.cm--tall) .cm__card > .cm__msg { flex: 0 0 auto; gap: 4px; }
+    .cm:not(.cm--tall) .cm__msg a { width: 36px; height: 36px; }
+    .cm:not(.cm--tall) .cm__msg :global(svg) { width: 18px; height: 18px; }
+    .cm:not(.cm--tall) .cm__card > .cm__btns { flex: 1 1 0; justify-content: flex-end; gap: 6px; }
+    .cm:not(.cm--tall) .cm__btns { flex-wrap: nowrap; }
+    .cm:not(.cm--tall) .cm__btns :global(.dl-pill) { height: 38px; padding: 0 12px; font-size: 13.5px; white-space: nowrap; }
+    .cm:not(.cm--tall) .cm__form { margin-top: 0; }
   }
 </style>
 
