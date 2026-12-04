@@ -1,13 +1,15 @@
 ---
 /** «Що ви отримаєте». Full-bleed photo (the lounge panorama). Left: the title with the lead and
- *  the «Залишити заявку» button under it (opens the booking pop-up); right: a deck of big glass cards. The section pins and the cards
+ *  the «Залишити заявку» button under it (opens the booking pop-up); right: the six glass cards — by default a 2 × 3 grid on one screen (layout grid); layout stack pins the section and the cards
  *  ride up one by one and stack on each other (the ones below shrink and dim); after the last one the page moves on.
  *  `items` can be overridden per direction page; the third element of an item picks its icon. */
 import { sectionsCopy } from '@/i18n/sections';
 import type { Locale } from '@/i18n/ui';
-interface Props { isNew?: boolean; items?: ([string, string] | [string, string, string])[]; image?: string; lead?: string; locale?: Locale }
+/** layout: 'stack' = the pinned deck that rides up with the scroll; 'grid' = all six cards on one screen, no pin */
+interface Props { isNew?: boolean; items?: ([string, string] | [string, string, string])[]; image?: string; lead?: string; locale?: Locale; layout?: 'stack' | 'grid' }
 const c = sectionsCopy[Astro.props.locale ?? 'uk'].benefits;
 const {
+  layout = 'grid',   // client's pick (2026-12-04): all six cards on one screen; 'stack' keeps the old pinned deck
   isNew = true,
   image = '/media/benefits-pedestal-a.webp',   // Higgsfield: the lounge with a lit concrete plinth (materials/working/benefits-pedestal/ped-a.png)
   lead = c.lead,
@@ -36,7 +38,7 @@ const ic: Record<string, string> = {
 };
 ---
 
-<section class="bn" id="benefits" data-bg="#1d1815" data-theme="dark" data-bn>
+<section class:list={['bn', { 'bn--grid': layout === 'grid' }]} id="benefits" data-bg="#1d1815" data-theme="dark" data-bn data-bn-layout={layout}>
   {isNew && <span class="pt-new">Новий блок · Що ви отримаєте</span>}
   <div class="bn__stage" data-bn-stage>
     <!-- the photo opens from a rounded card to full-bleed on the way in and folds back on the way out -->
@@ -105,8 +107,36 @@ const ic: Record<string, string> = {
   .bn__card h3 { margin: 0; font-size: clamp(26px, 20px + 0.9vw, 34px); font-weight: 500; letter-spacing: -0.035em; }
   .bn__card p { margin: 0; max-width: 40ch; font-size: 17px; line-height: 1.5; color: rgb(255 255 255 / 0.85); }
 
+  /* ---------- grid layout: all six cards on one screen, no pin */
+  .bn--grid .bn__in { max-width: 1320px; grid-template-columns: 0.72fr 1.28fr; }
+  .bn--grid .bn__deck { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; perspective: none; }
+  .bn--grid .bn__deck::before, .bn--grid .bn__deck::after { display: none; }
+  .bn--grid .bn__card { position: relative; top: auto; height: auto; gap: 8px; padding: 20px 22px 22px; border-radius: 22px; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), inset 0 0 0 1px rgb(255 255 255 / 0.2), 0 18px 40px rgb(0 0 0 / 0.28); }
+  .bn--grid .bn__top { margin-bottom: 6px; }
+  .bn--grid .bn__ico { width: 44px; height: 44px; border-radius: 14px; }
+  .bn--grid .bn__ico svg { width: 22px; height: 22px; }
+  .bn--grid .bn__top em { font-size: 32px; }
+  .bn--grid .bn__card h3 { font-size: clamp(18px, 14px + 0.5vw, 22px); letter-spacing: -0.025em; }
+  .bn--grid .bn__card p { font-size: 14.5px; line-height: 1.45; }
+
   @media (max-width: 900px) {
     .bn__stage { min-height: 0; }
+    /* grid on a phone: the whole block in one screen — title, then a 2 × 3 grid of compact tiles */
+    .bn--grid .bn__stage { height: auto; min-height: 100svh; }
+    .bn--grid .bn__in { grid-template-columns: 1fr; gap: 16px; }
+    .bn--grid .bn__lead { display: none; }
+    .bn--grid .bn__in { padding-bottom: calc(var(--bnav-lift, 0px) + 10px); }   /* clear the phone bottom bar */
+    .bn--grid .bn__t1 { font-size: 2.9rem; }
+    .bn--grid .bn__t2 { font-size: 2.1rem; }
+    .bn--grid .bn__cta { margin-top: 2px; }
+    .bn--grid .bn__deck { gap: 8px; }
+    .bn--grid .bn__card { padding: 12px 12px 14px; border-radius: 16px; gap: 4px; }
+    .bn--grid .bn__top { margin-bottom: 2px; }
+    .bn--grid .bn__ico { width: 32px; height: 32px; border-radius: 10px; }
+    .bn--grid .bn__ico svg { width: 17px; height: 17px; }
+    .bn--grid .bn__top em { font-size: 20px; }
+    .bn--grid .bn__card h3 { font-size: 14px; line-height: 1.2; }
+    .bn--grid .bn__card p { font-size: 11.5px; line-height: 1.35; }
     .bn__in { grid-template-columns: 1fr; gap: 18px; padding-top: calc(var(--header-h) + 16px); padding-bottom: 16px; align-content: start; }
     .bn__head { gap: 10px; }
     .bn__lead { font-size: 15px; }
@@ -128,6 +158,11 @@ const ic: Record<string, string> = {
     const stage = sec.querySelector<HTMLElement>('[data-bn-stage]')!, media = sec.querySelector<HTMLElement>('[data-bn-media]')!;
     const cards = Array.from(sec.querySelectorAll<HTMLElement>('[data-bn-card]'));
     const N = cards.length, STEP = 14;   // px each stacked card peeks above the next
+    if (sec.dataset.bnLayout === 'grid') {
+      // grid: no pin — the cards just rise in, one after another, when the block arrives
+      if (!reduced) gsap.from(cards, { opacity: 0, y: 30, duration: 0.9, stagger: 0.07, ease: 'power3.out', scrollTrigger: { trigger: sec, start: 'top 55%', once: true } });
+      return;
+    }
     if (reduced) { cards.forEach((c, i) => gsap.set(c, { y: i * STEP })); return; }
 
     // the deck: card 0 is in place, every next one rides up from below and lands STEP px lower; those under it shrink + dim

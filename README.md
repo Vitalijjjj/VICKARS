@@ -174,7 +174,8 @@ advances; hover / hidden tab pauses; reduced motion: manual only.
 **Current (all locales):** below the hero every home page runs the new design — `components/proto/DeltaSections.astro`
 with the blocks `SelfWashScrub` · `Story` · `Directions` (`#services`: lead, key facts and the five visit steps of each
 floor) · `Journey` (`#process`) · `Cases` (before/after) · garage (`#clients`) · `Protect` · `Tariffs` (three hand-wash
-tickets, no tabs, + booking pop-up) · `Benefits` · `Quiz` · `Reviews` · `Journal` · `ContactsMap` (+ `GtaMap`) · Limassol finale with the
+tickets, no tabs, + booking pop-up) · `Benefits` (all six cards on one screen, 2 × 3 grid, no pin — the client's
+pick of 2026-12-04; `layout="stack"` brings back the scrolling deck) · `Quiz` · `Reviews` · `Journal` · `ContactsMap` (+ `GtaMap`) · Limassol finale with the
 glass footer. On phones a bottom bar (`BottomNav`: services · prices · a raised red «book» button · contacts ·
 WhatsApp — `business.whatsapp`, assumed to be the main phone number) slides in from block 02 and steps aside over
 the glass footer; the level switch, level preview and self-wash HUD lift above it. Since 2026-12-03 the direction pages' key blocks are repeated on the home page — not every visitor opens a
