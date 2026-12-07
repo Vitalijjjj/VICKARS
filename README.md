@@ -175,6 +175,13 @@ page (`GlassFooter panel`). Cases, tariffs, garage, protection and the quiz lost
 (`.dl-screen` in `styles/proto.css`: viewport-tall, clear of the header, content centred). The hero keeps its zoom —
 the client is happy with the first screen. Left a little over: map + footer on a phone (≈ 1.1).
 
+### Reviews: compact
+`blocks/Reviews.astro` (client, 2026-12-07): about 0.6 of a screen — smaller Google-style cards (300 px, three lines of
+text, the owner's reply in two), a smaller score row, no «helpful / share» row; phones swipe (no arrows) and keep just
+the score and «Написати відгук». The reviews are still sample copy until the real Google ones are connected.
+The stretch around it is tight too: the quiz is 80 % of a screen, the reviews have 40 / 28 px of padding and the
+journal 64 / 72 px (from the quiz button to the journal: 1505 → 904 px on desktop, 1413 → 840 px on a phone).
+
 ### Cases: cards + a pop-up
 `blocks/Cases.astro` (client, 2026-12-07): a row of cards that scrolls sideways (arrows on desktop, swipe on phones).
 Each card is a before/after slider (the «before» is still a filter mock-up until real shots exist) over a short
