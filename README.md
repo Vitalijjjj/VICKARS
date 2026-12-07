@@ -101,6 +101,14 @@ level outlines, hit areas and markers stay locked to the facade.
 Touch screens (phones, tablets) have **no scroll zoom** (client, 2026-12-03): the picture stays put, the hero foot
 leaves and the level switch arrives, DETAILING stays, and the tilt depth runs the whole time. Off for reduced motion and Save-Data.
 
+**Hero foot.** Desktop (> 900 px): the editorial line — brand · a glass scroll node · the three levels. The line is
+also the scroll progress: as the camera moves in, the words fade, the node stays, red fills the line from the node
+outwards to both ends and the node's hint turns into a percentage (0 % at the hero, 100 % when the levels become
+clickable), then line and node step aside (`.foot__fill` / `.foot__pct`, driven from the zoom's ScrollTrigger in
+`cinema.ts`; desktop only, not with reduced motion). Phones and tablets (≤ 900 px, client 2026-12-07, audience 40–50): a plain question «Що вас
+цікавить?», three glass tiles in words — «Мийка авто», «Детейлінг і плівка», «Зона відпочинку» (each opens its level;
+on a phone that is the level's page) — and a red «Записатися» that opens the booking pop-up. Copy: `hero.*` in `i18n/ui.ts`.
+
 **Phones — tilt parallax.** On touch screens the same layers follow the phone's tilt (`deviceorientation`;
 `DEPTH.tilt`, full deflection at `DEPTH.tiltRange` = 16° away from a resting hold that follows the phone over ~4 s,
 so a held tilt eases back to the centre; axes follow the screen orientation). iOS 13+ asks for motion access

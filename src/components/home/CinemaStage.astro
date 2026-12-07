@@ -15,6 +15,12 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 
+// hero foot (client, 2026-12-07 — variant B, for a 40–50 audience): the three levels as plain-word doors + book
+const doors = (['ground', 'down1', 'up1'] as const).map((id) => ({
+  id,
+  title: t(`hero.${id}.title` as const),
+  sub: t(`hero.${id}.sub` as const),
+}));
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 // the self-service wash marker links to its home section, which only the UA page has for now
 const hasSelfWash = homeSectionsFor(locale).some((sec) => sec.id === SELF_WASH.section);
@@ -229,24 +235,28 @@ const tiltCopy = {
 
     <div class="cinema__ui">
 
-      <!-- hero foot — editorial line: brand · scroll (a glass node on the line) · what comes next -->
-      <div class="foot">
+      <!-- hero foot -->
+      <div class="foot" data-foot>
+        <!-- desktop: the line fills from the glass node outwards, left and right, while the scroll camera moves in -->
+        <span class="foot__fill" aria-hidden="true" data-foot-fill></span>
         <!-- touch screens: the depth answers the phone's tilt; this chip says so (iOS: a tap grants motion access) -->
         <button type="button" class="tilt" data-tilt data-state="move" hidden>
           <span class="tilt__phone" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="4.5" y="1.5" width="7" height="13" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.2" /><path d="M7 12.4h2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" /></svg></span>
           <span class="tilt__move">{tiltCopy.move}</span>
           <span class="tilt__tap">{tiltCopy.tap}</span>
         </button>
-        <p class="foot__brand">
+        <!-- desktop (unchanged): brand · scroll node on the line · the three levels -->
+        <p class="foot__brand" data-foot-text>
           <span class="foot__name">VIK Cars</span>
           <span class="foot__meta">{t('hero.caption')}</span>
         </p>
         <a class="foot__scroll" href="#complex" data-scroll-to="complex" aria-label={t('hero.scroll')}>
           <span class="foot__ring" aria-hidden="true"><span class="foot__arrow"><svg viewBox="0 0 16 16"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg></span></span>
-          <span class="foot__hint" aria-hidden="true">{t('hero.scroll')}</span>
+          <span class="foot__hint" aria-hidden="true" data-foot-text>{t('hero.scroll')}</span>
+          <b class="foot__pct" aria-hidden="true" data-foot-pct>0%</b>
         </a>
         <!-- what comes next: the three levels as a mini section of the building; each row jumps to its level -->
-        <nav class="foot__next" aria-label={t('levels.title')}>
+        <nav class="foot__next" data-foot-text aria-label={t('levels.title')}>
           <span class="foot__label">{t('levels.title')}<svg class="foot__go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 4v5H4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
           <ul class="foot__levels">
             {levels.map((l) => (
@@ -258,8 +268,17 @@ const tiltCopy = {
             ))}
           </ul>
         </nav>
+        <!-- phones and tablets (client, 2026-12-07 — audience 40–50): a plain question, three doors and «book» -->
+        <p class="foot__q" data-foot-text>{t('hero.q')}</p>
+        <ul class="foot__doors" data-foot-text>
+          {doors.map((d) => (
+            <li><a class="foot__door" href="#complex" data-goto-level={d.id}><b>{d.title}</b><span>{d.sub}</span><svg class="foot__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a></li>
+          ))}
+          <li class="foot__bookli"><a class="foot__book" href="#booking">{t('cta.book')}</a></li>
+        </ul>
       </div>
     </div>
+
 
     <!-- BLOCK 02 — Interactive building -->
     <section class="levels" id="complex" aria-labelledby="levels-title" data-levels>
@@ -731,6 +750,57 @@ const tiltCopy = {
   :global(.cinema.is-contained) .foot__next,
   :global(.cinema.is-contained) .foot__hint { text-shadow: none; }
 
+  /* ---------------------------------------------------------- hero foot: phones and tablets
+   * Client, 2026-12-07 (audience 40–50): no codes, no "scroll to explore" — a plain question, three big doors in
+   * words (each opens its level) and a red «book». Glass tiles in the header's material. Desktop keeps the line. */
+  .foot__q, .foot__doors { display: none; }
+  @media (max-width: 900px) {
+    .foot { display: grid; grid-template-columns: 1fr; gap: 12px; bottom: calc(var(--gutter) * 0.75 + env(safe-area-inset-bottom, 0px)); }
+    .foot::before, .foot__brand, .foot__scroll, .foot__next { display: none; }
+    /* light over the shaded road, also when the portrait plate counts as «contained» */
+    .foot__q { display: block; margin: 0; font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; text-align: center; color: rgb(255 251 244 / 0.97); text-shadow: 0 1px 16px rgb(0 0 0 / 0.35); }
+    .foot__doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; pointer-events: auto; }
+    .foot__bookli { grid-column: 1 / -1; }
+    .foot__door {
+      display: grid; place-content: center; min-height: 64px; padding: 12px 8px; border-radius: 16px; text-align: center; color: var(--ink);
+      background: linear-gradient(180deg, rgb(255 255 255 / 0.84), rgb(255 255 255 / 0.64));
+      -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), 0 12px 28px -14px rgb(20 16 10 / 0.55);
+      -webkit-tap-highlight-color: transparent; transition: transform 0.3s var(--ease-out);
+    }
+    .foot__door:active, .foot__book:active { transform: scale(0.97); }
+    .foot__door b { font-size: 0.9375rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+    .foot__door span, .foot__door .foot__go { display: none; }
+    .foot__book {
+      display: flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 999px;
+      font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; color: #fff;
+      background: linear-gradient(180deg, #ff4a52, var(--accent) 55%, var(--accent-deep));
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 12px 28px -10px rgb(var(--accent-rgb) / 0.7);
+      -webkit-tap-highlight-color: transparent; transition: transform 0.3s var(--ease-out);
+    }
+  }
+
+  /* ---------------------------------------------------------- scroll progress (desktop zoom)
+   * The foot's line is the progress bar: while the camera moves in, the brand and the levels fade, the glass node
+   * stays, and red fills the line from the node outwards to both ends; the hint under the node turns into the
+   * percentage. At 100 % the levels become clickable and the line steps aside (cinema.ts). */
+  .foot__fill {
+    position: absolute; left: 0; right: 0; top: 0; height: 2px; margin-top: -0.5px; pointer-events: none;
+    background: linear-gradient(90deg, transparent, var(--accent) 9%, #ff5a60 50%, var(--accent) 91%, transparent);
+    transform: scaleX(0); transform-origin: 50% 50%;
+    box-shadow: 0 0 12px rgb(var(--accent-rgb) / 0.45);
+  }
+  .foot__scroll { position: relative; }
+  .foot__pct {
+    position: absolute; left: 50%; bottom: 0; translate: -50% 0;
+    font-size: var(--fs-small); font-weight: 600; font-variant-numeric: tabular-nums; color: rgb(255 251 244 / 0.97);
+    text-shadow: 0 1px 14px rgb(0 0 0 / 0.3); opacity: 0; transition: opacity 0.4s var(--ease-out);
+  }
+  .foot.is-going .foot__pct { opacity: 1; }
+  :global(.cinema.is-contained) .foot__pct { color: var(--ink); text-shadow: none; }
+  @media (max-width: 900px) { .foot__fill { display: none; } }
+
+
   /* ---------------------------------------------------------- block 02 UI */
   .levels { position: absolute; inset: 0; pointer-events: none; }
   .levels__title {
@@ -856,12 +926,18 @@ const tiltCopy = {
   :global(.cinema.is-compact) .preview__go { margin-top: 12px; padding-top: 10px; }
 
   @media (max-width: 720px) {
-    /* brand on the left, the glass node at the right end of the line; "next" lives in the levels switch */
-    .foot { grid-template-columns: 1fr auto; }
-    .foot__next, .foot__hint { display: none; }
-    .foot__scroll { margin-top: -22px; }
-    .foot__ring { width: 44px; height: 44px; }
     .levels__opt { min-width: 0; padding: 8px 12px; }
+  }
+  /* phones and portrait tablets: the question centred, three short tiles (titles only) and «book» full width */
+  @media (max-width: 900px) {
+    .foot { gap: 12px; }
+    .foot__q { font-size: 1rem; text-align: center; }
+    .foot__doors { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .foot__bookli { grid-column: 1 / -1; }
+    .foot__door { min-height: 64px; padding: 12px 8px; border-radius: 16px; gap: 2px; place-content: center; text-align: center; }
+    .foot__door b { font-size: 0.9375rem; line-height: 1.2; }
+    .foot__door span, .foot__go { display: none; }
+    .foot__book { min-height: 54px; border-radius: 999px; }
   }
 
   /* ---------------------------------------------------------- tilt hint (touch screens) */
@@ -902,9 +978,8 @@ const tiltCopy = {
   .tilt[data-state='move'] .tilt__tap,
   .tilt[data-state='tap'] .tilt__move { display: none; }
 
-  /* ---------------------------------------------------------- phones (portrait): a quieter first screen
-   * Just the picture, DETAILING and one centred line: the glass scroll node sits in the middle of the rule,
-   * the place under it; the logo is already in the header. A soft shade keeps the light type readable. */
+  /* ---------------------------------------------------------- phones (portrait)
+   * A shade under the hero foot keeps the question readable over the road. */
   @media (max-width: 720px) and (max-aspect-ratio: 1/1) {
     .cinema__ui::before {
       content: '';
@@ -912,23 +987,12 @@ const tiltCopy = {
       left: 0;
       right: 0;
       bottom: 0;
-      height: 34%;
-      background: linear-gradient(180deg, rgb(20 22 26 / 0) 0%, rgb(20 22 26 / 0.14) 55%, rgb(20 22 26 / 0.34) 100%);
+      height: 40%;
+      background: linear-gradient(180deg, rgb(20 22 26 / 0) 0%, rgb(20 22 26 / 0.3) 50%, rgb(20 22 26 / 0.55) 100%);
       opacity: 0;
       transition: opacity 1.4s var(--ease-out) 0.2s;
     }
     :global(.cinema.is-ready) .cinema__ui::before { opacity: 1; }
-    .foot {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      bottom: calc(var(--gutter) * 0.75 + env(safe-area-inset-bottom, 0px));
-    }
-    .foot__scroll { order: 1; }
-    .foot__brand { order: 2; padding-top: 0; justify-items: center; text-align: center; }
-    .foot__name { display: none; }
-    .foot__meta { font-size: 0.8125rem; letter-spacing: 0.01em; color: rgb(255 251 244 / 0.86); }
   }
   @media (prefers-reduced-motion: reduce) {
     .tilt__phone { animation: none; }

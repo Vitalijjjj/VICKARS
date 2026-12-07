@@ -524,6 +524,21 @@ export function initCinemaStage() {
    * foot leaves and the level switch arrives, and the phone-tilt depth keeps running the whole time. */
   const noZoom = !mq('(hover: hover) and (pointer: fine)');
 
+  /* scroll progress (desktop, with the zoom): the hero foot's line fills from the glass node outwards — 0 % at the
+   * hero, 100 % when the levels become clickable; the hint under the node shows the percentage */
+  const READY = 0.72;
+  const foot = section.querySelector<HTMLElement>('[data-foot]');
+  const footFill = noZoom ? null : section.querySelector<HTMLElement>('[data-foot-fill]');
+  const footPct = section.querySelector<HTMLElement>('[data-foot-pct]');
+  const footText = Array.from(section.querySelectorAll<HTMLElement>('[data-foot-text]'));
+  const syncProgress = (p: number) => {
+    if (!footFill || !footPct || !foot) return;
+    const q = gsap.utils.clamp(0, 1, p / READY);
+    footFill.style.transform = `scaleX(${q})`;
+    footPct.textContent = `${Math.round(q * 100)}%`;
+    foot.classList.toggle('is-going', p > 0.05);
+  };
+
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: {
@@ -534,15 +549,24 @@ export function initCinemaStage() {
       scrub: 0.9,
       invalidateOnRefresh: true,
       anticipatePin: 1,
-      onUpdate: (self) => setInteractive(self.progress > 0.72),
+      onUpdate: (self) => { setInteractive(self.progress > READY); syncProgress(self.progress); },
     },
     onUpdate: syncScale,
   });
 
-  // hero foot and the road blur leave together, slowly, over the first part of the zoom
-  // (the blur shrinks its radius rather than its opacity — see .cinema__veil)
-  tl.fromTo(ui, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.3, ease: 'power1.in' }, 0)
-    .fromTo(veil, { '--veil-out': 1 }, { '--veil-out': 0, duration: 0.3, ease: 'power1.in' }, 0);
+  // the road blur leaves slowly over the first part of the zoom (it shrinks its radius rather than its opacity —
+  // see .cinema__veil). Touch: the hero foot leaves with it. Desktop: only the foot's words do — the line and the
+  // glass node stay on as the progress bar and leave once it is full.
+  if (footFill) {
+    // the hint under the node goes first: its place is taken by the percentage
+    const hint = footText.filter((el) => el.classList.contains('foot__hint'));
+    tl.fromTo(footText.filter((el) => !hint.includes(el)), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.2, ease: 'power1.in' }, 0)
+      .fromTo(hint, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.05, ease: 'none' }, 0)
+      .fromTo(ui, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.06, ease: 'power1.in' }, READY - 0.02);
+  } else {
+    tl.fromTo(ui, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.3, ease: 'power1.in' }, 0);
+  }
+  tl.fromTo(veil, { '--veil-out': 1 }, { '--veil-out': 0, duration: 0.3, ease: 'power1.in' }, 0);
   if (!noZoom) {
     tl.fromTo(
       camera,

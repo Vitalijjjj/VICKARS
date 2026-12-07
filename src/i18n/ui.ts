@@ -47,6 +47,13 @@ const uk = {
   'level.up1.short': 'Лаунж',
   'level.ground.short': 'Мийка',
   'level.down1.short': 'Детейлінг',
+  'hero.q': 'Що вас цікавить?',
+  'hero.ground.title': 'Мийка авто',
+  'hero.ground.sub': 'Ручна, преміум-класу',
+  'hero.down1.title': 'Детейлінг і плівка',
+  'hero.down1.sub': 'PPF, кераміка, тонування',
+  'hero.up1.title': 'Зона відпочинку',
+  'hero.up1.sub': 'Кава, поки чекаєте авто',
 } as const;
 
 export type UIKey = keyof typeof uk;
@@ -91,6 +98,13 @@ export const ui: Record<Locale, Record<UIKey, string>> = {
     'level.up1.short': 'Лаунж',
     'level.ground.short': 'Мойка',
     'level.down1.short': 'Детейлинг',
+    'hero.q': 'Что вас интересует?',
+    'hero.ground.title': 'Мойка авто',
+    'hero.ground.sub': 'Ручная, премиум-класса',
+    'hero.down1.title': 'Детейлинг и плёнка',
+    'hero.down1.sub': 'PPF, керамика, тонировка',
+    'hero.up1.title': 'Зона отдыха',
+    'hero.up1.sub': 'Кофе, пока ждёте авто',
   },
   el: {
     'meta.title': 'VIK Cars — premium πλύσιμο και detailing στη Λεμεσό',
@@ -130,6 +144,13 @@ export const ui: Record<Locale, Record<UIKey, string>> = {
     'level.up1.short': 'Lounge',
     'level.ground.short': 'Πλύσιμο',
     'level.down1.short': 'Detailing',
+    'hero.q': 'Τι σας ενδιαφέρει;',
+    'hero.ground.title': 'Πλύσιμο αυτοκινήτου',
+    'hero.ground.sub': 'Στο χέρι, premium',
+    'hero.down1.title': 'Detailing και μεμβράνη',
+    'hero.down1.sub': 'PPF, κεραμική, φιμέ',
+    'hero.up1.title': 'Χώρος αναμονής',
+    'hero.up1.sub': 'Καφές όσο περιμένετε',
   },
   en: {
     'meta.title': 'VIK Cars — premium hand wash and detailing in Limassol',
@@ -169,6 +190,13 @@ export const ui: Record<Locale, Record<UIKey, string>> = {
     'level.up1.short': 'Lounge',
     'level.ground.short': 'Wash',
     'level.down1.short': 'Detailing',
+    'hero.q': 'What are you looking for?',
+    'hero.ground.title': 'Car wash',
+    'hero.ground.sub': 'By hand, premium',
+    'hero.down1.title': 'Detailing & film',
+    'hero.down1.sub': 'PPF, ceramic, tint',
+    'hero.up1.title': 'Lounge',
+    'hero.up1.sub': 'Coffee while you wait',
   },
 };
 
