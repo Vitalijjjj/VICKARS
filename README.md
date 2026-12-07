@@ -181,7 +181,10 @@ WhatsApp pills in their brand colours (`config/messengers.ts`, shared with the c
 ready greeting plus the chosen ticket), then «або подзвоніть». On phones (≤ 720 px) the pop-up is a bottom sheet:
 full width, slides up, rounded top with a grab handle; swipe it down, tap the backdrop or ✕ to close (it slides back
 down); the card scrolls inside when it is taller than 94 % of the screen. Desktop: centred card, a short exit
-animation on ✕ / backdrop / Esc. Nothing is sent yet — the form only shows «Дякуємо!» until a backend (or a
+animation on ✕ / backdrop / Esc. A package picked from the tariffs (or the quiz) shows on the left as a real ticket
+(`.tkt`): red paper, brand + a ticket number, the direction, the package, what is in it, a perforated stub with the
+price and a barcode, half-moon notches where it tears off; it drops in and catches a glint. On phones it turns
+landscape above the form (stub on the right, no list). Nothing is sent yet — the form only shows «Дякуємо!» until a backend (or a
 mail/CRM hook) exists. The consent line has no link: there is no privacy-policy page yet. Copy: `sectionsCopy.tariffs`.
 
 ### Phone weight
