@@ -166,7 +166,7 @@ screens. Measured at 1440×900 and 390×844: the home page went from 25 to 15 sc
 from 10–14 to 7–10. What changed: «Самомийка» (`SelfWashScrub`) is no longer a 7-screen pinned scrub — the 20 s film
 plays by itself while on screen (from the foam each time the block comes into view; a 1.3 MB playback cut fetched two
 screens ahead, so it starts at once), the HUD follows it and a tap on a programme tile jumps to it; the title sits
-left over a dark shade, in two lines; «Чотири напрямки»
+centred at the top over a dark shade, in two lines; «Чотири напрямки»
 (`Directions`) are tabs with one panel on desktop, not a pinned column (on phones all four are open one under
 another, photo first, no tabs — the client's pick; that block may run past one screen); the statement
 collage (`Story`) frames the title around the edges of one screen; the visit steps (`DirProcess`) sit side by side
