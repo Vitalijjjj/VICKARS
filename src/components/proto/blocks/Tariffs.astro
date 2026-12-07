@@ -6,13 +6,19 @@
  *  Prices are null in config/business.ts → "після огляду". `only` pins one direction (direction pages). */
 import { sectionsCopy } from '@/i18n/sections';
 import type { Locale } from '@/i18n/ui';
+import { phoneCountries, flagOf, formatPhone } from '@/config/phone';
 interface Props { isNew?: boolean; only?: 'wash' | 'studio' | 'self' | 'lounge'; locale?: Locale }
 const { isNew = true, only, locale = 'uk' } = Astro.props;
 const c = sectionsCopy[locale].tariffs;
 const sets = c.sets;
 const keys = only ? [only] : ['wash', 'studio', 'self'];
 const tone = ['clear', 'hot', 'smoke'];
-const deal = [0, 2, 1];   // dealing order: left, right, then the featured one is pulled out last
+const deal = [0, 2, 1];
+// phone countries: flag + localized name + dial code (Cyprus first, the default)
+const regionName = new Intl.DisplayNames([locale], { type: 'region' });
+const countries = phoneCountries.map((p) => ({ ...p, flag: flagOf(p.iso), name: regionName.of(p.iso) ?? p.iso }));
+const cy = countries[0];
+const phoneExample = formatPhone(cy, '91234567');   // dealing order: left, right, then the featured one is pulled out last
 ---
 
 <section class="tf dl-sec" data-bg="#1d1815" data-theme="dark" id="pricing" data-tf>
@@ -62,8 +68,38 @@ const deal = [0, 2, 1];   // dealing order: left, right, then the featured one i
       <form class="bk__form" data-tf-form novalidate>
         <h3 id="bk-title">{c.formTitle}</h3>
         <p class="bk__lead">{c.formLead}</p>
-        <input class="dl-field" name="name" placeholder={c.name} aria-label={c.name} autocomplete="name" />
-        <input class="dl-field" name="phone" type="tel" placeholder="+357 …" aria-label={c.phone} autocomplete="tel" required />
+        <label class="bk__f">
+          <span class="bk__l">{c.name}</span>
+          <input class="dl-field" name="name" placeholder={c.namePh} autocomplete="name" required data-bk-req="name" />
+          <span class="bk__err" data-err="name" hidden>{c.errName}</span>
+        </label>
+        <div class="bk__f">
+          <label class="bk__l" for="bk-phone">{c.phone}</label>
+          <!-- country: a native select under a flag button (big native list on phones); typing «+380…» switches it too -->
+          <div class="ph" data-ph>
+            <span class="ph__cc">
+              <span class="ph__flag" data-ph-flag aria-hidden="true">{cy.flag}</span>
+              <span class="ph__dial" data-ph-dial>+{cy.dial}</span>
+              <svg class="ph__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <select class="ph__sel" data-ph-country aria-label={c.country}>
+                {countries.map((k) => <option value={k.iso} selected={k.iso === 'CY'}>{k.flag} {k.name} +{k.dial}</option>)}
+              </select>
+            </span>
+            <input class="ph__in" id="bk-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder={phoneExample} data-ph-in />
+          </div>
+          <input type="hidden" name="phone" data-ph-full />
+          <span class="bk__err" data-err="phone" hidden>{c.errPhone}</span>
+        </div>
+        <label class="bk__f">
+          <span class="bk__l">{c.comment}</span>
+          <textarea class="dl-field bk__ta" name="comment" rows="2" placeholder={c.commentPh}></textarea>
+        </label>
+        <label class="bk__ok">
+          <input type="checkbox" name="consent" data-bk-consent />
+          <span class="bk__box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span>{c.consent}</span>
+        </label>
+        <span class="bk__err" data-err="consent" hidden>{c.errConsent}</span>
         <input type="hidden" name="pack" data-tf-pack />
         <button class="dl-pill dl-pill--accent bk__send" type="submit">{c.send}</button>
         <p class="bk__fine">{c.or} <a href="tel:+35799571407">+357 99 571407</a></p>
@@ -160,6 +196,8 @@ const deal = [0, 2, 1];   // dealing order: left, right, then the featured one i
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), inset 0 0 0 1px rgb(255 255 255 / 0.16), 0 40px 100px rgb(0 0 0 / 0.5);
   }
   .bk__card:has(.bk__tk[hidden]) { grid-template-columns: 1fr; }
+  /* taller than the screen (phones, ticket on top): the card scrolls, not the page */
+  .bk__card { max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; }
   .bk__x { position: absolute; z-index: 2; top: 14px; right: 14px; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; cursor: pointer; color: #fff; background: rgb(255 255 255 / 0.1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18); }
   .bk__x:hover { background: rgb(255 255 255 / 0.2); }
   .bk__x svg { width: 18px; height: 18px; }
@@ -170,10 +208,39 @@ const deal = [0, 2, 1];   // dealing order: left, right, then the featured one i
   .bk__tk em { font-weight: 200; font-size: 17px; opacity: 0.85; margin-bottom: 14px; }
   .bk__tk ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14.5px; }
   .bk__tk li::before { content: '✓'; margin-right: 10px; font-weight: 600; }
-  .bk__form, .bk__done { display: grid; align-content: center; gap: 12px; padding: 40px 34px 34px; }
+  .bk__form, .bk__done { display: grid; align-content: center; gap: 14px; padding: 40px 34px 34px; }
   .bk__form h3, .bk__done h3 { margin: 0; font-size: 30px; font-weight: 500; letter-spacing: -0.04em; }
   .bk__lead { margin: 0 0 8px; font-size: 15px; line-height: 1.5; color: var(--cream-2); }
   .bk__send { justify-content: center; margin-top: 4px; }
+  /* fields: a visible label over each (clearer than placeholders alone), errors in plain words under it */
+  .bk__f { display: grid; gap: 6px; }
+  .bk__l { font-size: 13px; font-weight: 500; color: var(--cream-2); }
+  .bk__f .dl-field { width: 100%; }
+  .bk__ta { height: auto; min-height: 76px; padding: 13px 18px; border-radius: 20px; resize: vertical; line-height: 1.45; }
+  .bk__err { font-size: 13px; color: #ff8b8f; }
+  .bk__err[hidden] { display: none; }
+  .dl-field.is-bad, .ph.is-bad { box-shadow: inset 0 0 0 1.5px #ff6a6f !important; }
+  /* phone: [flag +357 ▾ | 99 123456] in one pill */
+  .ph { display: flex; align-items: center; height: 52px; border-radius: 999px; background: rgb(255 255 255 / 0.08); box-shadow: inset 0 0 0 1px var(--glass-line); }
+  .ph:focus-within { box-shadow: inset 0 0 0 1.5px var(--cream); }
+  .ph__cc { position: relative; display: flex; align-items: center; gap: 7px; height: 100%; padding: 0 12px 0 16px; border-right: 1px solid var(--glass-line); flex: none; }
+  .ph__flag { font-size: 20px; line-height: 1; }
+  .ph__dial { font-size: 15px; font-variant-numeric: tabular-nums; color: var(--cream); }
+  .ph__chev { width: 12px; height: 12px; color: var(--cream-2); }
+  .ph__sel { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+  .ph__sel option { color: #111; }
+  .ph__cc:has(.ph__sel:focus-visible) { outline: 2px solid var(--cream); outline-offset: -4px; border-radius: 999px 0 0 999px; }
+  .ph__in { flex: 1; min-width: 0; height: 100%; padding: 0 18px 0 14px; border: 0; background: none; font: inherit; font-size: 16px; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; color: var(--cream); }
+  .ph__in::placeholder { color: var(--cream-2); opacity: 0.7; }
+  .ph__in:focus { outline: none; }
+  /* consent: a big tick box — the whole line is clickable */
+  .bk__ok { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; margin-top: 2px; font-size: 13.5px; line-height: 1.45; color: var(--cream-2); cursor: pointer; }
+  .bk__ok input { position: absolute; opacity: 0; pointer-events: none; }
+  .bk__box { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; color: transparent; background: rgb(255 255 255 / 0.08); box-shadow: inset 0 0 0 1.5px var(--glass-line); transition: background 0.2s, color 0.2s, box-shadow 0.2s; }
+  .bk__box svg { width: 16px; height: 16px; }
+  .bk__ok input:checked + .bk__box { color: #fff; background: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .bk__ok input:focus-visible + .bk__box { outline: 2px solid var(--cream); outline-offset: 2px; }
+  .bk__ok.is-bad .bk__box { box-shadow: inset 0 0 0 1.5px #ff6a6f; }
   .bk__fine { margin: 2px 0 0; text-align: center; font-size: 13px; color: var(--cream-2); }
   .bk__fine a { color: var(--cream); border-bottom: 1px solid currentColor; }
   .bk__form[hidden] { display: none; }
@@ -193,7 +260,9 @@ const deal = [0, 2, 1];   // dealing order: left, right, then the featured one i
     .bk__tk { border-right: 0; border-bottom: 1.5px dashed rgb(255 255 255 / 0.35); padding: 26px 24px; }
     .bk__tk ul { display: none; }
     .bk__tk b { font-size: 30px; }
-    .bk__form, .bk__done { padding: 26px 24px; }
+    .bk__form, .bk__done { padding: 26px 20px 22px; gap: 12px; }
+    .bk__form h3 { font-size: 26px; padding-right: 44px; }
+    .bk__tk { padding: 20px 24px; }
     .tf__tabs button { padding: 0 14px; font-size: 14px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -203,6 +272,7 @@ const deal = [0, 2, 1];   // dealing order: left, right, then the featured one i
 </style>
 
 <script>
+  import { phoneCountries, formatPhone, readPhone, isComplete, flagOf } from '@/config/phone';
   document.querySelectorAll<HTMLElement>('[data-tf]').forEach((tf) => {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const timers = new WeakMap<HTMLElement, number>();
@@ -245,7 +315,41 @@ const deal = [0, 2, 1];   // dealing order: left, right, then the featured one i
     const dlg = tf.querySelector<HTMLDialogElement>('[data-bk]')!;
     const form = dlg.querySelector<HTMLFormElement>('[data-tf-form]')!, done = dlg.querySelector<HTMLElement>('[data-tf-sent]')!;
     const pack = dlg.querySelector<HTMLInputElement>('[data-tf-pack]')!, tkBox = dlg.querySelector<HTMLElement>('[data-bk-ticket]')!;
+    // ---- phone: country + mask
+    const ph = form.querySelector<HTMLElement>('[data-ph]')!, phIn = form.querySelector<HTMLInputElement>('[data-ph-in]')!;
+    const phSel = form.querySelector<HTMLSelectElement>('[data-ph-country]')!, phFull = form.querySelector<HTMLInputElement>('[data-ph-full]')!;
+    const phFlag = form.querySelector<HTMLElement>('[data-ph-flag]')!, phDial = form.querySelector<HTMLElement>('[data-ph-dial]')!;
+    let country = phoneCountries[0];
+    let digits = '';
+    const setCountry = (iso: string) => {
+      country = phoneCountries.find((k) => k.iso === iso) ?? phoneCountries[0];
+      phSel.value = country.iso; phFlag.textContent = flagOf(country.iso); phDial.textContent = `+${country.dial}`;
+      phIn.placeholder = formatPhone(country, '9123456789012'.slice(0, country.mask.split('#').length - 1));   // an example in this country's shape
+    };
+    const render = () => {
+      phIn.value = formatPhone(country, digits);
+      phFull.value = digits ? `+${country.dial} ${phIn.value}` : '';
+    };
+    phIn.addEventListener('input', () => {
+      const r = readPhone(phIn.value, country);
+      if (r.pending) { digits = ''; phFull.value = ''; return; }   // «+3…»: wait for a known dial code
+      if (r.country !== country) setCountry(r.country.iso);
+      digits = r.digits; render(); clearErr('phone');
+    });
+    phSel.addEventListener('change', () => { setCountry(phSel.value); digits = digits.slice(0, country.mask.split('#').length - 1); render(); phIn.focus(); });
+    setCountry('CY');
+    // ---- errors in plain words, cleared as soon as the visitor fixes the field
+    const errOf = (k: string) => form.querySelector<HTMLElement>(`[data-err="${k}"]`)!;
+    const nameIn = form.querySelector<HTMLInputElement>('input[name=name]')!, consent = form.querySelector<HTMLInputElement>('[data-bk-consent]')!;
+    const okBox = consent.closest<HTMLElement>('.bk__ok')!;
+    const markOf: Record<string, HTMLElement> = { name: nameIn, phone: ph, consent: okBox };
+    function clearErr(k: string) { errOf(k).hidden = true; markOf[k].classList.remove('is-bad'); }
+    const showErr = (k: string) => { errOf(k).hidden = false; markOf[k].classList.add('is-bad'); };
+    nameIn.addEventListener('input', () => clearErr('name'));
+    consent.addEventListener('change', () => clearErr('consent'));
+
     const open = (a?: HTMLAnchorElement) => {
+      if (!done.hidden) { form.reset(); digits = ''; setCountry('CY'); render(); }   // a new request after a sent one
       form.hidden = false; done.hidden = true;
       if (a?.dataset.tfPick) {
         const [, name] = a.dataset.tfPick.split(' · ');
@@ -256,7 +360,8 @@ const deal = [0, 2, 1];   // dealing order: left, right, then the featured one i
         tkBox.hidden = false;
       } else { pack.value = ''; tkBox.hidden = true; }
       dlg.showModal();
-      requestAnimationFrame(() => form.querySelector<HTMLInputElement>('input[name=name]')!.focus());
+      // focus the name on desktop only — on a phone it would throw the keyboard over the form at once
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) requestAnimationFrame(() => nameIn.focus());
     };
     // the quiz pop-up (Quiz.astro) books its recommendation through the same pop-up: detail = { tfPick, time, list }
     document.addEventListener('vik:book', (e) => open({ dataset: (e as CustomEvent).detail } as unknown as HTMLAnchorElement));
@@ -274,9 +379,13 @@ const deal = [0, 2, 1];   // dealing order: left, right, then the featured one i
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });   // click on the backdrop
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const ph = form.querySelector<HTMLInputElement>('input[name=phone]')!;
-      if (!ph.value.trim()) { ph.focus(); ph.style.boxShadow = 'inset 0 0 0 1.5px var(--accent)'; return; }
-      form.hidden = true; done.hidden = false;   // nothing is sent until a backend exists
+      const bad: string[] = [];
+      if (!nameIn.value.trim()) bad.push('name');
+      if (!isComplete(country, digits)) bad.push('phone');
+      if (!consent.checked) bad.push('consent');
+      bad.forEach(showErr);
+      if (bad.length) { ({ name: nameIn, phone: phIn, consent } as Record<string, HTMLElement>)[bad[0]].focus(); return; }
+      form.hidden = true; done.hidden = false;   // nothing is sent until a backend exists (fields: name, phone, comment, pack)
     });
   });
 </script>

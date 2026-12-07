@@ -25,6 +25,8 @@ export interface SectionsCopy {
     hint: string; call: string; draft: string;
     close: string; ticket: string; formTitle: string; formLead: string; name: string; phone: string;
     send: string; or: string; thanks: string; thanksText: string; done: string;
+    country: string; namePh: string; comment: string; commentPh: string; consent: string;
+    errName: string; errPhone: string; errConsent: string;
   };
   benefits: { t1: string; t2: string; lead: string; cta: string; items: [string, string, string][] };
   reviews: {
@@ -104,6 +106,7 @@ const uk: SectionsCopy = {
     formLead: 'Залиште номер — передзвонимо за 15 хвилин і підберемо зручний час.',
     name: 'Ім’я', phone: 'Телефон', send: 'Записатися', or: 'або',
     thanks: 'Дякуємо!', thanksText: 'Передзвонимо найближчим часом, щоб підтвердити час.', done: 'Готово',
+    country: 'Країна номера', namePh: 'Як до вас звертатися', comment: 'Коментар', commentPh: 'Марка й модель авто, побажання — за бажанням', consent: 'Погоджуюсь з політикою конфіденційності та обробкою моїх даних', errName: 'Вкажіть, будь ласка, імʼя', errPhone: 'Введіть номер повністю', errConsent: 'Поставте галочку, щоб надіслати заявку',
   },
   benefits: {
     t1: 'Що ви', t2: 'отримаєте',
@@ -206,6 +209,7 @@ const ru: SectionsCopy = {
     formLead: 'Оставьте номер — перезвоним за 15 минут и подберём удобное время.',
     name: 'Имя', phone: 'Телефон', send: 'Записаться', or: 'или',
     thanks: 'Спасибо!', thanksText: 'Перезвоним в ближайшее время, чтобы подтвердить время.', done: 'Готово',
+    country: 'Страна номера', namePh: 'Как к вам обращаться', comment: 'Комментарий', commentPh: 'Марка и модель авто, пожелания — по желанию', consent: 'Соглашаюсь с политикой конфиденциальности и обработкой моих данных', errName: 'Укажите, пожалуйста, имя', errPhone: 'Введите номер полностью', errConsent: 'Поставьте галочку, чтобы отправить заявку',
   },
   benefits: {
     t1: 'Что вы', t2: 'получите',
@@ -308,6 +312,7 @@ const el: SectionsCopy = {
     formLead: 'Αφήστε τον αριθμό σας — θα σας καλέσουμε σε 15 λεπτά για να βρούμε την κατάλληλη ώρα.',
     name: 'Όνομα', phone: 'Τηλέφωνο', send: 'Κλείστε ραντεβού', or: 'ή',
     thanks: 'Ευχαριστούμε!', thanksText: 'Θα σας καλέσουμε σύντομα για να επιβεβαιώσουμε την ώρα.', done: 'Έτοιμο',
+    country: 'Χώρα αριθμού', namePh: 'Πώς να σας αποκαλούμε', comment: 'Σχόλιο', commentPh: 'Μάρκα και μοντέλο αυτοκινήτου, επιθυμίες — προαιρετικά', consent: 'Συμφωνώ με την πολιτική απορρήτου και την επεξεργασία των δεδομένων μου', errName: 'Συμπληρώστε το όνομά σας', errPhone: 'Συμπληρώστε ολόκληρο τον αριθμό', errConsent: 'Τσεκάρετε το κουτάκι για να στείλετε το αίτημα',
   },
   benefits: {
     t1: 'Τι', t2: 'κερδίζετε',
@@ -410,6 +415,7 @@ const en: SectionsCopy = {
     formLead: 'Leave your number — we’ll call back within 15 minutes and find a time that suits you.',
     name: 'Name', phone: 'Phone', send: 'Book', or: 'or',
     thanks: 'Thank you!', thanksText: 'We’ll call you shortly to confirm the time.', done: 'Done',
+    country: 'Phone country', namePh: 'What should we call you', comment: 'Comment', commentPh: 'Car make and model, wishes — optional', consent: 'I agree to the privacy policy and the processing of my data', errName: 'Please enter your name', errPhone: 'Please enter the full number', errConsent: 'Tick the box to send your request',
   },
   benefits: {
     t1: 'What', t2: 'you get',

@@ -85,7 +85,7 @@ import badge from '@/assets/brand/vikcars-badge.svg?raw';
     </div>
 
     {booking.status === 'live' ? (
-      <a class="lgh__cta" href={sectionHref(booking.id)} data-scroll-to={booking.id}><span>{t('cta.book')}</span></a>
+      <a class="lgh__cta" href={sectionHref(booking.id)} data-book><span>{t('cta.book')}</span></a>
     ) : (
       <span class="lgh__cta" role="link" aria-disabled="true" tabindex="0" data-soon={soon} data-target={`#${booking.id}`}><span>{t('cta.book')}</span></span>
     )}
@@ -126,7 +126,11 @@ import badge from '@/assets/brand/vikcars-badge.svg?raw';
           </a>
         ))}
       </div>
-      <span class="lgh__cta lgh__cta--sheet" role="link" aria-disabled="true" tabindex="0" data-soon={soon}><span>{t('cta.book')}</span></span>
+      {booking.status === 'live' ? (
+        <a class="lgh__cta lgh__cta--sheet" href={sectionHref(booking.id)} data-book><span>{t('cta.book')}</span></a>
+      ) : (
+        <span class="lgh__cta lgh__cta--sheet" role="link" aria-disabled="true" tabindex="0" data-soon={soon}><span>{t('cta.book')}</span></span>
+      )}
     </div>
   </div>
 

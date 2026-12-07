@@ -145,6 +145,10 @@ export function initLiquidGlassHeader() {
     el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); poke(); } });
   });
 
+  /* ------------------------------------------------ «Записатися»: the booking pop-up (Tariffs.astro) opens over the page;
+   * the menu sheet / dropdown close first so the visitor comes back to the page, not to the menu */
+  root.querySelectorAll<HTMLAnchorElement>('a[data-book]').forEach((a) => a.addEventListener('click', () => closeAll()));
+
   /* ------------------------------------------------ in-page navigation */
   root.querySelectorAll<HTMLAnchorElement>('a[data-scroll-to]').forEach((a) => {
     a.addEventListener('click', (e) => {

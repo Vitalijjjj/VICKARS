@@ -168,6 +168,17 @@ in (a `vik:book` event the Tariffs script listens for), or «Запитати в
 messengers use `business.whatsapp / telegram / viber` — all assumed to be the main phone number until the client
 sends the real handles.
 
+### Booking pop-up
+Every «Записатися» opens the same pop-up (`dialog#booking` in `blocks/Tariffs.astro`, which every page renders): any
+link ending in `#booking` — header CTA, the phone menu sheet, the floor pages' first screen, the hero foot, the bottom
+bar, Benefits, the footer — plus the front tariff ticket and the quiz (`vik:book`). The header closes its menu first
+and no longer scrolls. Fields (client, 2026-12-07): name · phone · comment (optional) · consent tick. The phone is a
+country pill (flag + dial code over a native `<select>`, Cyprus by default) and the national number with that
+country's mask (`config/phone.ts`): typing or pasting «+380…» / «00380…» switches the country, a domestic trunk «0»
+is dropped, «357 99…» without «+» is read as Cyprus. Name, a complete number and the tick are required; errors are
+shown in plain words under the field. Nothing is sent yet — the form only shows «Дякуємо!» until a backend (or a
+mail/CRM hook) exists. The consent line has no link: there is no privacy-policy page yet. Copy: `sectionsCopy.tariffs`.
+
 ### Phone weight
 Every video has a phone cut `*-sm.mp4` (≤ 900 px screens, `<source media>` or `data-src-sm`): hero intro 2.7 MB →
 0.58 MB (720×1280), self-wash scrub 4.2 → 1.8 MB (854 px, same 0.25 s keyframes for scrubbing), Urus film 2.3 → 0.6 MB,

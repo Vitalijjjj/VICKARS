@@ -20,7 +20,7 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
     <p class="dh__code"><span class="dl-num">{code}</span></p>
     <h1 class="dl-display" style={`--chars:${longest}`} data-lines><span class="ln"><span>{title}</span></span></h1>
     <p class="dl-lead dl-lead--c" data-up>{lead}</p>
-    <div class="dl-cta dl-cta--c" data-up><a class="dl-pill" href="#pricing">{cta}</a><a class="dl-round" href="#pricing" aria-label={cta} set:html={arrow} /></div>
+    <div class="dl-cta dl-cta--c" data-up><a class="dl-pill" href="#booking">{cta}</a><a class="dl-round" href="#booking" aria-label={cta} set:html={arrow} /></div>
   </div>
   <ul class="dh__facts" data-up>
     {facts.map(([b, t]) => <li class="dl-glass-card"><b>{b}</b><span>{t}</span></li>)}
