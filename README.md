@@ -150,13 +150,17 @@ language = add it to `locales` in `i18n/ui.ts`, then TypeScript lists every dict
 (`LevelPage`, `HomeSections`, `SiteFooter`, `i18n/home.ts`, `i18n/levels.ts`) were removed on 2026-12-03 — every page
 runs the new design; see git history if needed.
 
-### Cases: real projects
-`blocks/Cases.astro` shows two kinds of case: before/after (`image`, the «before» is still a filter mock-up) and a real
-project (`film` + `gallery`: a muted loop that plays only while on screen and in the open tab, plus a sideways photo
-strip). Media of real projects: `config/cases.ts`; words: `i18n/directions.ts → caseProjects` (what was done is read
-off the photos — a draft until the client confirms). First project: **Lamborghini Urus** («Урус мюнхен 2», originals in
-`materials/source/client/urus-munich-2/`), leading the cases on the home page and the detailing studio page; the 9:16
-reel from that folder is not used (it carries promo titles).
+### Cases: cards + a pop-up
+`blocks/Cases.astro` (client, 2026-12-07): a row of cards that scrolls sideways (arrows on desktop, swipe on phones).
+Each card is a before/after slider (the «before» is still a filter mock-up until real shots exist) over a short
+description: service · time, brand + model, what was done (two lines), and what is inside (▶ video, N photos) with
+«Детальніше». The card opens a pop-up with everything about the project — the film (with controls) or a large
+before/after, «Що зробили», a photo grid and «Записатися на таку послугу» (closes the case, opens the booking pop-up).
+The pop-up content is cloned from a per-case `<template>` on open, so films and photos load only then; on phones it is
+a bottom sheet (grab handle, swipe down). Media of real projects: `config/cases.ts`; words: `i18n/directions.ts →
+caseProjects` (what was done is read off the photos — a draft until the client confirms). First project:
+**Lamborghini Urus** («Урус мюнхен 2», originals in `materials/source/client/urus-munich-2/`), leading the cases on
+the home page and the detailing studio page; the 9:16 reel from that folder is not used (it carries promo titles).
 
 ### Quiz pop-up + buttons that go somewhere
 «Пройти квіз» (and any `#quiz` link, or arriving with `#quiz`) opens a glass pop-up in `blocks/Quiz.astro`: four
@@ -200,13 +204,16 @@ advances; hover / hidden tab pauses; reduced motion: manual only.
 ### Home sections + business data
 **Current (all locales):** below the hero every home page runs the new design — `components/proto/DeltaSections.astro`
 with the blocks `SelfWashScrub` · `Story` · `Directions` (`#services`: lead, key facts and the five visit steps of each
-floor) · `Journey` (`#process`) · `Cases` (before/after) · garage (`#clients`) · `Protect` · `Tariffs` (three hand-wash
+floor) · `Cases` (cards + pop-up) · garage (`#clients`) · `Protect` · `Tariffs` (three hand-wash
 tickets, no tabs, + booking pop-up) · `Benefits` (all six cards on one screen, 2 × 3 grid, no pin — the client's
 pick of 2026-12-04; `layout="stack"` brings back the scrolling deck) · `Quiz` · `Reviews` · `Journal` · `ContactsMap` (+ `GtaMap`; one screen since 2026-12-04: compact title, the map fills the rest, a
-tighter card and legend — the contacts page keeps the tall map) · Limassol finale with the
-glass footer. On phones a bottom bar (`BottomNav`: services · prices · a raised red «book» button · contacts ·
+tighter card and legend — the contacts page keeps the tall map) and, as the bottom of the same panel, the site
+footer (passed into `ContactsMap`'s slot: its glass fades in over the map's last 130 px; map controls lift by
+`--map-foot`; on phones it simply continues the card). «Шлях вашого авто» (`Journey`) and the Limassol photo finale
+were removed on 2026-12-07; the car-wash page shows the plain visit steps (`DirProcess`, `#process`) like the other
+floors. On phones a bottom bar (`BottomNav`: services · prices · a raised red «book» button · contacts ·
 WhatsApp — `business.whatsapp`, assumed to be the main phone number) slides in from block 02 and steps aside over
-the glass footer; the level switch, level preview and self-wash HUD lift above it. Since 2026-12-03 the direction pages' key blocks are repeated on the home page — not every visitor opens a
+the footer; the level switch, level preview and self-wash HUD lift above it. Since 2026-12-03 the direction pages' key blocks are repeated on the home page — not every visitor opens a
 floor; their words come from `i18n/directions.ts`, so a change there updates both. Their copy lives in `i18n/sections.ts`
 (UA source, RU/EL working translations — review with a native speaker); every block takes `locale` (default `uk`,
 so the UA direction/contacts pages are unchanged). RU/EL differences: the self-wash CTA goes to the self-wash tariffs

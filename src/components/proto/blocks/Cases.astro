@@ -1,14 +1,17 @@
 ---
 import { srcset } from '@/lib/img';
-/** NEW · Кейси (до / після). Light. Case tabs + a draggable before/after slider. In the mockup the "before"
- *  side is the same photo with a grime filter — real before/after shots will replace it. */
+/** Кейси (client, 2026-12-07): a row of cards — each a before/after slider over a short description (brand ·
+ *  service · what we did · what is inside: video, photos). The card opens a pop-up with everything about the project:
+ *  the film, a large before/after, the photos and «book the same». The row scrolls sideways (arrows on desktop,
+ *  swipe on phones), so more projects just add cards. In the mockup the "before" side is the same photo with a grime
+ *  filter — real before/after shots will replace it. */
 import { dirBlocksCopy } from '@/i18n/directions';
 import type { Locale } from '@/i18n/ui';
 import type { CaseMedia } from '@/config/cases';
-/** A case is either a before/after shot (`image`) or a real project with a film and a photo strip (`film`, `gallery`). */
+/** A case is a before/after shot (`image`) and/or a real project with a film and photos (`film`, `gallery`). */
 type Case = { name: string; service: string; time: string; note: string; draft?: boolean } & CaseMedia;
 interface Props { cases: Case[]; isNew?: boolean; locale?: Locale }
-/** chip = brand (bold) over the rest of the name; two-word brands first so «Range Rover» stays whole */
+/** brand (bold) + the rest of the name; two-word brands first so «Range Rover» stays whole */
 const BRANDS = ['Range Rover', 'Lamborghini', 'Porsche', 'Mercedes', 'BMW', 'Ferrari', 'Bentley', 'Rolls-Royce', 'Aston Martin', 'McLaren', 'Audi', 'Tesla'];
 const split = (name: string) => {
   const b = BRANDS.find((x) => name.startsWith(x)) ?? name.split(' ')[0];
@@ -16,172 +19,287 @@ const split = (name: string) => {
 };
 const { cases, isNew = true, locale = 'uk' } = Astro.props;
 const t = dirBlocksCopy[locale].cases;
+const list = cases.map((c) => {
+  const [brand, rest] = split(c.name);
+  return { ...c, brand, rest, cover: c.image ?? c.film?.poster ?? c.gallery?.[0] ?? '' };
+});
+const arrowL = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5m4.5-4.5L5 10l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const arrowR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const play = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg>';
+const cam = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 3.5l1-1.5h3l1 1.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
 ---
 
 <section class="cs dl-sec" id="cases" data-bg="#f6e4d6" data-theme="light" data-cs>
-  {isNew && <span class="pt-new">Новий блок · Кейси до/після</span>}
+  {isNew && <span class="pt-new">Новий блок · Кейси</span>}
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
     <filter id="grime"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="4" /><feColorMatrix values="0 0 0 0 0.33  0 0 0 0 0.27  0 0 0 0 0.2  0 0 0 0.95 0" /><feComposite in2="SourceGraphic" operator="in" /><feBlend in="SourceGraphic" mode="multiply" /></filter>
   </svg>
   <header class="cs__head">
     <h2 class="dl-serif" data-up set:html={t.title} />
-    <div class="cs__tabs" role="tablist" data-up>
-      {cases.map((c, i) => {
-        const [brand, rest] = split(c.name);
-        const thumb = c.film?.poster ?? c.gallery?.[0] ?? c.image;
-        return (
-          <button type="button" role="tab" class:list={{ 'is-on': i === 0 }} aria-selected={i === 0 ? 'true' : 'false'} aria-label={c.name} data-cs-tab={i}>
-            <img src={thumb} alt="" loading="lazy" decoding="async" />
-            <span><b>{brand}</b>{rest && <small>{rest}</small>}</span>
-          </button>
-        );
-      })}
+    <div class="cs__nav" data-up>
+      <button type="button" aria-label={t.prev} data-cs-prev set:html={arrowL} />
+      <button type="button" aria-label={t.next} data-cs-next set:html={arrowR} />
     </div>
   </header>
-  {cases.map((c, i) => (
-    <div class="cs__case" data-cs-case={i} hidden={i !== 0}>
-      {c.film ? (
-        <>
-          <!-- real project: the film plays while it is on screen (muted loop), photos scroll sideways under it -->
-          <div class="cs__film">
-            <video muted loop playsinline preload="none" poster={c.film.poster} disablepictureinpicture aria-label={`${c.name} — ${t.film}`} data-cs-video>
-              {c.film.mp4Sm && <source src={c.film.mp4Sm} type="video/mp4" media="(max-width: 900px)" />}
-              {c.film.webm && <source src={c.film.webm} type="video/webm" />}
-              <source src={c.film.mp4} type="video/mp4" />
-            </video>
-            <span class="cs__lbl cs__lbl--b">{t.film}</span>
-          </div>
-          {c.gallery && (
-            <div class="cs__gallery">
-              <div class="cs__strip" data-cs-strip aria-label={`${c.name} — ${t.photos}`}>
-                {c.gallery.map((g, j) => <figure><img src={g} alt={`${c.name} — ${j + 1}`} loading="lazy" decoding="async" /></figure>)}
-              </div>
-              <div class="cs__nav">
-                <button type="button" aria-label={t.prev} data-cs-prev><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5m4.5-4.5L5 10l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-                <button type="button" aria-label={t.next} data-cs-next><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              </div>
-            </div>
-          )}
-        </>
-      ) : (
-        <div class="cs__ba" style="--p:50%" data-cs-ba>
-          <img class="cs__after" src={c.image} srcset={srcset(c.image)} sizes="(max-width: 900px) 100vw, 90vw" alt={`${c.name} — ${t.after}`} loading="lazy" draggable="false" />
-          <div class="cs__before"><img src={c.image} srcset={srcset(c.image)} sizes="(max-width: 900px) 100vw, 90vw" alt={`${c.name} — ${t.before}`} loading="lazy" draggable="false" /></div>
-          <span class="cs__lbl cs__lbl--b">{t.before}</span><span class="cs__lbl cs__lbl--a">{t.after}</span>
-          <span class="cs__handle" aria-hidden="true"><i>‹ ›</i></span>
-          <input type="range" min="0" max="100" value="50" aria-label={t.compare} data-cs-range />
+
+  <!-- the cards: before/after on top, a short description under it; the description (or «Детальніше») opens the case -->
+  <div class="cs__row" data-cs-row>
+    {list.map((c, i) => (
+      <article class="cc" data-up>
+        <div class="ba" style="--p:50%" data-ba>
+          <img class="ba__after" src={c.cover} srcset={srcset(c.cover)} sizes="(max-width: 900px) 86vw, 440px" alt={`${c.name} — ${t.after}`} loading="lazy" decoding="async" draggable="false" />
+          <div class="ba__before"><img src={c.cover} srcset={srcset(c.cover)} sizes="(max-width: 900px) 86vw, 440px" alt={`${c.name} — ${t.before}`} loading="lazy" decoding="async" draggable="false" /></div>
+          <span class="ba__lbl ba__lbl--b">{t.before}</span><span class="ba__lbl ba__lbl--a">{t.after}</span>
+          <span class="ba__handle" aria-hidden="true"><i>‹ ›</i></span>
+          <input type="range" min="0" max="100" value="50" aria-label={`${t.compare}: ${c.name}`} data-ba-range />
+        </div>
+        <button type="button" class="cc__body" aria-haspopup="dialog" data-cc-open={i}>
+          <span class="cc__svc">{c.service}{c.time !== '—' && <> · {c.time}</>}</span>
+          <span class="cc__name"><b>{c.brand}</b>{c.rest && <> {c.rest}</>}</span>
+          <span class="cc__note">{c.note}</span>
+          <span class="cc__foot">
+            <span class="cc__has">
+              {c.film && <span><i set:html={play} />{t.video}</span>}
+              {c.gallery && <span><i set:html={cam} />{c.gallery.length} {t.photoN}</span>}
+            </span>
+            <span class="cc__more">{t.more}<i set:html={arrowR} /></span>
+          </span>
+        </button>
+      </article>
+    ))}
+  </div>
+  <p class="pt-draft cs__draft">{t.draft}</p>
+
+  <!-- one pop-up for all cases: its content is cloned from the case's <template> when it opens (so films and the
+       photos load only then). Desktop: a centred dark card; phones: a bottom sheet. -->
+  <dialog class="csd" aria-labelledby="csd-title" data-csd>
+    <div class="csd__card" data-csd-card>
+      <span class="csd__grab" aria-hidden="true"></span>
+      <button class="csd__x" type="button" aria-label={t.close} data-csd-close><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+      <div data-csd-body></div>
+    </div>
+  </dialog>
+  {list.map((c, i) => (
+    <template data-cc-tpl={i}>
+      <header class="csd__head">
+        <span class="csd__svc">{c.service}{c.time !== '—' && <> · {c.time}</>}</span>
+        <h3 id="csd-title"><b>{c.brand}</b>{c.rest && <> {c.rest}</>}</h3>
+      </header>
+      {c.film && (
+        <div class="csd__film">
+          <video controls muted loop playsinline autoplay preload="metadata" poster={c.film.poster} aria-label={`${c.name} — ${t.film}`}>
+            {c.film.mp4Sm && <source src={c.film.mp4Sm} type="video/mp4" media="(max-width: 900px)" />}
+            {c.film.webm && <source src={c.film.webm} type="video/webm" />}
+            <source src={c.film.mp4} type="video/mp4" />
+          </video>
         </div>
       )}
-      <dl class="cs__meta" data-up>
-        <div><dt>{t.service}</dt><dd>{c.service}</dd></div>
-        {c.time !== '—' && <div><dt>{t.time}</dt><dd>{c.time}</dd></div>}
-        <div><dt>{t.done}</dt><dd>{c.note}{c.draft && <span class="pt-draft"> · {t.projectDraft}</span>}</dd></div>
-      </dl>
-    </div>
+      {!c.film && (
+        <div class="ba ba--big" style="--p:50%" data-ba>
+          <img class="ba__after" src={c.cover} srcset={srcset(c.cover)} sizes="(max-width: 900px) 100vw, 1040px" alt={`${c.name} — ${t.after}`} draggable="false" />
+          <div class="ba__before"><img src={c.cover} srcset={srcset(c.cover)} sizes="(max-width: 900px) 100vw, 1040px" alt={`${c.name} — ${t.before}`} draggable="false" /></div>
+          <span class="ba__lbl ba__lbl--b">{t.before}</span><span class="ba__lbl ba__lbl--a">{t.after}</span>
+          <span class="ba__handle" aria-hidden="true"><i>‹ ›</i></span>
+          <input type="range" min="0" max="100" value="50" aria-label={t.compare} data-ba-range />
+        </div>
+      )}
+      <div class="csd__text">
+        <h4>{t.done}</h4>
+        <p>{c.note}{c.draft && <span class="pt-draft"> · {t.projectDraft}</span>}</p>
+      </div>
+      {c.gallery && (
+        <div class="csd__gal" aria-label={`${c.name} — ${t.photos}`}>
+          {c.gallery.map((g, j) => <figure><img src={g} alt={`${c.name} — ${j + 1}`} loading="lazy" decoding="async" /></figure>)}
+        </div>
+      )}
+      <div class="csd__cta"><a class="dl-pill dl-pill--accent" href="#booking" data-csd-book>{t.bookSame}</a></div>
+    </template>
   ))}
-  <p class="pt-draft cs__draft">{t.draft}</p>
 </section>
 
 <style>
-  .cs__head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: clamp(32px, 4vw, 56px); }
-  .cs__head h2 em { font-style: italic; font-weight: 200; color: var(--accent); }
-  /* brand chips: car thumbnail + brand over model; one row that scrolls sideways when there are more projects */
-  .cs__tabs { display: flex; gap: 8px; min-width: 0; max-width: min(820px, 64%); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain; padding: 2px; }
-  .cs__tabs::-webkit-scrollbar { display: none; }
-  .cs__tabs.is-more { -webkit-mask: linear-gradient(90deg, #000 82%, transparent); mask: linear-gradient(90deg, #000 82%, transparent); }
-  .cs__tabs.is-more.is-end { -webkit-mask: linear-gradient(90deg, transparent, #000 18%); mask: linear-gradient(90deg, transparent, #000 18%); }
-  .cs__tabs.is-more.is-mid { -webkit-mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
-  .cs__tabs button { flex: none; display: flex; align-items: center; gap: 12px; height: 64px; padding: 6px 20px 6px 6px; border: 0; border-radius: 999px; font-family: var(--font-sans); text-align: left; color: var(--ink); background: rgb(36 28 23 / 0.06); cursor: pointer; scroll-snap-align: start; transition: background 0.35s, color 0.35s; }
-  .cs__tabs button:hover { background: rgb(36 28 23 / 0.1); }
-  .cs__tabs img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px rgb(255 255 255 / 0.7); }
-  .cs__tabs span { display: grid; gap: 1px; white-space: nowrap; }
-  .cs__tabs b { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
-  .cs__tabs small { font-size: 12px; color: var(--ink-2); transition: color 0.35s; }
-  .cs__tabs button.is-on { background: var(--dk); color: var(--cream); }
-  .cs__tabs button.is-on small { color: var(--cream-2); }
-  .cs__tabs button.is-on img { box-shadow: 0 0 0 2px var(--accent); }
-  .cs__case[hidden] { display: none; }
-  .cs__ba { position: relative; aspect-ratio: 16 / 8; border-radius: 22px; overflow: hidden; user-select: none; touch-action: pan-y; }
-  .cs__ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .cs__before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--p)) 0 0); }
-  .cs__before img { filter: url(#grime) saturate(0.4) brightness(0.74) contrast(0.8) sepia(0.45) blur(0.4px); }
-  .cs__lbl { position: absolute; top: 18px; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #fff; background: rgb(20 17 15 / 0.45); backdrop-filter: blur(12px); }
-  .cs__lbl--b { left: 18px; } .cs__lbl--a { right: 18px; }
-  .cs__handle { position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; translate: -1px 0; background: #fff; pointer-events: none; }
-  .cs__handle i { position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; font-style: normal; font-size: 16px; letter-spacing: 2px; color: #fff; background: rgb(255 255 255 / 0.18); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1.5px #fff; }
-  .cs__ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
-  .cs__meta { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 24px; margin: 28px 0 0; }
-  .cs__meta div { display: grid; gap: 6px; padding-top: 16px; border-top: 1px solid rgb(36 28 23 / 0.14); }
-  .cs__meta dt { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
-  .cs__meta dd { margin: 0; font-size: 18px; letter-spacing: -0.02em; color: var(--ink); }
-  .cs__draft { margin: 20px 0 0; color: var(--ink-2); }
-  /* real project: film + photo strip */
-  .cs__film { position: relative; aspect-ratio: 16 / 8; border-radius: 22px; overflow: hidden; background: #1d1815; }
-  .cs__film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .cs__gallery { position: relative; margin-top: 12px; }
-  .cs__strip { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; border-radius: 18px; }
-  .cs__strip::-webkit-scrollbar { display: none; }
-  .cs__strip figure { flex: none; height: clamp(220px, 26vw, 380px); aspect-ratio: 4 / 5; margin: 0; border-radius: 18px; overflow: hidden; scroll-snap-align: start; background: rgb(36 28 23 / 0.08); }
-  .cs__strip img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
-  .cs__strip figure:hover img { transform: scale(1.04); }
-  .cs__nav { display: flex; justify-content: flex-end; gap: 6px; margin-top: 12px; }
-  .cs__nav button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; color: var(--ink); background: rgb(36 28 23 / 0.07); cursor: pointer; transition: background 0.3s, color 0.3s; }
+  .cs__head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: clamp(28px, 3.4vw, 48px); }
+  .cs__head h2 :global(em) { font-style: italic; font-weight: 200; color: var(--accent); }
+  .cs__nav { display: flex; gap: 8px; }
+  .cs__nav button { display: grid; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 50%; color: var(--ink); background: rgb(36 28 23 / 0.07); cursor: pointer; transition: background 0.3s, color 0.3s, opacity 0.3s; }
   .cs__nav button:hover { color: var(--cream); background: var(--dk); }
-  .cs__nav svg { width: 18px; height: 18px; }
+  .cs__nav button:disabled { opacity: 0.35; pointer-events: none; }
+  .cs__nav :global(svg) { width: 20px; height: 20px; }
+
+  /* the row: cards snap; the row bleeds to the screen edge so the next card peeks in */
+  .cs__row {
+    display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+    margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 8px; scroll-padding-inline: var(--gutter);
+  }
+  .cs__row::-webkit-scrollbar { display: none; }
+  .cc { flex: none; width: clamp(300px, 31vw, 440px); display: grid; grid-template-rows: auto 1fr; border-radius: 24px; overflow: hidden; scroll-snap-align: start; background: #fffaf5; box-shadow: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 18px 40px -24px rgb(60 36 20 / 0.35); }
+
+  /* before / after (card and pop-up) */
+  .ba { position: relative; aspect-ratio: 4 / 3; overflow: hidden; user-select: none; touch-action: pan-y; background: #1d1815; }
+  .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ba__before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--p)) 0 0); }
+  .ba__before img { filter: url(#grime) saturate(0.4) brightness(0.74) contrast(0.8) sepia(0.45) blur(0.4px); }
+  .ba__lbl { position: absolute; top: 14px; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; background: rgb(20 17 15 / 0.45); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); pointer-events: none; }
+  .ba__lbl--b { left: 14px; } .ba__lbl--a { right: 14px; }
+  .ba__handle { position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; translate: -1px 0; background: #fff; pointer-events: none; }
+  .ba__handle i { position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; font-style: normal; font-size: 14px; letter-spacing: 2px; color: #fff; background: rgb(255 255 255 / 0.2); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1.5px #fff, 0 6px 18px rgb(0 0 0 / 0.25); }
+  .ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+  .ba--big { aspect-ratio: 16 / 9; border-radius: 18px; }
+  .ba--big .ba__handle i { width: 56px; height: 56px; font-size: 16px; }
+
+  /* card text: the whole lower part is one button */
+  .cc__body { display: grid; align-content: start; gap: 6px; padding: 20px 22px 18px; border: 0; font: inherit; text-align: left; color: var(--ink); background: none; cursor: pointer; }
+  .cc__svc { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+  .cc__name { font-size: 22px; letter-spacing: -0.03em; line-height: 1.15; color: var(--ink-2); }
+  .cc__name b { font-weight: 600; color: var(--ink); }
+  .cc__note { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+  .cc__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; padding-top: 14px; border-top: 1px solid rgb(36 28 23 / 0.1); }
+  .cc__has { display: flex; gap: 12px; font-size: 13px; color: var(--ink-2); }
+  .cc__has span { display: inline-flex; align-items: center; gap: 5px; }
+  .cc__has i { display: grid; width: 15px; height: 15px; }
+  .cc__has :global(svg) { width: 100%; height: 100%; }
+  .cc__more { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; font-size: 15px; font-weight: 600; color: var(--ink); }
+  .cc__more i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: var(--cream); background: var(--dk); transition: background 0.3s, transform 0.3s; }
+  .cc__more :global(svg) { width: 16px; height: 16px; }
+  .cc__body:hover .cc__more i { background: var(--accent); transform: translateX(3px); }
+  .cc__body:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 0 0 24px 24px; }
+  .cs__draft { margin: 18px 0 0; color: var(--ink-2); }
+
+  /* ---- the case pop-up */
+  .csd { width: min(1080px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0; border: 0; background: none; color: var(--cream); overflow: visible; }
+  .csd::backdrop { background: rgb(12 10 9 / 0.6); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .csd[open] { animation: csd-in 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .csd[open]::backdrop { animation: csd-fade 0.4s ease; }
+  .csd.is-closing { animation: csd-out 0.28s ease-in forwards; }
+  .csd.is-closing::backdrop { animation: csd-fade-out 0.28s ease-in forwards; }
+  @keyframes csd-in { from { opacity: 0; transform: translateY(50px) scale(0.97); } }
+  @keyframes csd-out { to { opacity: 0; transform: translateY(40px) scale(0.97); } }
+  @keyframes csd-fade { from { opacity: 0; } }
+  @keyframes csd-fade-out { to { opacity: 0; } }
+  .csd__card { position: relative; max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; padding: 34px 34px 30px; border-radius: 28px; background: #1d1815; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 40px 100px rgb(0 0 0 / 0.5); }
+  .csd__grab { display: none; }
+  .csd__x { position: sticky; z-index: 3; top: 0; float: right; display: grid; place-items: center; width: 42px; height: 42px; margin: -14px -14px 0 0; border: 0; border-radius: 50%; cursor: pointer; color: #fff; background: rgb(255 255 255 / 0.1); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18); }
+  .csd__x:hover { background: rgb(255 255 255 / 0.2); }
+  .csd__x svg { width: 18px; height: 18px; }
+  [data-csd-body] { display: grid; gap: 22px; }
+  .csd__head { display: grid; gap: 6px; padding-right: 50px; }
+  .csd__svc { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #ff7a80; }
+  .csd__head h3 { margin: 0; font-size: clamp(28px, 3vw, 40px); font-weight: 300; letter-spacing: -0.04em; line-height: 1.05; color: var(--cream-2); }
+  .csd__head h3 b { font-weight: 600; color: var(--cream); }
+  .csd__film { aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000; }
+  .csd__film video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .csd__text { display: grid; gap: 8px; max-width: 720px; }
+  .csd__text h4 { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cream-2); }
+  .csd__text p { margin: 0; font-size: 18px; line-height: 1.55; }
+  .csd__gal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .csd__gal figure { margin: 0; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: rgb(255 255 255 / 0.05); }
+  .csd__gal img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
+  .csd__gal figure:hover img { transform: scale(1.04); }
+  .csd__cta { display: flex; justify-content: center; padding-top: 4px; }
+
   @media (max-width: 900px) {
-    .cs__head { flex-direction: column; align-items: stretch; }
-    .cs__tabs { max-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
-    .cs__ba { aspect-ratio: 4 / 5; }
-    .cs__film { aspect-ratio: 4 / 3; }   /* a 16:9 film keeps the whole car on a phone */
     .cs__nav { display: none; }
-    .cs__meta { grid-template-columns: 1fr 1fr; }
-    .cs__meta div:last-child { grid-column: 1 / -1; }
+    .cc { width: 84vw; max-width: 420px; }
+    .cc__name { font-size: 20px; }
+    .csd__gal { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  }
+  /* phones: the pop-up is a bottom sheet (rises from the bottom, grab handle, swipe down to close) */
+  @media (max-width: 720px) {
+    .csd { width: 100%; max-width: 100%; max-height: 94dvh; margin: auto 0 0; }
+    .csd[open] { animation: csd-up 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+    .csd.is-closing { animation: csd-down 0.3s cubic-bezier(0.4, 0, 1, 1) forwards; }
+    @keyframes csd-up { from { transform: translateY(100%); } }
+    @keyframes csd-down { to { transform: translateY(100%); } }
+    .csd__card { max-height: 94dvh; padding: 30px 18px calc(22px + env(safe-area-inset-bottom, 0px)); border-radius: 28px 28px 0 0; }
+    .csd__grab { display: block; position: sticky; z-index: 4; top: -30px; height: 0; }
+    .csd__grab::before { content: ''; position: absolute; left: 50%; top: -20px; width: 42px; height: 5px; border-radius: 3px; translate: -50% 0; background: rgb(255 255 255 / 0.35); }
+    .csd__x { width: 36px; height: 36px; margin: -16px -4px 0 0; }
+    .ba--big { aspect-ratio: 4 / 5; }
+    .csd__film { aspect-ratio: 4 / 3; }
+    .csd__text p { font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .csd[open], .csd.is-closing, .csd[open]::backdrop { animation: none; }
   }
 </style>
 
 <script>
+  // before/after: the range input drives the divider
+  const bindBA = (root: ParentNode) => root.querySelectorAll<HTMLInputElement>('[data-ba-range]').forEach((r) => {
+    const ba = r.closest<HTMLElement>('[data-ba]')!;
+    r.addEventListener('input', () => ba.style.setProperty('--p', `${r.value}%`));
+  });
+
   document.querySelectorAll<HTMLElement>('[data-cs]').forEach((cs) => {
-    cs.querySelectorAll<HTMLInputElement>('[data-cs-range]').forEach((r) => {
-      const ba = r.closest<HTMLElement>('[data-cs-ba]')!;
-      r.addEventListener('input', () => ba.style.setProperty('--p', `${r.value}%`));
-    });
-    cs.querySelectorAll<HTMLButtonElement>('[data-cs-tab]').forEach((b) => b.addEventListener('click', () => {
-      cs.querySelectorAll('[data-cs-tab]').forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-selected', String(x === b)); });
-      b.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
-      cs.querySelectorAll<HTMLElement>('[data-cs-case]').forEach((c) => { c.hidden = c.dataset.csCase !== b.dataset.csTab; c.querySelectorAll<HTMLElement>('[data-up]').forEach((u) => (u.style.opacity = '1')); });
-      syncFilms();
-    }));
-    // chip row: fade the edge(s) that still hide chips
-    const row = cs.querySelector<HTMLElement>('.cs__tabs');
-    if (row) {
-      const edge = () => {
-        const more = row.scrollWidth > row.clientWidth + 2, x = row.scrollLeft, max = row.scrollWidth - row.clientWidth;
-        row.classList.toggle('is-more', more);
-        row.classList.toggle('is-end', more && x >= max - 2);
-        row.classList.toggle('is-mid', more && x > 2 && x < max - 2);
-      };
-      row.addEventListener('scroll', edge, { passive: true }); addEventListener('resize', edge); edge();
-    }
-    // project films: play only while on screen and in the open tab (they load on first play: preload="none")
-    const films = Array.from(cs.querySelectorAll<HTMLVideoElement>('[data-cs-video]'));
-    let seen = false;
-    const syncFilms = () => films.forEach((v) => {
-      const on = seen && !v.closest<HTMLElement>('[data-cs-case]')!.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (on) v.play().catch(() => {}); else v.pause();
-    });
-    if (films.length) new IntersectionObserver(([e]) => { seen = e.isIntersecting; syncFilms(); }, { threshold: 0.25 }).observe(cs);
-    // photo strip arrows: one screen of photos per click
-    cs.querySelectorAll<HTMLElement>('[data-cs-strip]').forEach((strip) => {
-      const nav = strip.parentElement!;
-      const go = (dir: number) => strip.scrollBy({ left: dir * strip.clientWidth * 0.8, behavior: 'smooth' });
-      nav.querySelector('[data-cs-prev]')?.addEventListener('click', () => go(-1));
-      nav.querySelector('[data-cs-next]')?.addEventListener('click', () => go(1));
-    });
-    // a hint: the divider glides once when the slider first comes into view
-    const first = cs.querySelector<HTMLElement>('[data-cs-ba]');
-    if (first && !matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver(([e], o) => {
+    bindBA(cs);
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ---- the row: arrows scroll one card; they dim at the ends
+    const row = cs.querySelector<HTMLElement>('[data-cs-row]')!;
+    const prev = cs.querySelector<HTMLButtonElement>('[data-cs-prev]'), next = cs.querySelector<HTMLButtonElement>('[data-cs-next]');
+    const step = () => (row.querySelector<HTMLElement>('.cc')?.offsetWidth ?? 300) + 16;
+    prev?.addEventListener('click', () => row.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next?.addEventListener('click', () => row.scrollBy({ left: step(), behavior: 'smooth' }));
+    const ends = () => {
+      const max = row.scrollWidth - row.clientWidth;
+      if (prev) prev.disabled = row.scrollLeft < 4;
+      if (next) next.disabled = row.scrollLeft > max - 4;
+    };
+    row.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); ends();
+
+    // a hint: the first card's divider glides once when it comes into view
+    const first = row.querySelector<HTMLElement>('[data-ba]');
+    if (first && !reduced) new IntersectionObserver(([e], o) => {
       if (!e.isIntersecting) return; o.disconnect();
-      let t0 = 0; const run = (t: number) => { t0 ||= t; const k = Math.min(1, (t - t0) / 1600); const v = 50 + Math.sin(k * Math.PI * 2) * 22 * (1 - k); first.style.setProperty('--p', `${v}%`); if (k < 1) requestAnimationFrame(run); }; requestAnimationFrame(run);
+      let t0 = 0; const run = (t: number) => { t0 ||= t; const k = Math.min(1, (t - t0) / 1600); first.style.setProperty('--p', `${50 + Math.sin(k * Math.PI * 2) * 22 * (1 - k)}%`); if (k < 1) requestAnimationFrame(run); }; requestAnimationFrame(run);
     }, { threshold: 0.6 }).observe(first);
+
+    // ---- the pop-up
+    const dlg = cs.querySelector<HTMLDialogElement>('[data-csd]')!;
+    const card = dlg.querySelector<HTMLElement>('[data-csd-card]')!, body = dlg.querySelector<HTMLElement>('[data-csd-body]')!;
+    const open = (i: string) => {
+      const tpl = cs.querySelector<HTMLTemplateElement>(`[data-cc-tpl="${i}"]`);
+      if (!tpl) return;
+      body.replaceChildren(tpl.content.cloneNode(true));
+      bindBA(body);
+      card.scrollTop = 0;
+      dlg.showModal();
+      const v = body.querySelector('video');
+      if (v && reduced) v.pause();
+    };
+    const shut = () => {
+      if (!dlg.open || dlg.classList.contains('is-closing')) return;
+      const done = () => { dlg.classList.remove('is-closing'); card.style.transform = ''; dlg.close(); body.replaceChildren(); };
+      if (reduced) { done(); return; }
+      dlg.classList.add('is-closing');
+      dlg.addEventListener('animationend', done, { once: true });
+    };
+    cs.querySelectorAll<HTMLElement>('[data-cc-open]').forEach((b) => b.addEventListener('click', () => open(b.dataset.ccOpen!)));
+    dlg.querySelector('[data-csd-close]')!.addEventListener('click', shut);
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) shut(); });
+    dlg.addEventListener('cancel', (e) => { e.preventDefault(); shut(); });
+    // «book the same»: close the case first; the booking pop-up (Tariffs) opens from the same click
+    body.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('[data-csd-book]')) { dlg.close(); body.replaceChildren(); } });
+
+    // phones: drag the sheet down to close it (while it is scrolled to the top)
+    let y0 = -1, dy = 0;
+    card.addEventListener('touchstart', (e) => {
+      if (!matchMedia('(max-width: 720px)').matches || card.scrollTop > 0) return;
+      if ((e.target as HTMLElement).closest('[data-ba], video')) return;
+      y0 = e.touches[0].clientY; dy = 0;
+    }, { passive: true });
+    card.addEventListener('touchmove', (e) => {
+      if (y0 < 0) return;
+      dy = e.touches[0].clientY - y0;
+      if (dy <= 0) { card.style.transform = ''; return; }
+      e.preventDefault();
+      card.style.transform = `translateY(${dy}px)`;
+    }, { passive: false });
+    card.addEventListener('touchend', () => {
+      if (y0 < 0) return;
+      y0 = -1;
+      if (dy > 110) { card.style.transition = 'transform 0.25s ease-in'; card.style.transform = 'translateY(100%)'; window.setTimeout(() => { card.style.transition = ''; card.style.transform = ''; dlg.close(); body.replaceChildren(); }, 250); }
+      else { card.style.transition = 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)'; card.style.transform = ''; window.setTimeout(() => { card.style.transition = ''; }, 350); }
+    });
   });
 </script>

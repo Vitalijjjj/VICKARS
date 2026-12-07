@@ -17,7 +17,6 @@ import ContactsMap from './blocks/ContactsMap.astro';
 import GlassFooter from './blocks/GlassFooter.astro';
 import SelfWashScrub from './blocks/SelfWashScrub.astro';
 import Ambience from './blocks/Ambience.astro';
-import Journey from './blocks/Journey.astro';
 import Story from './blocks/Story.astro';
 import Protect from './blocks/Protect.astro';
 import Quiz from './blocks/Quiz.astro';
@@ -38,14 +37,14 @@ interface Dir {
   code: string; image: string; video?: string; caseImages?: string[]; stepImages: string[];
   tariffs: 'wash' | 'studio' | 'self' | 'lounge'; icons: string[]; footer: string; intro?: 'self';
   /** blocks moved off the home page that live on this direction */
-  journey?: boolean; story?: boolean; protect?: boolean; quiz?: boolean; journal?: boolean;
+  story?: boolean; protect?: boolean; quiz?: boolean; journal?: boolean;
 }
 const D: Record<DirSlug, Dir> = {
   'car-wash': {
     code: '00', image: `${m}level-car-wash-v2.webp`, video: `${m}journey-wash-v1.mp4`,
     caseImages: [`${m}level-detailing-studio-v2.webp`, `${m}level-car-wash-v2-s1.webp`, `${m}level-detailing-studio-v2-s1.webp`],
     stepImages: [sm('level-car-wash-v2'), sm('level-car-wash-v2-s1'), sm('level-car-wash-v2-s2'), sm('level-car-wash-v2-s3'), sm('level-lounge-showroom-v2-s1')],
-    tariffs: 'wash', footer: `${m}level-car-wash-v2.webp`, journey: true,
+    tariffs: 'wash', footer: `${m}level-car-wash-v2.webp`,
     icons: ['cam', 'drop', 'clock', 'cup', 'check', 'tag'],
   },
   'detailing-studio': {
@@ -87,7 +86,7 @@ const benefits = t.benefits.map(([a, b], i) => [a, b, d.icons[i]] as [string, st
     {d.intro === 'self' && <SelfWashScrub ctaLabel={tb.pickPack} ctaHref="#pricing" locale={locale} />}
     {d.story && <Story locale={locale} />}
     {cases && <Cases cases={cases} isNew={false} locale={locale} />}
-    {d.journey ? <Journey locale={locale} /> : <DirProcess steps={steps} isNew={false} locale={locale} />}
+    <DirProcess steps={steps} isNew={false} locale={locale} />
     {d.protect && <Protect locale={locale} />}
     {d.quiz && <Quiz locale={locale} />}
     <Tariffs only={d.tariffs} isNew={false} locale={locale} />

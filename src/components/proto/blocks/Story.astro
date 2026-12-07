@@ -2,7 +2,7 @@
 /** «Перший на Кіпрі, детейлінг, що дарує час» — statement over a depth collage (moved from the home page). */
 import { dirBlocksCopy } from '@/i18n/directions';
 import { localePath, type Locale } from '@/i18n/ui';
-/** `visit` = where «Як проходить візит» leads: the car-wash page's journey, or #process when the journey is on the same page */
+/** `visit` = where «Як проходить візит» leads: by default the car-wash page's process steps */
 interface Props { locale?: Locale; visit?: string }
 const locale = Astro.props.locale ?? 'uk';
 const t = dirBlocksCopy[locale].story;

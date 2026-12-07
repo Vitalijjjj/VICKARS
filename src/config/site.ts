@@ -24,7 +24,6 @@ export const homeSections: HomeSection[] = [
   { id: 'complex',   label: 'nav.complex',   status: 'live', group: 'space',   primary: true }, // hero + interactive building
   { id: 'self-wash', label: 'nav.selfWash',  status: 'live', group: 'space',   primary: true }, // «Скрол = хвилини»
   { id: 'services',  label: 'nav.services',  status: 'live', group: 'space' },   // four directions (facts + steps of each floor)
-  { id: 'process',   label: 'nav.process',   status: 'live', group: 'service' }, // the car's journey
   { id: 'clients',   label: 'nav.clients',   status: 'live', group: 'trust' },   // «Гараж VIK» (photos are placeholders)
   { id: 'pricing',   label: 'nav.pricing',   status: 'live', group: 'service', primary: true }, // CTA form + packages
   { id: 'benefits',  label: 'nav.benefits',  status: 'live', group: 'service' },              // what you get

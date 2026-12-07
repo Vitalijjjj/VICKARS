@@ -8,7 +8,7 @@ const { steps, isNew = true, locale = 'uk' } = Astro.props;
 const t = dirBlocksCopy[locale];
 ---
 
-<section class="dp" data-bg="#1d1815" data-theme="dark" data-dp>
+<section class="dp" id="process" data-bg="#1d1815" data-theme="dark" data-dp>
   {isNew && <span class="pt-new">Новий блок · Процес роботи</span>}
   <div class="dp__stage">
     <header class="dp__head">

@@ -9,11 +9,13 @@ import type { Locale } from '@/i18n/ui';
 interface Props { isNew?: boolean; tall?: boolean; title?: boolean; locale?: Locale }
 const { isNew = true, tall = false, title = true, locale = 'uk' } = Astro.props;
 const c = sectionsCopy[locale].contacts;
+// home page: the site footer is passed in and becomes the bottom of the same panel as the map (client, 2026-12-07)
+const hasFoot = Astro.slots.has('default');
 const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : '#';
 const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14L14 6M7 6h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 ---
 
-<section class:list={['cm', { 'cm--tall': tall }]} data-bg="#1d1815" data-theme="dark" id="contacts">
+<section class:list={['cm', { 'cm--tall': tall, 'cm--foot': hasFoot }]} data-bg="#1d1815" data-theme="dark" id="contacts">
   {isNew && <span class="pt-new">Новий блок · CTA + контакти + карта</span>}
   {title && (
     <div class="cm__title dl-sec">
@@ -47,6 +49,7 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14L14 6M7
       </form>
     </aside>
   </div>
+  {hasFoot && <div class="cm__foot"><slot /></div>}
 </section>
 
 <style>
@@ -84,6 +87,14 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14L14 6M7
   .cm:not(.cm--tall) .cm__msg a { width: 42px; height: 42px; }
   .cm:not(.cm--tall) .cm__msg :global(svg) { width: 20px; height: 20px; }
 
+  /* ---------- map + footer as one panel (home): the map's lower edge runs under the footer's glass, which fades in
+     over it; map controls step up by --map-foot so they stay clear of the footer */
+  .cm--foot:not(.cm--tall) { height: auto; }
+  .cm--foot .cm__map { --map-foot: 130px; border-radius: 26px 26px 0 0; }
+  .cm--foot:not(.cm--tall) .cm__map { flex: none; height: calc(100vh - 210px); height: calc(100svh - 210px); min-height: 540px; }
+  .cm--foot .cm__card { bottom: auto; max-height: calc(100% - 40px - var(--map-foot)); }
+  .cm__foot { position: relative; z-index: 1001; margin: -130px var(--gutter) 0; }
+
   @media (max-width: 900px) {
     .cm__map { height: auto; min-height: 0; display: grid; margin: 0 12px; }
     .cm__canvas { position: relative; height: 62vh; }
@@ -106,6 +117,11 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14L14 6M7
     .cm:not(.cm--tall) .cm__btns { flex-wrap: nowrap; }
     .cm:not(.cm--tall) .cm__btns :global(.dl-pill) { height: 38px; padding: 0 12px; font-size: 13.5px; white-space: nowrap; }
     .cm:not(.cm--tall) .cm__form { margin-top: 0; }
+    /* phones: the footer simply continues the card — same panel, no overlap */
+    .cm--foot .cm__map { --map-foot: 0px; border-radius: 26px 26px 0 0; }
+    .cm--foot:not(.cm--tall) .cm__map { height: auto; min-height: 0; }
+    .cm--foot .cm__card { border-radius: 0; max-height: none; }
+    .cm__foot { margin: 0 12px; }
   }
 </style>
 

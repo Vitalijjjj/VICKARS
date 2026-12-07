@@ -17,7 +17,6 @@ import Reviews from './blocks/Reviews.astro';
 import ContactsMap from './blocks/ContactsMap.astro';
 import Story from './blocks/Story.astro';
 import Directions from './blocks/Directions.astro';
-import Journey from './blocks/Journey.astro';
 import Cases from './blocks/Cases.astro';
 import Protect from './blocks/Protect.astro';
 import Quiz from './blocks/Quiz.astro';
@@ -58,9 +57,8 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
   <!-- opens from the hero through the VIK shield (intro), then the scroll runs the wash -->
   <SelfWashScrub intro locale={locale} />
   <!-- the direction pages' key information, repeated here: not every visitor opens a floor -->
-  <Story locale={locale} visit="#process" />
+  <Story locale={locale} />
   <Directions locale={locale} />
-  <Journey locale={locale} />
   <Cases cases={cases} isNew={false} locale={locale} />
 
   <!-- ============================================================ 3 · VIK garage: two marquees of finished cars -->
@@ -82,30 +80,20 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
   <Reviews isNew={false} locale={locale} />
   <Journal locale={locale} />
 
-  <ContactsMap isNew={false} locale={locale} />
-
-  <!-- ============================================================ 8 · full-bleed Limassol + glass footer over it -->
-  <!-- the photo stops (pinned) and the glass footer rides up over it on the last scroll -->
-  <section class="dl-place" data-bg="#151a19" data-theme="dark" data-place>
-    <div class="dl-place__stage" data-place-stage>
-      <img class="dl-place__bg" src={img('level-lounge-showroom-v2')} srcset={srcset(img('level-lounge-showroom-v2'))} sizes="100vw" alt="" loading="lazy" decoding="async" data-place-img />
-      <div class="dl-place__title" data-place-title>
-        <p class="dl-eyebrow">{c.place.eyebrow}</p>
-        <h2 class="dl-display" data-lines><span class="ln"><span set:html={c.place.title} /></span></h2>
-      </div>
+  <!-- the map and the site footer are one panel at the end of the page (client, 2026-12-07: the Limassol photo finale
+       between them is gone) — the footer's glass fades in over the map's lower edge -->
+  <ContactsMap isNew={false} locale={locale}>
+  <footer class="dl-glass" data-place-foot>
+    <div class="dl-glass__brand"><span set:html={badge} /><p set:html={c.footer.tagline} /></div>
+    {c.footer.cols.map(([h, links]) => <nav><b>{h}</b>{links.map(([label, href]) => <a href={href}>{label}</a>)}</nav>)}
+    <div class="dl-glass__contact">
+      <small>{c.footer.phone}</small><a href={tel}>{business.phone}</a>
+      <small>{c.footer.hours}</small><span>{c.footer.daily} {business.hours}</span>
+      <small>{c.footer.address}</small><a href={business.mapsUrl ?? '#'} target="_blank" rel="noopener">{c.footer.addressValue}</a>
     </div>
-    <i class="dl-place__gap" aria-hidden="true"></i>
-    <footer class="dl-glass" data-place-foot>
-      <div class="dl-glass__brand"><span set:html={badge} /><p set:html={c.footer.tagline} /></div>
-      {c.footer.cols.map(([h, links]) => <nav><b>{h}</b>{links.map(([label, href]) => <a href={href}>{label}</a>)}</nav>)}
-      <div class="dl-glass__contact">
-        <small>{c.footer.phone}</small><a href={tel}>{business.phone}</a>
-        <small>{c.footer.hours}</small><span>{c.footer.daily} {business.hours}</span>
-        <small>{c.footer.address}</small><a href={business.mapsUrl ?? '#'} target="_blank" rel="noopener">{c.footer.addressValue}</a>
-      </div>
-      <div class="dl-glass__bar"><span>© 2026 VIK Cars</span><span class="dl-langs">{locales.map((l, i) => <>{i > 0 && ' · '}<a href={localePath(l, '/')} hreflang={l} aria-current={l === locale ? 'true' : undefined}>{localeLabel[l]}</a></>)}</span></div>
-    </footer>
-  </section>
+    <div class="dl-glass__bar"><span>© 2026 VIK Cars</span><span class="dl-langs">{locales.map((l, i) => <>{i > 0 && ' · '}<a href={localePath(l, '/')} hreflang={l} aria-current={l === locale ? 'true' : undefined}>{localeLabel[l]}</a></>)}</span></div>
+  </footer>
+  </ContactsMap>
 </div>
 
 <!-- phone bottom bar: outside .dl so nothing in the page wrapper can clip or contain it -->
@@ -170,17 +158,17 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
   @keyframes dl-marq { to { transform: translateX(-50%); } }
 
   /* ---------------------------------------------------------- 8 place + glass footer */
-  .dl-place { position: relative; padding-bottom: var(--gutter); }
-  .dl-place__stage { position: relative; z-index: 1; height: 100vh; height: 100svh; overflow: hidden; }
-  .dl-place__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 60%; }
-  .dl-place__stage::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, #151a19 0%, rgb(21 26 25 / 0.2) 18%, rgb(0 0 0 / 0.1) 50%, rgb(0 0 0 / 0.4) 100%); }
-  .dl-place__title { position: relative; z-index: 2; padding-top: 34vh; }
-  .dl-place__gap { display: block; height: 45vh; }
+  /* footer = the lower part of the map panel (ContactsMap slot): its glass fades in over the map's last 130 px */
   .dl-glass {
-    position: relative; z-index: 3; margin: 0 var(--gutter);
-    display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr 1.3fr; gap: 32px; padding: 40px 40px 24px; border-radius: 22px; color: #fff;
-    background: rgb(28 24 21 / 0.28); -webkit-backdrop-filter: blur(28px) saturate(1.3); backdrop-filter: blur(28px) saturate(1.3);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.25), 0 40px 80px rgb(0 0 0 / 0.3);
+    position: relative; z-index: 3; isolation: isolate;
+    display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr 1.3fr; gap: 32px; padding: 120px 40px 24px; border-radius: 0 0 26px 26px; color: #fff;
+  }
+  .dl-glass::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+    background: linear-gradient(180deg, rgb(29 24 21 / 0.2) 0, rgb(29 24 21 / 0.78) 100px, #221c18 170px);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+    -webkit-mask: linear-gradient(180deg, transparent 0, #000 110px); mask: linear-gradient(180deg, transparent 0, #000 110px);
+    box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.06);
   }
   .dl-glass__brand { display: grid; align-content: start; gap: 18px; }
   .dl-glass__brand span { width: 64px; display: block; }
@@ -203,9 +191,8 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
   @media (max-width: 900px) {
     .dl-marquee figure { width: 62vw; aspect-ratio: 4 / 5.2; }
     .dl-marquee { --curve: 36px; }
-    .dl-place__title { padding-top: 30vh; }
-    .dl-place__gap { height: 30vh; }
-    .dl-glass { grid-template-columns: 1fr 1fr; padding: 28px 22px 18px; }
+    .dl-glass { grid-template-columns: 1fr 1fr; padding: 26px 22px 18px; border-top: 1px solid rgb(255 255 255 / 0.08); }
+    .dl-glass::before { -webkit-mask: none; mask: none; background: #221c18; -webkit-backdrop-filter: none; backdrop-filter: none; }
     .dl-glass__brand, .dl-glass__contact { grid-column: 1 / -1; }
   }
 </style>
@@ -242,17 +229,6 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
     });
     // full-bleed photos breathe out
     $('[data-zoom]').forEach((im) => gsap.fromTo(im, { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: im.closest('section'), start: 'top bottom', end: 'bottom top', scrub: true } }));
-  }
-  // finale: the photo pins, the title drifts off, the glass footer rides up over the frozen picture
-  const place = root.querySelector<HTMLElement>('[data-place]');
-  if (place) {
-    const stage = place.querySelector<HTMLElement>('[data-place-stage]')!, foot = place.querySelector<HTMLElement>('[data-place-foot]')!;
-    ScrollTrigger.create({ trigger: stage, start: 'top top', endTrigger: place, end: 'bottom bottom', pin: true, pinSpacing: false });
-    if (!reduced) {
-      gsap.fromTo(place.querySelector('[data-place-img]'), { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: place, start: 'top bottom', end: 'bottom bottom', scrub: true } });
-      gsap.to(place.querySelector('[data-place-title]'), { yPercent: -40, opacity: 0, ease: 'none', scrollTrigger: { trigger: foot, start: 'top bottom', end: 'top 45%', scrub: true } });
-      gsap.fromTo(foot, { y: 140, scale: 0.94, opacity: 0.2 }, { y: 0, scale: 1, opacity: 1, ease: 'power2.out', scrollTrigger: { trigger: foot, start: 'top bottom', end: 'bottom bottom', scrub: 0.6 } });
-    }
   }
   // curved carousel: each card turns towards the centre (concave wall) and grows a little towards the edges
   const curve = root.querySelector<HTMLElement>('[data-curve]');

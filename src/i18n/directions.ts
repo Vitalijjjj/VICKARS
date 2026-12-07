@@ -2,7 +2,7 @@ import type { Locale } from './ui';
 
 /**
  * Copy of the direction (level) pages in the new design — components/proto/DirectionPage.astro and the blocks it
- * uses (DirHero, Cases, DirProcess, Journey, Story, Protect, Quiz, Journal, GlassFooter). Images, codes and block
+ * uses (DirHero, Cases, DirProcess, Story, Protect, Quiz, Journal, GlassFooter). Images, codes and block
  * flags stay in DirectionPage; the arrays here line up with it by index. UA is the source (a DRAFT for the client);
  * RU, EL and EN are working translations — review with a native speaker before launch.
  * Paths are locale-relative (DirectionPage / the blocks run them through localePath).
@@ -21,11 +21,10 @@ export interface DirBlocksCopy {
   titleSuffix: string;   // <title>: "<direction> — VIK Cars, Limassol"
   book: string;          // first-screen CTA
   pickPack: string;      // self-wash scene CTA on its own page
-  cases: { title: string; before: string; after: string; compare: string; service: string; time: string; done: string; draft: string; film: string; photos: string; prev: string; next: string; projectDraft: string };
+  cases: { title: string; before: string; after: string; compare: string; service: string; time: string; done: string; draft: string; film: string; photos: string; prev: string; next: string; projectDraft: string; more: string; video: string; photoN: string; bookSame: string; close: string };
   process: string;
   /** home: the four directions with their key facts (so the floors' info is on the home page too) */
   directions: { title: string; lead: string; more: string };
-  journey: { title: string; stations: [string, string][] };
   story: { lines: [string, string, string]; cta: string; lead: string };
   protect: { eyebrow: string; lines: [string, string, string]; cta: string };
   quiz: { eyebrow: string; title: string; lead: string; cta: string };
@@ -283,13 +282,9 @@ const elDirs: Record<DirSlug, DirCopy> = {
 const ukBlocks: DirBlocksCopy = {
   titleSuffix: 'VIK Cars, Лімасол',
   book: 'Записатися', pickPack: 'Обрати пакет',
-  cases: { title: 'Кейси', before: 'До', after: 'Після', compare: 'Порівняти до і після', service: 'Послуга', time: 'Час', done: 'Що зробили', draft: '«До» імітоване фільтром — під кожен кейс знімемо справжні фото до і після', film: 'Відео проєкту', photos: 'Фото проєкту', prev: 'Попередні фото', next: 'Наступні фото', projectDraft: 'опис робіт уточнюється з клієнтом' },
+  cases: { title: 'Кейси', before: 'До', after: 'Після', compare: 'Порівняти до і після', service: 'Послуга', time: 'Час', done: 'Що зробили', draft: '«До» імітоване фільтром — під кожен кейс знімемо справжні фото до і після', film: 'Відео проєкту', photos: 'Фото проєкту', prev: 'Попередні фото', next: 'Наступні фото', projectDraft: 'опис робіт уточнюється з клієнтом', more: 'Детальніше', video: 'Відео', photoN: 'фото', bookSame: 'Записатися на таку послугу', close: 'Закрити' },
   process: '<small>Процес</small> роботи',
   directions: { title: 'Чотири напрямки<br />одного сервісу', lead: 'Будівля працює як маршрут: авто заїжджає на мийку, за потреби опускається в студію, а ви піднімаєтеся в лаунж. Кожен поверх має свою команду, своє світло і свій стандарт якості — і один вхід для вас.', more: 'Детальніше' },
-  journey: { title: '<small>Шлях</small> вашого авто', stations: [
-    ['Огляд', 'Зустрічаємо, оглядаємо й фотографуємо авто'], ['Мийка', 'Ручна мийка на одному з 6 постів'],
-    ['Лаунж', 'Поки авто миють — ви нагорі, в лаунжі'], ['Видача', 'Майстер перевіряє авто й передає вам'],
-  ] },
   story: { lines: ['Перший на Кіпрі,', 'детейлінг <small>що</small> дарує', 'час'], cta: 'Як проходить візит', lead: 'Ручна мийка, детейлінг-студія і лаунж — в одній будівлі. Поки ви відпочиваєте нагорі, ваше авто проходить шлях від огляду до видачі.' },
   protect: { eyebrow: 'PPF · кераміка · тонування', lines: ['Захист <small>від</small>', 'кіпрського сонця,', '<small>солі і</small> пилу'], cta: 'Обрати захист' },
   quiz: { eyebrow: 'Квіз VIK', title: 'Яка програма догляду<br />потрібна вашому авто?', lead: 'Від мийки до PPF — чотири питання, тридцять секунд і готова рекомендація з ціною.', cta: 'Пройти квіз' },
@@ -309,13 +304,9 @@ const ukBlocks: DirBlocksCopy = {
 const ruBlocks: DirBlocksCopy = {
   titleSuffix: 'VIK Cars, Лимасол',
   book: 'Записаться', pickPack: 'Выбрать пакет',
-  cases: { title: 'Кейсы', before: 'До', after: 'После', compare: 'Сравнить до и после', service: 'Услуга', time: 'Время', done: 'Что сделали', draft: '«До» имитировано фильтром — под каждый кейс снимем настоящие фото до и после', film: 'Видео проекта', photos: 'Фото проекта', prev: 'Предыдущие фото', next: 'Следующие фото', projectDraft: 'описание работ уточняется у клиента' },
+  cases: { title: 'Кейсы', before: 'До', after: 'После', compare: 'Сравнить до и после', service: 'Услуга', time: 'Время', done: 'Что сделали', draft: '«До» имитировано фильтром — под каждый кейс снимем настоящие фото до и после', film: 'Видео проекта', photos: 'Фото проекта', prev: 'Предыдущие фото', next: 'Следующие фото', projectDraft: 'описание работ уточняется у клиента', more: 'Подробнее', video: 'Видео', photoN: 'фото', bookSame: 'Записаться на такую услугу', close: 'Закрыть' },
   process: '<small>Процесс</small> работы',
   directions: { title: 'Четыре направления<br />одного сервиса', lead: 'Здание работает как маршрут: авто заезжает на мойку, при необходимости опускается в студию, а вы поднимаетесь в лаунж. У каждого этажа своя команда, свой свет и свой стандарт качества — и один вход для вас.', more: 'Подробнее' },
-  journey: { title: '<small>Путь</small> вашего авто', stations: [
-    ['Осмотр', 'Встречаем, осматриваем и фотографируем авто'], ['Мойка', 'Ручная мойка на одном из 6 постов'],
-    ['Лаунж', 'Пока авто моют — вы наверху, в лаунже'], ['Выдача', 'Мастер проверяет авто и передаёт вам'],
-  ] },
   story: { lines: ['Первый на Кипре,', 'детейлинг, <small>что</small> дарит', 'время'], cta: 'Как проходит визит', lead: 'Ручная мойка, детейлинг-студия и лаунж — в одном здании. Пока вы отдыхаете наверху, ваше авто проходит путь от осмотра до выдачи.' },
   protect: { eyebrow: 'PPF · керамика · тонировка', lines: ['Защита <small>от</small>', 'кипрского солнца,', '<small>соли и</small> пыли'], cta: 'Выбрать защиту' },
   quiz: { eyebrow: 'Квиз VIK', title: 'Какая программа ухода<br />нужна вашему авто?', lead: 'От мойки до PPF — четыре вопроса, тридцать секунд и готовая рекомендация с ценой.', cta: 'Пройти квиз' },
@@ -335,13 +326,9 @@ const ruBlocks: DirBlocksCopy = {
 const elBlocks: DirBlocksCopy = {
   titleSuffix: 'VIK Cars, Λεμεσός',
   book: 'Κλείστε ραντεβού', pickPack: 'Επιλέξτε πακέτο',
-  cases: { title: 'Έργα', before: 'Πριν', after: 'Μετά', compare: 'Σύγκριση πριν και μετά', service: 'Υπηρεσία', time: 'Χρόνος', done: 'Τι κάναμε', draft: 'Το «πριν» είναι φίλτρο — για κάθε έργο θα τραβήξουμε πραγματικές φωτογραφίες πριν και μετά', film: 'Βίντεο του έργου', photos: 'Φωτογραφίες του έργου', prev: 'Προηγούμενες φωτογραφίες', next: 'Επόμενες φωτογραφίες', projectDraft: 'η περιγραφή των εργασιών θα επιβεβαιωθεί με τον πελάτη' },
+  cases: { title: 'Έργα', before: 'Πριν', after: 'Μετά', compare: 'Σύγκριση πριν και μετά', service: 'Υπηρεσία', time: 'Χρόνος', done: 'Τι κάναμε', draft: 'Το «πριν» είναι φίλτρο — για κάθε έργο θα τραβήξουμε πραγματικές φωτογραφίες πριν και μετά', film: 'Βίντεο του έργου', photos: 'Φωτογραφίες του έργου', prev: 'Προηγούμενες φωτογραφίες', next: 'Επόμενες φωτογραφίες', projectDraft: 'η περιγραφή των εργασιών θα επιβεβαιωθεί με τον πελάτη', more: 'Περισσότερα', video: 'Βίντεο', photoN: 'φωτογραφίες', bookSame: 'Κλείστε την ίδια υπηρεσία', close: 'Κλείσιμο' },
   process: '<small>Η</small> διαδικασία',
   directions: { title: 'Τέσσερις κατευθύνσεις<br />μίας υπηρεσίας', lead: 'Το κτίριο λειτουργεί σαν διαδρομή: το αυτοκίνητο μπαίνει για πλύσιμο, αν χρειαστεί κατεβαίνει στο studio, κι εσείς ανεβαίνετε στο lounge. Κάθε όροφος έχει τη δική του ομάδα, το δικό του φως και το δικό του πρότυπο ποιότητας — και μία είσοδο για εσάς.', more: 'Περισσότερα' },
-  journey: { title: '<small>Η</small> διαδρομή του αυτοκινήτου', stations: [
-    ['Έλεγχος', 'Σας υποδεχόμαστε, ελέγχουμε και φωτογραφίζουμε το αυτοκίνητο'], ['Πλύσιμο', 'Πλύσιμο στο χέρι σε μία από τις 6 θέσεις'],
-    ['Lounge', 'Όσο πλένεται το αυτοκίνητο — είστε επάνω, στο lounge'], ['Παράδοση', 'Ο τεχνικός ελέγχει το αυτοκίνητο και σας το παραδίδει'],
-  ] },
   story: { lines: ['Το πρώτο στην Κύπρο,', 'detailing <small>που</small> χαρίζει', 'χρόνο'], cta: 'Πώς γίνεται η επίσκεψη', lead: 'Πλύσιμο στο χέρι, studio detailing και lounge — σε ένα κτίριο. Όσο ξεκουράζεστε επάνω, το αυτοκίνητό σας περνά από τον έλεγχο ως την παράδοση.' },
   protect: { eyebrow: 'PPF · κεραμικό · φιμέ', lines: ['Προστασία <small>από</small>', 'τον κυπριακό ήλιο,', '<small>αλάτι και</small> σκόνη'], cta: 'Επιλέξτε προστασία' },
   quiz: { eyebrow: 'Quiz VIK', title: 'Ποιο πρόγραμμα φροντίδας<br />χρειάζεται το αυτοκίνητό σας;', lead: 'Από το πλύσιμο ως το PPF — τέσσερις ερωτήσεις, τριάντα δευτερόλεπτα και έτοιμη πρόταση με τιμή.', cta: 'Κάντε το quiz' },
@@ -442,13 +429,9 @@ const enDirs: Record<DirSlug, DirCopy> = {
 const enBlocks: DirBlocksCopy = {
   titleSuffix: 'VIK Cars, Limassol',
   book: 'Book', pickPack: 'Choose a package',
-  cases: { title: 'Cases', before: 'Before', after: 'After', compare: 'Compare before and after', service: 'Service', time: 'Time', done: 'What we did', draft: '“Before” is a filter mock-up — real before/after photos will be shot for every case', film: 'Project film', photos: 'Project photos', prev: 'Previous photos', next: 'Next photos', projectDraft: 'scope of work to be confirmed with the client' },
+  cases: { title: 'Cases', before: 'Before', after: 'After', compare: 'Compare before and after', service: 'Service', time: 'Time', done: 'What we did', draft: '“Before” is a filter mock-up — real before/after photos will be shot for every case', film: 'Project film', photos: 'Project photos', prev: 'Previous photos', next: 'Next photos', projectDraft: 'scope of work to be confirmed with the client', more: 'See the case', video: 'Video', photoN: 'photos', bookSame: 'Book the same service', close: 'Close' },
   process: '<small>How</small> we work',
   directions: { title: 'Four directions<br />of one service', lead: 'The building works like a route: the car drives into the wash, goes down to the studio if needed, and you go up to the lounge. Every floor has its own team, its own light and its own quality standard — and one entrance for you.', more: 'Learn more' },
-  journey: { title: '<small>Your</small> car’s journey', stations: [
-    ['Inspection', 'We meet you, inspect and photograph the car'], ['Wash', 'Hand wash in one of 6 bays'],
-    ['Lounge', 'While the car is washed — you’re upstairs in the lounge'], ['Hand-over', 'The technician checks the car and hands it to you'],
-  ] },
   story: { lines: ['First in Cyprus,', 'detailing <small>that</small> gives you', 'time'], cta: 'How a visit goes', lead: 'Hand wash, detailing studio and lounge — in one building. While you relax upstairs, your car goes from inspection to hand-over.' },
   protect: { eyebrow: 'PPF · ceramic · tint', lines: ['Protection <small>from</small>', 'the Cyprus sun,', '<small>salt and</small> dust'], cta: 'Choose protection' },
   quiz: { eyebrow: 'VIK quiz', title: 'Which care programme<br />does your car need?', lead: 'From a wash to PPF — four questions, thirty seconds and a ready recommendation.', cta: 'Take the quiz' },

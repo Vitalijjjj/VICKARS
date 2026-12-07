@@ -153,7 +153,7 @@ const uk: SectionsCopy = {
   footer: {
     tagline: 'Преміум-мийка<br />та детейлінг',
     cols: [
-      ['Комплекс', [['Про комплекс', '/levels/lounge-showroom/'], ['Шлях авто', '#process'], ['Гараж VIK', '#clients'], ['Журнал', '#journal']]],
+      ['Комплекс', [['Про комплекс', '/levels/lounge-showroom/'], ['Гараж VIK', '#clients'], ['Журнал', '#journal']]],
       ['Рівні', [['00 · Ручна мийка', '/levels/car-wash/'], ['−01 · Детейлінг', '/levels/detailing-studio/'], ['+01 · Лаунж', '/levels/lounge-showroom/']]],
       ['Сервіс', [['Ціни', '#pricing'], ['Квіз', '#quiz'], ['Запис на огляд', '#booking']]],
     ],
@@ -257,7 +257,7 @@ const ru: SectionsCopy = {
   footer: {
     tagline: 'Премиум-мойка<br />и детейлинг',
     cols: [
-      ['Комплекс', [['О комплексе', '/ru/levels/lounge-showroom/'], ['Путь авто', '#process'], ['Гараж VIK', '#clients'], ['Журнал', '#journal']]],
+      ['Комплекс', [['О комплексе', '/ru/levels/lounge-showroom/'], ['Гараж VIK', '#clients'], ['Журнал', '#journal']]],
       ['Уровни', [['00 · Ручная мойка', '/ru/levels/car-wash/'], ['−01 · Детейлинг', '/ru/levels/detailing-studio/'], ['+01 · Лаунж', '/ru/levels/lounge-showroom/']]],
       ['Сервис', [['Цены', '#pricing'], ['Квиз', '#quiz'], ['Запись на осмотр', '#booking']]],
     ],
@@ -361,7 +361,7 @@ const el: SectionsCopy = {
   footer: {
     tagline: 'Premium πλύσιμο<br />και detailing',
     cols: [
-      ['Συγκρότημα', [['Το συγκρότημα', '/el/levels/lounge-showroom/'], ['Η διαδρομή του αυτοκινήτου', '#process'], ['Γκαράζ VIK', '#clients'], ['Περιοδικό', '#journal']]],
+      ['Συγκρότημα', [['Το συγκρότημα', '/el/levels/lounge-showroom/'], ['Γκαράζ VIK', '#clients'], ['Περιοδικό', '#journal']]],
       ['Επίπεδα', [['00 · Πλύσιμο στο χέρι', '/el/levels/car-wash/'], ['−01 · Detailing', '/el/levels/detailing-studio/'], ['+01 · Lounge', '/el/levels/lounge-showroom/']]],
       ['Υπηρεσίες', [['Τιμές', '#pricing'], ['Quiz', '#quiz'], ['Ραντεβού για έλεγχο', '#booking']]],
     ],
@@ -465,7 +465,7 @@ const en: SectionsCopy = {
   footer: {
     tagline: 'Premium wash<br />and detailing',
     cols: [
-      ['Complex', [['About the complex', '/en/levels/lounge-showroom/'], ['The car’s journey', '#process'], ['VIK Garage', '#clients'], ['Journal', '#journal']]],
+      ['Complex', [['About the complex', '/en/levels/lounge-showroom/'], ['VIK Garage', '#clients'], ['Journal', '#journal']]],
       ['Levels', [['00 · Hand wash', '/en/levels/car-wash/'], ['−01 · Detailing', '/en/levels/detailing-studio/'], ['+01 · Lounge', '/en/levels/lounge-showroom/']]],
       ['Service', [['Prices', '#pricing'], ['Quiz', '#quiz'], ['Book an inspection', '#booking']]],
     ],
