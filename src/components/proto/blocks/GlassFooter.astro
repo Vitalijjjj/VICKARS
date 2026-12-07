@@ -1,12 +1,14 @@
 ---
-/** Footer for prototype pages: full-bleed photo with a glass panel (same as the Delta home ending). */
+/** Footer for the direction pages. `panel` (used since 2026-12-07): only the footer, as the bottom of the contacts
+ *  map panel (ContactsMap slot) — its glass fades in over the map, like the home page. Without `panel`: one screen,
+ *  the photo full-bleed with the glass footer at its foot. */
 import badge from '@/assets/brand/vikcars-badge.svg?raw';
 import { business } from '@/config/business';
 import { srcset } from '@/lib/img';
 import { dirBlocksCopy } from '@/i18n/directions';
 import { locales, localeLabel, localePath, type Locale } from '@/i18n/ui';
-interface Props { image?: string; locale?: Locale }
-const { image = '/media/level-lounge-showroom-v2.webp', locale = 'uk' } = Astro.props;
+interface Props { image?: string; locale?: Locale; panel?: boolean }
+const { image = '/media/level-lounge-showroom-v2.webp', locale = 'uk', panel = false } = Astro.props;
 const t = dirBlocksCopy[locale].footer;
 const href = (h: string) => (h.startsWith('/') ? localePath(locale, h) : h);
 // this page in the other languages: the path without its locale prefix
@@ -14,10 +16,20 @@ const here = Astro.url.pathname.replace(/^\/(ru|el|en)(?=\/)/, '') || '/';
 const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : '#';
 ---
 
-<!-- the photo stops (pinned) and the glass footer rides up over it on the last scroll -->
+{panel ? (
+  <footer class="gf__glass gf__glass--panel" data-place-foot>
+    <div class="gf__brand"><span set:html={badge} /><p set:html={t.tagline} /></div>
+    {t.cols.map(([h, links]) => <nav><b>{h}</b>{links.map(([label, to]) => <a href={href(to)}>{label}</a>)}</nav>)}
+    <div class="gf__contact">
+      <small>{t.phone}</small><a href={tel}>{business.phone}</a>
+      <small>{t.hours}</small><span>{t.daily} {business.hours}</span>
+      <small>{t.address}</small><a href={business.mapsUrl ?? '#'} target="_blank" rel="noopener">{t.addressValue}</a>
+    </div>
+    <div class="gf__bar"><span>© 2026 VIK Cars</span><span class="gf__langs">{locales.map((l, i) => <>{i > 0 && ' · '}<a href={localePath(l, here)} hreflang={l} aria-current={l === locale ? 'true' : undefined}>{localeLabel[l]}</a></>)}</span></div>
+  </footer>
+) : (
 <section class="gf" data-bg="#151a19" data-theme="dark" data-gf>
-  <div class="gf__stage" data-gf-stage><img class="gf__bg" src={image} srcset={srcset(image)} sizes="100vw" alt="" loading="lazy" decoding="async" data-gf-img /></div>
-  <i class="gf__gap" aria-hidden="true"></i>
+  <div class="gf__stage"><img class="gf__bg" src={image} srcset={srcset(image)} sizes="100vw" alt="" loading="lazy" decoding="async" /></div>
   <footer class="gf__glass" data-gf-foot>
     <div class="gf__brand"><span set:html={badge} /><p set:html={t.tagline} /></div>
     {t.cols.map(([h, links]) => <nav><b>{h}</b>{links.map(([label, to]) => <a href={href(to)}>{label}</a>)}</nav>)}
@@ -29,13 +41,14 @@ const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : '#';
     <div class="gf__bar"><span>© 2026 VIK Cars</span><span class="gf__langs">{locales.map((l, i) => <>{i > 0 && ' · '}<a href={localePath(l, here)} hreflang={l} aria-current={l === locale ? 'true' : undefined}>{localeLabel[l]}</a></>)}</span></div>
   </footer>
 </section>
+)}
 
 <style>
-  .gf { position: relative; padding-bottom: var(--gutter); }
-  .gf__stage { position: relative; z-index: 1; height: 100vh; height: 100svh; overflow: hidden; }
-  .gf__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 60%; }
+  /* one screen: the photo full-bleed, the glass footer at its foot */
+  .gf { position: relative; min-height: 100vh; min-height: 100svh; box-sizing: border-box; display: grid; align-content: end; padding: 0 0 var(--gutter); overflow: hidden; }
+  .gf__stage { position: absolute; inset: 0; z-index: 0; }
+  .gf__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .gf__stage::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, #151a19 0%, rgb(21 26 25 / 0.15) 25%, rgb(0 0 0 / 0.4) 100%); }
-  .gf__gap { display: block; height: 40vh; }
   .gf__glass {
     position: relative; z-index: 2; margin: 0 var(--gutter); display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.3fr; gap: 32px; padding: 40px 40px 24px; border-radius: 22px; color: #fff;
     background: rgb(28 24 21 / 0.28); -webkit-backdrop-filter: blur(28px) saturate(1.3); backdrop-filter: blur(28px) saturate(1.3);
@@ -45,9 +58,9 @@ const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : '#';
   .gf__brand span { width: 64px; display: block; }
   .gf__brand :global(svg) { width: 100%; height: auto; }
   .gf__brand p { margin: 0; font-size: 14px; color: rgb(255 255 255 / 0.75); line-height: 1.4; }
-  .gf nav { display: grid; align-content: start; gap: 10px; font-size: 15px; }
-  .gf nav b { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
-  .gf nav a { color: rgb(255 255 255 / 0.78); }
+  .gf__glass nav { display: grid; align-content: start; gap: 10px; font-size: 15px; }
+  .gf__glass nav b { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+  .gf__glass nav a { color: rgb(255 255 255 / 0.78); }
   .gf__contact { display: grid; align-content: start; gap: 4px; }
   .gf__contact small { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(255 255 255 / 0.6); margin-top: 10px; }
   .gf__contact small:first-child { margin-top: 0; }
@@ -55,22 +68,26 @@ const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : '#';
   .gf__bar { grid-column: 1 / -1; display: flex; justify-content: space-between; padding-top: 18px; border-top: 1px solid rgb(255 255 255 / 0.16); font-size: 12px; color: rgb(255 255 255 / 0.6); }
   .gf__langs a { color: inherit; transition: color 0.3s; }
   .gf__langs a:hover, .gf__langs a[aria-current] { color: #fff; }
+  /* panel: the lower part of the map panel; the glass fades in over the map's last 100 px */
+  .gf__glass--panel { margin: 0; border-radius: 0 0 26px 26px; padding: 92px 40px 20px; gap: 28px; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; isolation: isolate; }
+  .gf__glass--panel::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+    background: linear-gradient(180deg, rgb(29 24 21 / 0.2) 0, rgb(29 24 21 / 0.8) 80px, #221c18 140px);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+    -webkit-mask: linear-gradient(180deg, transparent 0, #000 90px); mask: linear-gradient(180deg, transparent 0, #000 90px);
+  }
+  .gf__glass--panel nav, .gf__glass--panel .gf__brand, .gf__glass--panel .gf__contact, .gf__glass--panel .gf__bar { position: relative; }
   @media (max-width: 900px) {
-    .gf__gap { height: 28vh; }
     .gf__glass { grid-template-columns: 1fr 1fr; padding: 28px 22px 18px; }
     .gf__brand, .gf__contact { grid-column: 1 / -1; }
+    /* phones: brand + contacts + the bar (the link columns are in the menu and the bottom bar) */
+    .gf__glass nav, .gf__brand p { display: none; }
+    .gf__glass { gap: 14px; }
+    .gf__brand span { width: 48px; }
+    .gf__contact a, .gf__contact span { font-size: 17px; }
+    .gf__contact small { margin-top: 6px; }
+    .gf__glass--panel { padding: 26px 22px 18px; border-top: 1px solid rgb(255 255 255 / 0.08); }
+    .gf__glass--panel::before { -webkit-mask: none; mask: none; background: #221c18; -webkit-backdrop-filter: none; backdrop-filter: none; }
   }
 </style>
 
-<script>
-  import { gsap } from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  gsap.registerPlugin(ScrollTrigger);
-  document.querySelectorAll<HTMLElement>('[data-gf]').forEach((gf) => {
-    const stage = gf.querySelector<HTMLElement>('[data-gf-stage]')!, foot = gf.querySelector<HTMLElement>('[data-gf-foot]')!;
-    ScrollTrigger.create({ trigger: stage, start: 'top top', endTrigger: gf, end: 'bottom bottom', pin: true, pinSpacing: false });
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    gsap.fromTo(gf.querySelector('[data-gf-img]'), { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: gf, start: 'top bottom', end: 'bottom bottom', scrub: true } });
-    gsap.fromTo(foot, { y: 140, scale: 0.94, opacity: 0.2 }, { y: 0, scale: 1, opacity: 1, ease: 'power2.out', scrollTrigger: { trigger: foot, start: 'top bottom', end: 'bottom bottom', scrub: 0.6 } });
-  });
-</script>

@@ -90,10 +90,14 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14L14 6M7
   /* ---------- map + footer as one panel (home): the map's lower edge runs under the footer's glass, which fades in
      over it; map controls step up by --map-foot so they stay clear of the footer */
   .cm--foot:not(.cm--tall) { height: auto; }
-  .cm--foot .cm__map { --map-foot: 130px; border-radius: 26px 26px 0 0; }
-  .cm--foot:not(.cm--tall) .cm__map { flex: none; height: calc(100vh - 210px); height: calc(100svh - 210px); min-height: 540px; }
+  .cm--foot .cm__map { --map-foot: 100px; border-radius: 26px 26px 0 0; }
+  /* map + footer fit one screen: title ≈ 130 · footer ≈ 330 (100 of it over the map) · 40 bottom */
+  .cm--foot:not(.cm--tall) { padding-bottom: 28px; }
+  .cm--foot:not(.cm--tall) .cm__title.dl-sec { padding-top: calc(var(--header-h, 72px) + 14px); padding-bottom: 12px; }
+  .cm--foot:not(.cm--tall) .cm__title .dl-display--m { font-size: clamp(2rem, 1rem + 2.4vw, 3.4rem); }
+  .cm--foot:not(.cm--tall) .cm__map { flex: none; height: calc(100vh - 450px); height: calc(100svh - 450px); min-height: 400px; }
   .cm--foot .cm__card { bottom: auto; max-height: calc(100% - 40px - var(--map-foot)); }
-  .cm__foot { position: relative; z-index: 1001; margin: -130px var(--gutter) 0; }
+  .cm__foot { position: relative; z-index: 1001; margin: -100px var(--gutter) 0; }
 
   @media (max-width: 900px) {
     .cm__map { height: auto; min-height: 0; display: grid; margin: 0 12px; }
@@ -120,6 +124,9 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14L14 6M7
     /* phones: the footer simply continues the card — same panel, no overlap */
     .cm--foot .cm__map { --map-foot: 0px; border-radius: 26px 26px 0 0; }
     .cm--foot:not(.cm--tall) .cm__map { height: auto; min-height: 0; }
+    .cm--foot:not(.cm--tall) .cm__canvas { height: 28svh; min-height: 200px; }
+    .cm--foot:not(.cm--tall) .cm__title.dl-sec { padding-top: calc(var(--header-h, 64px) + 10px); padding-bottom: 10px; }
+    .cm--foot .cm__form { display: none; }   /* the call-back field: «Записатися» in the bottom bar does the same */
     .cm--foot .cm__card { border-radius: 0; max-height: none; }
     .cm__foot { margin: 0 12px; }
   }

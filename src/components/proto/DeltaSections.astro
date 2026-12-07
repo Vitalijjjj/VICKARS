@@ -1,7 +1,7 @@
 ---
 /**
  * Home below the hero (UA · RU · EL; copy in i18n/sections.ts + i18n/directions.ts): logo-mask transition · самомийка ·
- * «перший на Кіпрі» · чотири напрямки (lead, facts, steps of each floor) · шлях авто · кейси до/після · наші клієнти ·
+ * «перший на Кіпрі» · чотири напрямки (lead, facts, steps of each floor) · кейси · наші клієнти ·
  * захист · CTA форма + тарифи (три квитки ручної мийки, без вкладок) · що ви отримаєте · квіз · відгуки Google · журнал · CTA + контакти + карта ·
  * підвал (glass footer). 2026-12-03: the direction pages' key blocks are repeated here — not every visitor opens a floor.
  */
@@ -55,7 +55,7 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
   <Ambience />
   <!-- sitemap order: самомийка · наші клієнти · CTA форма + тарифи · що ви отримаєте · відгуки · CTA + контакти + карта · підвал -->
   <!-- opens from the hero through the VIK shield (intro), then the scroll runs the wash -->
-  <SelfWashScrub intro locale={locale} />
+  <SelfWashScrub locale={locale} />
   <!-- the direction pages' key information, repeated here: not every visitor opens a floor -->
   <Story locale={locale} />
   <Directions locale={locale} />
@@ -144,7 +144,7 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
   .dl-round--accent { background: var(--accent); color: #fff; }
 
   /* ---------------------------------------------------------- 3 garage */
-  .dl-garage { position: relative; padding: clamp(110px, 12vw, 170px) 0 40px; display: grid; gap: clamp(8px, 1.5vw, 24px); }
+  .dl-garage { position: relative; min-height: 100vh; min-height: 100svh; box-sizing: border-box; padding: calc(var(--header-h, 72px) + 16px) 0 24px; display: grid; align-content: center; gap: clamp(8px, 1.5vw, 24px); }
   .dl-garage__mid { display: grid; justify-items: center; gap: 28px; padding: 0 var(--gutter); }
   .dl-marquee { --curve: clamp(40px, 7vw, 110px); position: relative; overflow: hidden; padding: 0; }
   /* the concave cut: two ellipses subtracted from the strip (a mask, so the ambience shows through cleanly) */
@@ -161,13 +161,13 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
   /* footer = the lower part of the map panel (ContactsMap slot): its glass fades in over the map's last 130 px */
   .dl-glass {
     position: relative; z-index: 3; isolation: isolate;
-    display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr 1.3fr; gap: 32px; padding: 120px 40px 24px; border-radius: 0 0 26px 26px; color: #fff;
+    display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr 1.3fr; gap: 28px; padding: 92px 40px 20px; border-radius: 0 0 26px 26px; color: #fff;
   }
   .dl-glass::before {
     content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
-    background: linear-gradient(180deg, rgb(29 24 21 / 0.2) 0, rgb(29 24 21 / 0.78) 100px, #221c18 170px);
+    background: linear-gradient(180deg, rgb(29 24 21 / 0.2) 0, rgb(29 24 21 / 0.8) 80px, #221c18 140px);
     -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
-    -webkit-mask: linear-gradient(180deg, transparent 0, #000 110px); mask: linear-gradient(180deg, transparent 0, #000 110px);
+    -webkit-mask: linear-gradient(180deg, transparent 0, #000 90px); mask: linear-gradient(180deg, transparent 0, #000 90px);
     box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.06);
   }
   .dl-glass__brand { display: grid; align-content: start; gap: 18px; }
@@ -192,6 +192,12 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
     .dl-marquee figure { width: 62vw; aspect-ratio: 4 / 5.2; }
     .dl-marquee { --curve: 36px; }
     .dl-glass { grid-template-columns: 1fr 1fr; padding: 26px 22px 18px; border-top: 1px solid rgb(255 255 255 / 0.08); }
+    /* phones: brand + contacts + the bar; the link columns are already in the menu and the bottom bar */
+    .dl-glass nav, .dl-glass__brand p { display: none; }
+    .dl-glass { gap: 14px; }
+    .dl-glass__brand span { width: 48px; }
+    .dl-glass__contact a, .dl-glass__contact span { font-size: 17px; }
+    .dl-glass__contact small { margin-top: 6px; }
     .dl-glass::before { -webkit-mask: none; mask: none; background: #221c18; -webkit-backdrop-filter: none; backdrop-filter: none; }
     .dl-glass__brand, .dl-glass__contact { grid-column: 1 / -1; }
   }

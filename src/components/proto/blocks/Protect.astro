@@ -31,9 +31,9 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
 
 <style>
   /* ---------------------------------------------------------- 7 protect */
-  .dl-protect { position: relative; min-height: 110vh; display: grid; place-items: center; overflow: hidden; }
+  .dl-protect { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; overflow: hidden; }
   .dl-ornament { position: absolute; inset: 0; width: 100%; height: 100%; color: rgb(223 243 228 / 0.22); }
-  .dl-protect__in { position: relative; display: grid; gap: 36px; padding: 140px var(--gutter); }
+  .dl-protect__in { position: relative; display: grid; gap: 30px; padding: calc(var(--header-h, 72px) + 20px) var(--gutter) 40px; }
   .dl-protect .dl-display { color: var(--mint); }
 
   .dl-protect .dl-eyebrow { text-align: center; }

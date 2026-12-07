@@ -24,7 +24,7 @@ const phoneExample = formatPhone(cy, '91234567');
 const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : null;   // dealing order: left, right, then the featured one is pulled out last
 ---
 
-<section class="tf dl-sec" data-bg="#1d1815" data-theme="dark" id="pricing" data-tf>
+<section class="tf dl-sec dl-screen" data-bg="#1d1815" data-theme="dark" id="pricing" data-tf>
   {isNew && <span class="pt-new">Новий блок · Тарифи + форма</span>}
   <div class="tf__back" aria-hidden="true"><i class="tf__blob tf__blob--a"></i><i class="tf__blob tf__blob--b"></i></div>
   <header class="tf__head">
@@ -142,7 +142,7 @@ const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : null; 
 </section>
 
 <style>
-  .tf { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: clamp(28px, 3.4vw, 48px); }
+  .tf { position: relative; isolation: isolate; overflow: hidden; gap: clamp(18px, 2.4vw, 32px); }
   .tf__back { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
   .tf__blob { position: absolute; border-radius: 50%; filter: blur(90px); }
   .tf__blob--a { width: 46vw; height: 46vw; left: 18%; top: 22%; background: radial-gradient(circle, rgb(229 37 50 / 0.55), transparent 65%); }

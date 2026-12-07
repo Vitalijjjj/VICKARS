@@ -150,6 +150,18 @@ language = add it to `locales` in `i18n/ui.ts`, then TypeScript lists every dict
 (`LevelPage`, `HomeSections`, `SiteFooter`, `i18n/home.ts`, `i18n/levels.ts`) were removed on 2026-12-03 — every page
 runs the new design; see git history if needed.
 
+### One block, one screen
+Client, 2026-12-07: every block below the hero fits one screen — no block scrolls on for one and a half or two
+screens. Measured at 1440×900 and 390×844: the home page went from 25 to 15 screens (14 on a phone), the floor pages
+from 10–14 to 7–10. What changed: «Самомийка» (`SelfWashScrub`) is no longer a 7-screen pinned scrub — the 20 s film
+plays by itself while on screen, the HUD follows it and a tap on a programme tile jumps to it; «Чотири напрямки»
+(`Directions`) are tabs (a list on desktop, a chip row on phones) with one panel, not a pinned column; the statement
+collage (`Story`) frames the title around the edges of one screen; the visit steps (`DirProcess`) sit side by side
+(a swipe row on phones) instead of a pinned sideways track; the floor pages' footer joins the map panel like the home
+page (`GlassFooter panel`). Cases, tariffs, garage, protection and the quiz lost their oversized top/bottom padding
+(`.dl-screen` in `styles/proto.css`: viewport-tall, clear of the header, content centred). The hero keeps its zoom —
+the client is happy with the first screen. Left a little over: map + footer on a phone (≈ 1.1).
+
 ### Cases: cards + a pop-up
 `blocks/Cases.astro` (client, 2026-12-07): a row of cards that scrolls sideways (arrows on desktop, swipe on phones).
 Each card is a before/after slider (the «before» is still a filter mock-up until real shots exist) over a short

@@ -1,7 +1,8 @@
 ---
 /** «Чотири напрямки одного сервісу» — the four directions on the home page, each with its lead, key facts and the
  *  five steps of a visit, so the floors' information is there even for visitors who never open a level page.
- *  Words: i18n/directions.ts (the same copy the direction pages use). */
+ *  One screen (client, 2026-12-07): the four directions are tabs (left: a list; phones: a chip row) and the chosen
+ *  one fills the panel — photo, lead, facts, steps, «Детальніше». Words: i18n/directions.ts. */
 import { dirCopy, dirBlocksCopy, type DirSlug } from '@/i18n/directions';
 import { localePath, type Locale } from '@/i18n/ui';
 interface Props { locale?: Locale }
@@ -18,28 +19,33 @@ const floors: [string, DirSlug, string][] = [
 const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
 
-  <!-- ============================================================ four directions, editorial list (dark → light) -->
-  <section class="dl-sec dl-culture" id="services" data-bg="#f6e4d6" data-theme="light">
+  <!-- ============================================================ four directions: tabs + one panel -->
+  <section class="dl-sec dl-culture" id="services" data-bg="#f6e4d6" data-theme="light" data-dirs>
     <div class="dl-culture__l">
       <h2 class="dl-serif" data-up set:html={t.title} />
       <p class="dl-body" data-up>{t.lead}</p>
+      <div class="dl-tabs" role="tablist" aria-label={t.lead} data-up>
+        {floors.map(([code, slug], i) => (
+          <button type="button" role="tab" id={`dir-tab-${slug}`} aria-controls={`dir-${slug}`} aria-selected={i === 0 ? 'true' : 'false'} class:list={{ 'is-on': i === 0 }} data-dir-tab={slug}>
+            <span class="dl-code">{code}</span><b>{dirCopy[locale][slug].title}</b>
+            <i aria-hidden="true" set:html={arrow} />
+          </button>
+        ))}
+      </div>
     </div>
-    <div class="dl-culture__r">
-      {floors.map(([code, slug, src]) => {
+    <div class="dl-culture__r" data-up>
+      {floors.map(([code, slug, src], i) => {
         const d = dirCopy[locale][slug];
         const href = localePath(locale, `/levels/${slug}/`);
         return (
-          <article class="dl-entry" data-up>
-            <div class="dl-entry__t">
-              <p class="dl-code">{code}</p>
-              <h3 class="dl-serif dl-serif--s">{d.title}</h3>
-              <div class="dl-cta"><a class="dl-pill dl-pill--light" href={href}>{t.more}</a><a class="dl-round" href={href} aria-label={d.title} set:html={arrow} /></div>
-            </div>
-            <figure><img src={img(src, true)} alt="" loading="lazy" /></figure>
+          <article class="dl-entry" id={`dir-${slug}`} role="tabpanel" aria-labelledby={`dir-tab-${slug}`} hidden={i !== 0} data-dir-panel={slug}>
+            <figure><img src={img(src, true)} alt={d.title} loading="lazy" decoding="async" /><span class="dl-entry__code">{code}</span></figure>
             <div class="dl-entry__d">
+              <h3 class="dl-serif dl-serif--s">{d.title}</h3>
               <p class="dl-body">{d.lead}</p>
               <ul class="dl-facts">{d.facts.map(([b, f]) => <li><b>{b}</b><span>{f}</span></li>)}</ul>
               <ol class="dl-steps">{d.steps.map(([s]) => <li>{s}</li>)}</ol>
+              <div class="dl-cta"><a class="dl-pill dl-pill--dark" href={href}>{t.more}</a><a class="dl-round" href={href} aria-label={d.title} set:html={arrow} /></div>
             </div>
           </article>
         );
@@ -48,23 +54,34 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
   </section>
 
 <style>
-  /* ---------------------------------------------------------- 4 culture */
-  .dl-culture { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(40px, 6vw, 110px); }
-  .dl-culture__l { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; position: sticky; top: 120px; align-self: start; min-height: 70vh; }
-  .dl-culture__l .dl-body { max-width: 42ch; }
-  .dl-culture__r { display: grid; }
-  .dl-entry { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 28px; padding: 36px 0 52px; border-left: 1px solid rgb(36 28 23 / 0.16); padding-left: 32px; }
-  .dl-entry__t { display: grid; align-content: start; gap: 18px; }
-  .dl-entry figure { margin: 0; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; }
-  .dl-entry img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
-  .dl-entry:hover img { transform: scale(1.05); }
-  /* under the title + photo: lead | facts, then the steps across the whole entry */
-  .dl-entry__d { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; align-items: start; }
-  .dl-steps { grid-column: 1 / -1; }
-  .dl-entry__d .dl-body { font-size: 15px; }
+  /* ---------------------------------------------------------- 4 directions: one screen */
+  .dl-culture { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: clamp(32px, 4.5vw, 80px); align-items: center; min-height: 100vh; min-height: 100svh; padding-top: calc(var(--header-h, 72px) + 40px); padding-bottom: 48px; box-sizing: border-box; }
+  .dl-culture__l { display: grid; gap: 22px; align-content: center; }
+  .dl-culture__l .dl-body { max-width: 40ch; margin: 0; }
+  .dl-tabs { display: grid; gap: 6px; margin-top: 8px; }
+  .dl-tabs button { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 10px; padding: 14px 16px; border: 0; border-radius: 16px; font: inherit; text-align: left; color: var(--ink); background: rgb(36 28 23 / 0.05); cursor: pointer; transition: background 0.35s, color 0.35s; }
+  .dl-tabs button:hover { background: rgb(36 28 23 / 0.1); }
+  .dl-tabs b { font-size: 18px; font-weight: 500; letter-spacing: -0.02em; }
+  .dl-tabs i { display: grid; width: 18px; height: 18px; opacity: 0; transform: translateX(-6px); transition: opacity 0.3s, transform 0.3s; }
+  .dl-tabs :global(svg) { width: 100%; height: 100%; }
+  .dl-tabs button.is-on { color: var(--cream); background: var(--dk); }
+  .dl-tabs button.is-on .dl-code { color: #ff7a80; }
+  .dl-tabs button.is-on i { opacity: 1; transform: none; }
+  .dl-code { margin: 0; font: 600 13px var(--font-sans); color: var(--accent); }
+
+  .dl-entry { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; animation: dir-in 0.6s var(--ease-out); }
+  .dl-entry[hidden] { display: none; }
+  @keyframes dir-in { from { opacity: 0; transform: translateY(14px); } }
+  .dl-entry figure { position: relative; margin: 0; aspect-ratio: 4 / 5; max-height: calc(100svh - var(--header-h, 72px) - 120px); border-radius: 22px; overflow: hidden; }
+  .dl-entry img { width: 100%; height: 100%; object-fit: cover; }
+  .dl-entry__code { position: absolute; left: 16px; top: 16px; padding: 6px 12px; border-radius: 999px; font: 600 13px var(--font-sans); color: #fff; background: rgb(20 17 15 / 0.45); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .dl-entry__d { display: grid; gap: 16px; align-content: center; }
+  .dl-entry__d h3 { margin: 0; }
+  .dl-entry__d .dl-body { margin: 0; font-size: 15px; }
+  .dl-entry__d .dl-cta { margin-top: 4px; }
   /* key facts: a small 2×2 grid of number + word */
-  .dl-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; margin: 0; padding: 0; list-style: none; }
-  .dl-facts li { display: grid; gap: 2px; padding-top: 10px; border-top: 1px solid rgb(36 28 23 / 0.14); }
+  .dl-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; margin: 0; padding: 0; list-style: none; }
+  .dl-facts li { display: grid; gap: 2px; padding-top: 8px; border-top: 1px solid rgb(36 28 23 / 0.14); }
   .dl-facts b { font-size: 22px; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); }
   .dl-facts span { font-size: 13px; color: var(--ink-2); }
   /* the visit in five steps */
@@ -72,12 +89,41 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
   .dl-steps li { counter-increment: st; padding: 6px 12px; border-radius: 999px; font-size: 13px; color: var(--ink); background: rgb(36 28 23 / 0.06); }
   .dl-steps li::before { content: '0' counter(st) ' '; font-weight: 600; color: var(--accent); }
 
-  .dl-code { margin: 0 0 6px; font: 600 13px var(--font-sans); color: var(--accent); }
-
+  /* phones: title, a chip row of the four, then a compact panel — photo on top, words under it */
   @media (max-width: 900px) {
-    .dl-culture, .dl-journal { grid-template-columns: 1fr; }
-    .dl-culture__l { position: static; min-height: 0; }
-    .dl-entry { grid-template-columns: 1fr; padding-left: 18px; }
-    .dl-entry__d { grid-column: 1; grid-template-columns: 1fr; }
+    .dl-culture { grid-template-columns: 1fr; gap: 16px; align-content: start; padding-top: calc(var(--header-h, 64px) + 20px); padding-bottom: calc(var(--bnav-lift, 0px) + 12px); }
+    .dl-culture__l { gap: 12px; }
+    .dl-culture__l .dl-body { display: none; }
+    .dl-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); }
+    .dl-tabs::-webkit-scrollbar { display: none; }
+    .dl-tabs button { flex: none; grid-template-columns: auto auto; gap: 6px; padding: 10px 14px; border-radius: 999px; }
+    .dl-tabs b { font-size: 14.5px; }
+    .dl-tabs i { display: none; }
+    .dl-entry { grid-template-columns: 1fr; gap: 14px; }
+    .dl-entry figure { aspect-ratio: 16 / 10; max-height: 25svh; width: 100%; border-radius: 18px; }
+    .dl-entry__d { gap: 12px; }
+    .dl-entry__d h3 { display: none; }
+    .dl-entry__d .dl-body { font-size: 14px; line-height: 1.45; }
+    .dl-facts b { font-size: 18px; }
+    .dl-facts { gap: 8px 14px; }
+    .dl-steps { display: none; }   /* the visit steps live on each floor's page; here the facts are enough */
   }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-dirs]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-dir-tab]'));
+    const show = (b: HTMLButtonElement) => {
+      tabs.forEach((x) => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; });
+      root.querySelectorAll<HTMLElement>('[data-dir-panel]').forEach((p) => { p.hidden = p.dataset.dirPanel !== b.dataset.dirTab; });
+      b.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+    };
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => show(b));
+      b.addEventListener('keydown', (e) => {
+        const k = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+        if (!k) return; e.preventDefault(); const n = tabs[(i + k + tabs.length) % tabs.length]; show(n); n.focus();
+      });
+    });
+  });
+</script>

@@ -1,7 +1,9 @@
 ---
 /**
- * Самомийка · «Скрол = хвилини». A pinned scene: the scroll scrubs one continuous 20 s wash on the self-service
- * post (Higgsfield: Nano Banana keyframes → Kling transitions, attendant in a VIK Cars T-shirt).
+ * Самомийка — one screen (client, 2026-12-07: «one block, one screen»; it used to be a 7-screen pinned scrub).
+ * The 20 s wash on the self-service post plays by itself while the block is on screen (Higgsfield: Nano Banana
+ * keyframes → Kling transitions, attendant in a VIK Cars T-shirt); the HUD follows the film, and a tap on a programme
+ * tile jumps to it. Title + CTA top left.
  * HUD = «скляний док»: a glass capsule (programme · time · bill) over a glass dock of the four programme tiles;
  * the active tile lifts and glows in its programme colour. 0–5 s піна · 5–10 вода · 10–15 віск · 15–20 осмос.
  * Sources: materials/working/self-wash-scene. Price per minute is a placeholder.
@@ -9,10 +11,8 @@
 import badge from '@/assets/brand/vikcars-badge.svg?raw';
 import { sectionsCopy } from '@/i18n/sections';
 import { localePath, type Locale } from '@/i18n/ui';
-/** intro = the home hand-off from the hero: a light screen with the VIK badge; a shield-shaped hole grows in it
- *  on scroll and opens straight onto this scene (one pinned stage, so there is no seam between the two). */
-interface Props { ctaLabel?: string; ctaHref?: string; intro?: boolean; locale?: Locale }
-const { locale = 'uk', intro = false } = Astro.props;
+interface Props { ctaLabel?: string; ctaHref?: string; locale?: Locale }
+const { locale = 'uk' } = Astro.props;
 const c = sectionsCopy[locale].selfWash;
 const { ctaLabel = c.cta, ctaHref = localePath(locale, '/levels/self-wash/') } = Astro.props;
 const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -27,10 +27,10 @@ const ic: Record<string, string> = {
 };
 ---
 
-<section class:list={['swk', { 'has-intro': intro }]} id="self-wash" data-bg="#1d1815" data-theme="dark" data-swk data-intro={intro ? '1' : undefined}>
+<section class="swk" id="self-wash" data-bg="#1d1815" data-theme="dark" data-swk>
   <div class="swk__stage">
     <!-- the file (unchanged) is fetched only when the scene is about half a screen away -->
-    <video class="swk__video" data-src="/media/selfwash-scrub-v1.mp4" data-src-sm="/media/selfwash-scrub-v1-sm.mp4" poster="/media/selfwash-scrub-v1-poster.webp" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" data-swk-video></video>
+    <video class="swk__video" data-src="/media/selfwash-scrub-v1.mp4" data-src-sm="/media/selfwash-scrub-v1-sm.mp4" poster="/media/selfwash-scrub-v1-poster.webp" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" data-swk-video></video>
     <i class="swk__shade" aria-hidden="true"></i>
 
     <div class="swk__hud">
@@ -47,26 +47,19 @@ const ic: Record<string, string> = {
       </div>
       <ol class="swk__dock glass" aria-label={c.dock}>
         {progs.map(([t, , c, k], i) => (
-          <li data-swk-dot={i} style={`--c:${c}`}>
+          <li data-swk-dot={i} style={`--c:${c}`}><button type="button" class="swk__tile" aria-label={t} data-swk-go={i}>
             <span class="swk__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ic[k]} /></span>
             <span class="swk__lbl">{t}</span>
             <i class="swk__bar" aria-hidden="true"><s></s></i>
-          </li>
+          </button></li>
         ))}
       </ol>
       <p class="swk__note">{c.note} · <i class="pt-draft">{c.draft}</i></p>
     </div>
 
-    {intro && (
-      <div class="swk__intro" aria-hidden="true" data-swk-intro>
-        <span class="swk__badge" set:html={badge} data-swk-badge />
-        <p class="swk__hint" data-swk-hint>{c.welcome}</p>
-      </div>
-    )}
-
-    <div class="swk__end" data-swk-end>
-      <h2 class="dl-display dl-display--m"><span class="ln"><span set:html={c.end[0]} /></span><span class="ln"><span set:html={c.end[1]} /></span></h2>
-      <div class="dl-cta dl-cta--c"><a class="dl-pill" href={ctaHref}>{ctaLabel}</a><a class="dl-round" href={ctaHref} aria-label={ctaLabel} set:html={arrow} /></div>
+    <div class="swk__head">
+      <h2 class="dl-display dl-display--m"><span set:html={c.end[0]} /> <span set:html={c.end[1]} /></h2>
+      <div class="dl-cta"><a class="dl-pill" href={ctaHref}>{ctaLabel}</a><a class="dl-round" href={ctaHref} aria-label={ctaLabel} set:html={arrow} /></div>
     </div>
   </div>
 </section>
@@ -98,7 +91,7 @@ const ic: Record<string, string> = {
   .swk__time, .swk__bill { font-size: 34px; font-weight: 200; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
   .swk__bill { font-style: italic; }
   .swk__dock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; margin: 0; padding: 10px; list-style: none; border-radius: 28px; }
-  .swk__dock li { position: relative; display: grid; justify-items: center; gap: 6px; padding: 14px 8px 12px; border-radius: 20px; transition: background 0.4s, transform 0.5s var(--ease-spring), box-shadow 0.4s; }
+  .swk__dock li { position: relative; display: grid; border-radius: 20px; transition: background 0.4s, transform 0.5s var(--ease-spring), box-shadow 0.4s; }
   .swk__ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; color: #fff; background: rgb(255 255 255 / 0.12); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4); transition: background 0.4s, color 0.4s, box-shadow 0.4s; }
   .swk__ico svg { width: 24px; height: 24px; }
   .swk__lbl { font-size: 13px; font-weight: 500; opacity: 0.75; }
@@ -109,22 +102,11 @@ const ic: Record<string, string> = {
   .swk__dock li.is-on .swk__lbl { opacity: 1; }
   .swk__note { margin: 0; font-size: 12px; color: rgb(255 255 255 / 0.75); text-shadow: 0 1px 8px rgb(0 0 0 / 0.4); }
 
-  /* intro: paper with a shield-shaped hole (inverse mask) that grows past the screen edges */
-  .swk__intro {
-    --m: 26vmin; position: absolute; inset: 0; z-index: 6; background: var(--paper); pointer-events: none;
-    -webkit-mask: linear-gradient(#000 0 0), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 129.97 100.72'%3E%3Cpath d='M64.99 0L0 5.13l3.64 71.37c.23 4.65 3.27 8.7 7.68 10.22l53.67 14 53.66-14c4.41-1.52 7.45-5.57 7.68-10.22L129.97 5.13z'/%3E%3C/svg%3E") center 48% / var(--m) auto no-repeat;
-    -webkit-mask-composite: xor;
-            mask: linear-gradient(#000 0 0), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 129.97 100.72'%3E%3Cpath d='M64.99 0L0 5.13l3.64 71.37c.23 4.65 3.27 8.7 7.68 10.22l53.67 14 53.66-14c4.41-1.52 7.45-5.57 7.68-10.22L129.97 5.13z'/%3E%3C/svg%3E") center 48% / var(--m) auto no-repeat;
-            mask-composite: exclude;
-  }
-  .swk__badge { position: absolute; z-index: 7; left: 50%; top: 48%; width: 26vmin; translate: -50% -50%; filter: drop-shadow(0 30px 60px rgb(229 37 50 / 0.25)); pointer-events: none; }
-  .swk__badge :global(svg) { display: block; width: 100%; height: auto; }
-  .swk__hint { position: absolute; left: 0; right: 0; bottom: 9vh; margin: 0; text-align: center; font-size: 15px; font-weight: 300; font-style: italic; color: var(--ink-2); text-shadow: none; }
-  .has-intro .swk__hud { opacity: 0; transition: opacity 0.5s; }
-  .has-intro.is-live .swk__hud { opacity: 1; }
-
-  .swk__end { position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; gap: 30px; background: rgb(17 14 12 / 0.6); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; color: var(--cream); }
-  .swk__end.is-on { pointer-events: auto; }
+  /* title + CTA, top left over the shade */
+  .swk__head { position: absolute; z-index: 3; left: var(--gutter); top: calc(var(--header-h, 72px) + 36px); display: grid; justify-items: start; gap: 22px; max-width: 640px; color: var(--cream); text-shadow: 0 2px 24px rgb(0 0 0 / 0.35); }
+  .swk__head h2 { margin: 0; font-size: clamp(2.4rem, 1.2rem + 3vw, 4.6rem); }
+  .swk__tile { all: unset; box-sizing: border-box; display: grid; justify-items: center; gap: 6px; width: 100%; padding: 14px 8px 12px; cursor: pointer; }
+  .swk__tile:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 20px; }
 
   @media (max-width: 900px) {
     .swk__hud { bottom: 16px; }
@@ -135,27 +117,28 @@ const ic: Record<string, string> = {
     .swk__dock { gap: 6px; padding: 8px; }
     .swk__ico { width: 38px; height: 38px; }
     .swk__note { display: none; }
+    .swk__head { top: calc(var(--header-h, 64px) + 24px); right: var(--gutter); gap: 16px; }
+    .swk__head h2 { font-size: 2.3rem; }
+    .swk__tile { padding: 10px 4px 10px; }
   }
 </style>
 
 <script>
-  import { gsap } from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  gsap.registerPlugin(ScrollTrigger);
   document.querySelectorAll<HTMLElement>('[data-swk]').forEach((root) => {
     const video = root.querySelector<HTMLVideoElement>('[data-swk-video]')!;
-    new IntersectionObserver(([e], o) => {
-      if (!e.isIntersecting) return; o.disconnect();
-      video.preload = 'auto';
-      // phones get the 854 px cut (≈ 1.8 MB instead of 4.2 MB, same 0.25 s keyframes for smooth scrubbing)
-      video.src = (matchMedia('(max-width: 900px)').matches && video.dataset.srcSm) || video.dataset.src!; video.load();
-    }, { rootMargin: '60% 0px' }).observe(root);
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // the file is fetched only when the block is about half a screen away; phones get the 854 px cut
+    let loaded = false;
+    const load = () => { if (loaded) return; loaded = true; video.preload = 'auto'; video.src = (matchMedia('(max-width: 900px)').matches && video.dataset.srcSm) || video.dataset.src!; video.load(); };
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { load(); o.disconnect(); } }, { rootMargin: '60% 0px' }).observe(root);
+    // plays while the block is on screen (not with reduced motion: then the tiles step through it)
+    let inView = false;
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView && !reduced) { load(); video.play().catch(() => {}); } else video.pause(); }, { threshold: 0.4 }).observe(root);
+
     const names = Array.from(root.querySelectorAll<HTMLElement>('[data-swk-name]'));
     const dots = Array.from(root.querySelectorAll<HTMLElement>('[data-swk-dot]'));
-    const time = root.querySelector<HTMLElement>('[data-swk-time]')!, bill = root.querySelector<HTMLElement>('[data-swk-bill]')!, end = root.querySelector<HTMLElement>('[data-swk-end]')!;
-    const N = names.length, SEC = 300, RATE = 0.5;            // 5 min on the post · €0.50/min (placeholder)
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let target = 0, shown = 0, prog = 0, active = false;
+    const time = root.querySelector<HTMLElement>('[data-swk-time]')!, bill = root.querySelector<HTMLElement>('[data-swk-bill]')!;
+    const N = names.length, SEC = 300, RATE = 0.5;            // the 20 s film = 5 min on the post · €0.50/min (placeholder)
     const hud = (p: number) => {
       const on = Math.min(N - 1, Math.floor(p * N));
       names.forEach((n, i) => n.classList.toggle('is-on', i === on));
@@ -164,49 +147,13 @@ const ic: Record<string, string> = {
       time.textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
       bill.textContent = `€ ${(s / 60 * RATE).toFixed(2)}`;
     };
-    // ease the shown time towards the scroll target each frame (smooth seeking); idle until the scene is reached
-    const tick = () => {
-      if (active) {
-        const dur = video.duration || 20;
-        shown += (target - shown) * (reduced ? 1 : 0.18);
-        if (Math.abs(target - shown) < 0.002) shown = target;
-        const t = shown * (dur - 0.05);
-        if (video.readyState >= 1 && Math.abs(video.currentTime - t) > 0.02) video.currentTime = t;
-        hud(shown);
-        const e = Math.max(0, (prog - 0.9) / 0.1);
-        end.style.opacity = String(e); end.classList.toggle('is-on', e > 0.5);
-      }
-      requestAnimationFrame(tick);
-    };
-    video.pause();
-    hud(0);
-    requestAnimationFrame(tick);
-    // optional intro: the shield hole grows from 26vmin to past the corners (expo-in), the badge lifts away
-    const introEl = root.querySelector<HTMLElement>('[data-swk-intro]');
-    const badgeEl = root.querySelector<HTMLElement>('[data-swk-badge]'), hintEl = root.querySelector<HTMLElement>('[data-swk-hint]');
-    const INTRO = introEl ? 1.6 : 0, SCRUB = 5;                 // screen heights of scroll per phase
-    const intro = (q: number) => {
-      if (!introEl) return;
-      const vw = innerWidth, vh = innerHeight, a = 0.26 * Math.min(vw, vh), b = 14 * Math.max(vw, vh);
-      const e = q <= 0 ? 0 : q >= 1 ? 1 : Math.pow(2, 10 * q - 10);
-      introEl.style.setProperty('--m', `${a + (b - a) * e}px`);
-      introEl.style.visibility = q >= 1 ? 'hidden' : 'visible';
-      if (badgeEl) { badgeEl.style.opacity = String(Math.max(0, 1 - q / 0.22)); badgeEl.style.transform = `scale(${1 + 0.6 * Math.min(1, q / 0.22)})`; }
-      if (hintEl) hintEl.style.opacity = String(Math.max(0, 1 - q / 0.12));
-      video.style.transform = `scale(${1.35 - 0.35 * q})`;
-      root.classList.toggle('is-live', q >= 1);
-    };
-    if (introEl && reduced) { introEl.style.display = 'none'; badgeEl && (badgeEl.style.display = 'none'); root.classList.add('is-live'); }
-    else intro(0);
-    ScrollTrigger.create({
-      trigger: root, start: 'top top', end: () => `+=${innerHeight * (INTRO + SCRUB)}`, pin: root.querySelector('.swk__stage'), scrub: true,
-      onUpdate: (st) => {
-        active = true;
-        const k = INTRO / (INTRO + SCRUB), p = st.progress;
-        if (introEl && !reduced) intro(Math.min(1, p / k));
-        prog = k ? Math.max(0, (p - k) / (1 - k)) : p;
-        target = Math.min(1, prog / 0.9);
-      },
-    });
+    const tick = () => { if (inView && video.duration) hud(Math.min(1, video.currentTime / video.duration)); requestAnimationFrame(tick); };
+    hud(0); requestAnimationFrame(tick);
+    // a tile jumps to its programme
+    root.querySelectorAll<HTMLButtonElement>('[data-swk-go]').forEach((b) => b.addEventListener('click', () => {
+      load();
+      const i = Number(b.dataset.swkGo), go = () => { video.currentTime = (video.duration || 20) * i / N + 0.05; hud(i / N + 0.001); if (!reduced) video.play().catch(() => {}); };
+      if (video.readyState >= 1) go(); else video.addEventListener('loadedmetadata', go, { once: true });
+    }));
   });
 </script>

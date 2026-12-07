@@ -7,6 +7,9 @@
 }
 .dl section[data-theme='dark'] { color: var(--cream); }
 .dl-sec { position: relative; padding: clamp(110px, 12vw, 190px) var(--gutter); }
+/* «one block, one screen» (client, 2026-12-07): the block is the viewport tall, clear of the header, content centred */
+.dl-sec.dl-screen, .dl-screen { min-height: 100vh; min-height: 100svh; box-sizing: border-box; padding-top: calc(var(--header-h, 72px) + 28px); padding-bottom: 36px; display: flex; flex-direction: column; justify-content: center; }
+@media (max-width: 900px) { .dl-sec.dl-screen, .dl-screen { padding-top: calc(var(--header-h, 64px) + 16px); padding-bottom: calc(var(--bnav-lift, 0px) + 12px); } }
 
 .dl-display {
   margin: 0; font-size: clamp(3rem, 1rem + 7.4vw, 9.6rem); font-weight: 600; line-height: 0.9; letter-spacing: -0.055em;

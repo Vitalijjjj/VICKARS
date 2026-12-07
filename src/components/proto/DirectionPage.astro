@@ -93,8 +93,8 @@ const benefits = t.benefits.map(([a, b], i) => [a, b, d.icons[i]] as [string, st
     <Benefits items={benefits} isNew={false} locale={locale} />
     <Reviews isNew={false} locale={locale} />
     {d.journal && <Journal locale={locale} />}
-    <ContactsMap isNew={false} locale={locale} />
-    <GlassFooter image={d.footer} locale={locale} />
+    <!-- map + footer = one panel at the end of the page (client, 2026-12-07) -->
+    <ContactsMap isNew={false} locale={locale}><GlassFooter panel locale={locale} /></ContactsMap>
   </div>
 </BaseLayout>
 
