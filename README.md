@@ -150,11 +150,22 @@ language = add it to `locales` in `i18n/ui.ts`, then TypeScript lists every dict
 (`LevelPage`, `HomeSections`, `SiteFooter`, `i18n/home.ts`, `i18n/levels.ts`) were removed on 2026-12-03 — every page
 runs the new design; see git history if needed.
 
+### Header on phones
+≤ 720 px the capsule is logo · a red call button (`tel:`, the number in its label; the client chose the button
+without the number) ·
+«Меню» (client, 2026-12-07). The open menu reads on any block: the page behind is dimmed and blurred (the header's
+`::before`, a tap on it closes the menu), the sheet glass is nearly opaque, and the sheet no longer animates a
+`filter` — a filtered ancestor switched off the glass's backdrop blur, which is why the page used to show through.
+No monospace face anywhere (client, 2026-12-07): `--font-mono` now points at the site sans, so the menu group labels,
+level codes and «soon» tags read in Inter Tight, uppercase, semibold.
+
 ### One block, one screen
 Client, 2026-12-07: every block below the hero fits one screen — no block scrolls on for one and a half or two
 screens. Measured at 1440×900 and 390×844: the home page went from 25 to 15 screens (14 on a phone), the floor pages
 from 10–14 to 7–10. What changed: «Самомийка» (`SelfWashScrub`) is no longer a 7-screen pinned scrub — the 20 s film
-plays by itself while on screen, the HUD follows it and a tap on a programme tile jumps to it; «Чотири напрямки»
+plays by itself while on screen (from the foam each time the block comes into view; a 1.3 MB playback cut fetched two
+screens ahead, so it starts at once), the HUD follows it and a tap on a programme tile jumps to it; the title sits
+left over a dark shade, in two lines; «Чотири напрямки»
 (`Directions`) are tabs (a list on desktop, a chip row on phones) with one panel, not a pinned column; the statement
 collage (`Story`) frames the title around the edges of one screen; the visit steps (`DirProcess`) sit side by side
 (a swipe row on phones) instead of a pinned sideways track; the floor pages' footer joins the map panel like the home
@@ -205,7 +216,7 @@ mail/CRM hook) exists. The consent line has no link: there is no privacy-policy 
 
 ### Phone weight
 Every video has a phone cut `*-sm.mp4` (≤ 900 px screens, `<source media>` or `data-src-sm`): hero intro 2.7 MB →
-0.58 MB (720×1280), self-wash scrub 4.2 → 1.8 MB (854 px, same 0.25 s keyframes for scrubbing), Urus film 2.3 → 0.6 MB,
+0.58 MB (720×1280), self-wash film (now plain playback, 2026-12-07) 4.2 → 1.3 MB desktop / 0.35 MB phones (`selfwash-play-v1*`), Urus film 2.3 → 0.6 MB,
 journey 0.8 → 0.3 MB.
 
 ### Level hero slider

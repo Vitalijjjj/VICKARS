@@ -201,10 +201,12 @@ export function initLiquidGlassHeader() {
     label.textContent = open ? label.dataset.close! : label.dataset.open!;
     gsap.killTweensOf([sheet, ...sheetItems()]);
     window.dispatchEvent(new CustomEvent('wikars:overlay', { detail: { open } }));
+    root.classList.toggle('is-sheet', open);   // dims and blurs the page behind the open menu
     if (open) {
       sheet.hidden = false;
       const d = reduced() ? 0 : 1;
-      gsap.fromTo(sheet, { opacity: 0, y: -10, scaleY: 0.94, filter: 'blur(6px)' }, { opacity: 1, y: 0, scaleY: 1, filter: 'blur(0px)', duration: 0.7 * d, ease: 'expo.out' });
+      // no `filter` on the sheet: a filtered ancestor switches off the glass's backdrop blur and the page behind shows through
+      gsap.fromTo(sheet, { opacity: 0, y: -10, scaleY: 0.94 }, { opacity: 1, y: 0, scaleY: 1, duration: 0.7 * d, ease: 'expo.out', clearProps: 'transform' });
       gsap.fromTo(sheetItems(), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6 * d, stagger: 0.06 * d, ease: 'power3.out', delay: 0.08 * d });
       sheet.querySelector<HTMLElement>('a, [tabindex="0"]')?.focus({ preventScroll: true });
     } else {
@@ -224,7 +226,8 @@ export function initLiquidGlassHeader() {
     if (sheetOpen) burger.focus();
   });
   document.addEventListener('pointerdown', (e) => {
-    if (!root.contains(e.target as Node)) closeAll();
+    // outside the header, or on the dimmed page behind the open menu (the header's own ::before)
+    if (!root.contains(e.target as Node) || e.target === root) closeAll();
   });
   window.matchMedia('(min-width: 1180px)').addEventListener('change', closeAll);
 
