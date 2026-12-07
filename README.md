@@ -176,7 +176,12 @@ and no longer scrolls. Fields (client, 2026-12-07): name · phone · comment (op
 country pill (flag + dial code over a native `<select>`, Cyprus by default) and the national number with that
 country's mask (`config/phone.ts`): typing or pasting «+380…» / «00380…» switches the country, a domestic trunk «0»
 is dropped, «357 99…» without «+» is read as Cyprus. Name, a complete number and the tick are required; errors are
-shown in plain words under the field. Nothing is sent yet — the form only shows «Дякуємо!» until a backend (or a
+shown in plain words under the field. Under «Записатися»: «або напишіть у месенджер» with Viber · Telegram ·
+WhatsApp pills in their brand colours (`config/messengers.ts`, shared with the contacts card; WhatsApp opens with a
+ready greeting plus the chosen ticket), then «або подзвоніть». On phones (≤ 720 px) the pop-up is a bottom sheet:
+full width, slides up, rounded top with a grab handle; swipe it down, tap the backdrop or ✕ to close (it slides back
+down); the card scrolls inside when it is taller than 94 % of the screen. Desktop: centred card, a short exit
+animation on ✕ / backdrop / Esc. Nothing is sent yet — the form only shows «Дякуємо!» until a backend (or a
 mail/CRM hook) exists. The consent line has no link: there is no privacy-policy page yet. Copy: `sectionsCopy.tariffs`.
 
 ### Phone weight
