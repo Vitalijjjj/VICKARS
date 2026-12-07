@@ -2,7 +2,8 @@
 /** «Чотири напрямки одного сервісу» — the four directions on the home page, each with its lead, key facts and the
  *  five steps of a visit, so the floors' information is there even for visitors who never open a level page.
  *  One screen (client, 2026-12-07): the four directions are tabs (left: a list; phones: a chip row) and the chosen
- *  one fills the panel — photo, lead, facts, steps, «Детальніше». Words: i18n/directions.ts. */
+ *  one fills the panel — photo, lead, facts, steps, «Детальніше». Phones: no tabs, all four open one under another,
+ *  photo first (client, 2026-12-07). Words: i18n/directions.ts. */
 import { dirCopy, dirBlocksCopy, type DirSlug } from '@/i18n/directions';
 import { localePath, type Locale } from '@/i18n/ui';
 interface Props { locale?: Locale }
@@ -89,24 +90,22 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
   .dl-steps li { counter-increment: st; padding: 6px 12px; border-radius: 999px; font-size: 13px; color: var(--ink); background: rgb(36 28 23 / 0.06); }
   .dl-steps li::before { content: '0' counter(st) ' '; font-weight: 600; color: var(--accent); }
 
-  /* phones: title, a chip row of the four, then a compact panel — photo on top, words under it */
+  /* phones (client, 2026-12-07): no tabs — all four directions open one under another like an FAQ list, each with its
+     photo already shown; the block may run longer than a screen, nothing needs a tap to be read */
   @media (max-width: 900px) {
-    .dl-culture { grid-template-columns: 1fr; gap: 16px; align-content: start; padding-top: calc(var(--header-h, 64px) + 20px); padding-bottom: calc(var(--bnav-lift, 0px) + 12px); }
+    .dl-culture { grid-template-columns: 1fr; gap: 18px; align-content: start; min-height: 0; padding-top: calc(var(--header-h, 64px) + 24px); padding-bottom: calc(var(--bnav-lift, 0px) + 24px); }
     .dl-culture__l { gap: 12px; }
-    .dl-culture__l .dl-body { display: none; }
-    .dl-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); }
-    .dl-tabs::-webkit-scrollbar { display: none; }
-    .dl-tabs button { flex: none; grid-template-columns: auto auto; gap: 6px; padding: 10px 14px; border-radius: 999px; }
-    .dl-tabs b { font-size: 14.5px; }
-    .dl-tabs i { display: none; }
-    .dl-entry { grid-template-columns: 1fr; gap: 14px; }
-    .dl-entry figure { aspect-ratio: 16 / 10; max-height: 25svh; width: 100%; border-radius: 18px; }
-    .dl-entry__d { gap: 12px; }
-    .dl-entry__d h3 { display: none; }
-    .dl-entry__d .dl-body { font-size: 14px; line-height: 1.45; }
+    .dl-culture__l .dl-body { font-size: 15px; }
+    .dl-tabs { display: none; }
+    .dl-culture__r { display: grid; gap: 0; }
+    .dl-entry, .dl-entry[hidden] { display: grid; grid-template-columns: 1fr; gap: 12px; padding: 22px 0 24px; border-top: 1px solid rgb(36 28 23 / 0.14); animation: none; }
+    .dl-entry figure { aspect-ratio: 16 / 10; max-height: none; width: 100%; border-radius: 18px; }
+    .dl-entry__d { gap: 10px; }
+    .dl-entry__d h3 { display: block; font-size: 1.75rem; }
+    .dl-entry__d .dl-body { font-size: 14.5px; line-height: 1.5; }
     .dl-facts b { font-size: 18px; }
     .dl-facts { gap: 8px 14px; }
-    .dl-steps { display: none; }   /* the visit steps live on each floor's page; here the facts are enough */
+    .dl-steps { display: none; }   /* the visit steps live on each floor's page */
   }
 </style>
 

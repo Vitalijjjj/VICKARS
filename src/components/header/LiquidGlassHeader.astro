@@ -5,7 +5,7 @@
  * Grouping:
  *  ≥1180px  logo · 4 primary sections · "More" (secondary sections) · UA/RU/EL · CTA
  *  721–1179 logo · UA/RU/EL · CTA · Menu (grouped sheet)
- *  ≤720px   logo · call button · Menu (grouped sheet with language + CTA)
+ *  ≤720px   logo · language (UA ▾, native list) · call button · Menu (grouped sheet with language + CTA)
  *
  * Planned sections render as non-interactive items marked "soon" — no fake links.
  */
@@ -93,6 +93,15 @@ import badge from '@/assets/brand/vikcars-badge.svg?raw';
       <span class="lgh__cta" role="link" aria-disabled="true" tabindex="0" data-soon={soon} data-target={`#${booking.id}`}><span>{t('cta.book')}</span></span>
     )}
 
+    <!-- phones: the language right in the header (client, 2026-12-07) — a pill over a native list, so the phone's own
+         picker opens; choosing a language goes to this page in it -->
+    <label class="lgh__lang-m">
+      <span aria-hidden="true">{localeLabel[locale]}</span>
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <select aria-label={t('nav.language')} data-lgh-lang-m>
+        {locales.map((l) => <option value={localePath(l, path)} selected={l === locale} lang={l}>{localeLabel[l]} · {localeName[l]}</option>)}
+      </select>
+    </label>
     {tel && (
       <a class="lgh__call" href={tel} aria-label={`${t('nav.call')} ${business.phone}`}>
         <span class="lgh__call-num">{business.phone}</span>
@@ -560,6 +569,14 @@ import badge from '@/assets/brand/vikcars-badge.svg?raw';
   }
   /* call: phones only — a red call button next to «Меню» */
   .lgh__call { display: none; }
+  .lgh__lang-m { display: none; }
+  @media (max-width: 720px) {
+    .lgh__lang-m { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 38px; margin-left: auto; padding: 0 10px 0 12px; border-radius: 999px; font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink, #241c17); background: rgb(255 255 255 / 0.6); box-shadow: inset 0 0 0 1px rgb(36 28 23 / 0.1); }
+    .lgh__lang-m svg { width: 12px; height: 12px; opacity: 0.7; }
+    .lgh__lang-m select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
+    .lgh__lang-m:has(select:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .lgh__lang-m + .lgh__call { margin-left: 8px; }
+  }
   @media (max-width: 720px) {
     .lgh__call { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; height: 100%; font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink, #241c17); -webkit-tap-highlight-color: transparent; }
     .lgh__call-ico { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: #fff; background: linear-gradient(180deg, #ff4a52, #e52532 60%, #b5121e); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 6px 14px -4px rgb(229 37 50 / 0.6); }

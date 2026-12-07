@@ -151,8 +151,9 @@ language = add it to `locales` in `i18n/ui.ts`, then TypeScript lists every dict
 runs the new design; see git history if needed.
 
 ### Header on phones
-≤ 720 px the capsule is logo · a red call button (`tel:`, the number in its label; the client chose the button
-without the number) ·
+≤ 720 px the capsule is logo · the language («UA ▾»: a pill over a native list, so the phone's own picker opens;
+it goes to the same page in that language) · a red call button (`tel:`, the number in its label; the client chose
+the button without the number) ·
 «Меню» (client, 2026-12-07). The open menu reads on any block: the page behind is dimmed and blurred (the header's
 `::before`, a tap on it closes the menu), the sheet glass is nearly opaque, and the sheet no longer animates a
 `filter` — a filtered ancestor switched off the glass's backdrop blur, which is why the page used to show through.
@@ -166,7 +167,8 @@ from 10–14 to 7–10. What changed: «Самомийка» (`SelfWashScrub`) i
 plays by itself while on screen (from the foam each time the block comes into view; a 1.3 MB playback cut fetched two
 screens ahead, so it starts at once), the HUD follows it and a tap on a programme tile jumps to it; the title sits
 left over a dark shade, in two lines; «Чотири напрямки»
-(`Directions`) are tabs (a list on desktop, a chip row on phones) with one panel, not a pinned column; the statement
+(`Directions`) are tabs with one panel on desktop, not a pinned column (on phones all four are open one under
+another, photo first, no tabs — the client's pick; that block may run past one screen); the statement
 collage (`Story`) frames the title around the edges of one screen; the visit steps (`DirProcess`) sit side by side
 (a swipe row on phones) instead of a pinned sideways track; the floor pages' footer joins the map panel like the home
 page (`GlassFooter panel`). Cases, tariffs, garage, protection and the quiz lost their oversized top/bottom padding

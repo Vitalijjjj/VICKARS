@@ -149,6 +149,12 @@ export function initLiquidGlassHeader() {
    * the menu sheet / dropdown close first so the visitor comes back to the page, not to the menu */
   root.querySelectorAll<HTMLAnchorElement>('a[data-book]').forEach((a) => a.addEventListener('click', () => closeAll()));
 
+  /* ------------------------------------------------ phones: the language list in the header goes to this page in that language */
+  root.querySelector<HTMLSelectElement>('[data-lgh-lang-m]')?.addEventListener('change', (e) => {
+    const to = (e.target as HTMLSelectElement).value;
+    if (to && to !== location.pathname) location.href = to;
+  });
+
   /* ------------------------------------------------ in-page navigation */
   root.querySelectorAll<HTMLAnchorElement>('a[data-scroll-to]').forEach((a) => {
     a.addEventListener('click', (e) => {
