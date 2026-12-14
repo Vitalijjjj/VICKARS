@@ -42,9 +42,9 @@ const ukDirs: Record<DirSlug, DirCopy> = {
     lead: 'Шість постів ручної мийки преміум-класу. Піна, мікрофібра й жодних автоматичних щіток — від огляду до видачі.',
     facts: [['6', 'постів'], ['≈ 60', 'хв на авто'], ['0', 'щіток'], ['+01', 'лаунж нагорі']],
     cases: [
-      { name: 'Porsche 911 · кераміка', service: 'Мийка + кераміка', time: '1 день', note: 'Двофазна мийка, деконтамінація, полірування в один крок і кераміка 1 шар.' },
-      { name: 'Range Rover · Signature', service: 'Ручна мийка Signature', time: '3 год', note: 'Очищення бітуму й металу, глибока чистка салону, захисний сілант.' },
-      { name: 'Mercedes S · Premium', service: 'Ручна мийка Premium', time: '90 хв', note: 'Кузов, диски й арки, салон, скло всередині й зовні, швидкий віск.' },
+      { name: 'Кузов · після зими', service: 'Ручна мийка кузова', time: '60 хв', note: 'Активна піна, два відра й мікрофібра: дорожній наліт, бруд на порогах і сліди комах зникають, лак знову блищить.' },
+      { name: 'Салон · хімчистка', service: 'Чистка салону', time: '3 год', note: 'Пилосос, чистка шкіри сидінь і килимків, пластик і скло зсередини — салон як новий.' },
+      { name: 'Колеса й диски', service: 'Мийка дисків', time: '30 хв', note: 'Гальмівний пил і дорожній бруд з дисків, чистка арок і супортів, догляд за гумою.' },
     ],
     steps: [
       ['Огляд і фото', 'Зустрічаємо, фіксуємо стан авто й надсилаємо фото вам у месенджер.'],
@@ -64,9 +64,9 @@ const ukDirs: Record<DirSlug, DirCopy> = {
     lead: 'Підземний поверх для PPF, кераміки, тонування й тюнінгу. Чиста зона з контрольованим світлом, куди авто опускається ліфтом.',
     facts: [['PPF', 'плівка'], ['9H', 'кераміка'], ['1–4', 'дні'], ['10', 'років гарантії']],
     cases: [
-      { name: 'Porsche 911 · PPF Full', service: 'Повне оклеювання PPF', time: '4 дні', note: 'Демонтаж емблем, плівка з самовідновленням на весь кузов, загортання країв.' },
-      { name: 'BMW M5 · кераміка', service: 'Полірування + кераміка', time: '2 дні', note: 'Двокрокове полірування, знежирення, кераміка 2 шари, диски й скло.' },
-      { name: 'Range Rover · тонування', service: 'Тонування + PPF фари', time: '1 день', note: 'Атермальна плівка на задню півсферу й захист фар.' },
+      { name: 'Mercedes S · PPF Full', service: 'Повне оклеювання PPF', time: '4 дні', note: 'Демонтаж емблем, плівка з самовідновленням на весь кузов, загортання країв.' },
+      { name: 'Porsche 911 · кераміка', service: 'Полірування + кераміка', time: '2 дні', note: 'Двокрокове полірування, знежирення, кераміка 2 шари, диски й скло.' },
+      { name: 'BMW M3 · тонування', service: 'Тонування', time: '1 день', note: 'Атермальна плівка на задню півсферу: менше спеки й відблисків, салон не вигорає.' },
     ],
     steps: [
       ['Огляд і замір', 'Дивимося лак під світлом, міряємо товщину й погоджуємо план.'],
@@ -123,9 +123,9 @@ const ruDirs: Record<DirSlug, DirCopy> = {
     lead: 'Шесть постов ручной мойки премиум-класса. Пена, микрофибра и никаких автоматических щёток — от осмотра до выдачи.',
     facts: [['6', 'постов'], ['≈ 60', 'мин на авто'], ['0', 'щёток'], ['+01', 'лаунж наверху']],
     cases: [
-      { name: 'Porsche 911 · керамика', service: 'Мойка + керамика', time: '1 день', note: 'Двухфазная мойка, деконтаминация, полировка в один шаг и керамика в 1 слой.' },
-      { name: 'Range Rover · Signature', service: 'Ручная мойка Signature', time: '3 ч', note: 'Очистка битума и металла, глубокая чистка салона, защитный силант.' },
-      { name: 'Mercedes S · Premium', service: 'Ручная мойка Premium', time: '90 мин', note: 'Кузов, диски и арки, салон, стёкла внутри и снаружи, быстрый воск.' },
+      { name: 'Кузов · после зимы', service: 'Ручная мойка кузова', time: '60 мин', note: 'Активная пена, два ведра и микрофибра: дорожный налёт, грязь на порогах и следы насекомых уходят, лак снова блестит.' },
+      { name: 'Салон · химчистка', service: 'Чистка салона', time: '3 ч', note: 'Пылесос, чистка кожи сидений и ковриков, пластик и стёкла изнутри — салон как новый.' },
+      { name: 'Колёса и диски', service: 'Мойка дисков', time: '30 мин', note: 'Тормозная пыль и дорожная грязь с дисков, чистка арок и суппортов, уход за резиной.' },
     ],
     steps: [
       ['Осмотр и фото', 'Встречаем, фиксируем состояние авто и отправляем фото вам в мессенджер.'],
@@ -145,9 +145,9 @@ const ruDirs: Record<DirSlug, DirCopy> = {
     lead: 'Подземный этаж для PPF, керамики, тонировки и тюнинга. Чистая зона с контролируемым светом, куда авто опускается на лифте.',
     facts: [['PPF', 'плёнка'], ['9H', 'керамика'], ['1–4', 'дня'], ['10', 'лет гарантии']],
     cases: [
-      { name: 'Porsche 911 · PPF Full', service: 'Полная оклейка PPF', time: '4 дня', note: 'Демонтаж эмблем, самовосстанавливающаяся плёнка на весь кузов, заворот краёв.' },
-      { name: 'BMW M5 · керамика', service: 'Полировка + керамика', time: '2 дня', note: 'Двухшаговая полировка, обезжиривание, керамика в 2 слоя, диски и стёкла.' },
-      { name: 'Range Rover · тонировка', service: 'Тонировка + PPF фар', time: '1 день', note: 'Атермальная плёнка на заднюю полусферу и защита фар.' },
+      { name: 'Mercedes S · PPF Full', service: 'Полная оклейка PPF', time: '4 дня', note: 'Демонтаж эмблем, самовосстанавливающаяся плёнка на весь кузов, заворот краёв.' },
+      { name: 'Porsche 911 · керамика', service: 'Полировка + керамика', time: '2 дня', note: 'Двухшаговая полировка, обезжиривание, керамика в 2 слоя, диски и стёкла.' },
+      { name: 'BMW M3 · тонировка', service: 'Тонировка', time: '1 день', note: 'Атермальная плёнка на заднюю полусферу: меньше жары и бликов, салон не выгорает.' },
     ],
     steps: [
       ['Осмотр и замер', 'Смотрим лак под светом, меряем толщину и согласовываем план.'],
@@ -204,9 +204,9 @@ const elDirs: Record<DirSlug, DirCopy> = {
     lead: 'Έξι θέσεις premium πλυσίματος στο χέρι. Αφρός, μικροΐνες και καμία αυτόματη βούρτσα — από τον έλεγχο ως την παράδοση.',
     facts: [['6', 'θέσεις'], ['≈ 60', 'λεπ. ανά αυτοκίνητο'], ['0', 'βούρτσες'], ['+01', 'lounge επάνω']],
     cases: [
-      { name: 'Porsche 911 · κεραμικό', service: 'Πλύσιμο + κεραμικό', time: '1 ημέρα', note: 'Πλύσιμο σε δύο φάσεις, απορρύπανση, γυάλισμα ενός βήματος και κεραμικό 1 στρώση.' },
-      { name: 'Range Rover · Signature', service: 'Πλύσιμο Signature', time: '3 ώρες', note: 'Αφαίρεση πίσσας και μεταλλικών ρύπων, βαθύς καθαρισμός εσωτερικού, προστατευτικό sealant.' },
-      { name: 'Mercedes S · Premium', service: 'Πλύσιμο Premium', time: '90 λεπ.', note: 'Αμάξωμα, ζάντες και θόλοι, εσωτερικό, τζάμια μέσα και έξω, γρήγορο κερί.' },
+      { name: 'Αμάξωμα · μετά τον χειμώνα', service: 'Πλύσιμο αμαξώματος στο χέρι', time: '60 λεπ.', note: 'Ενεργός αφρός, δύο κουβάδες και μικροΐνες: η βρομιά του δρόμου, η λάσπη στα μαρσπιέ και τα έντομα φεύγουν, η βαφή γυαλίζει ξανά.' },
+      { name: 'Εσωτερικό · καθαρισμός', service: 'Καθαρισμός εσωτερικού', time: '3 ώρες', note: 'Σκούπισμα, καθαρισμός δερμάτινων καθισμάτων και πατακιών, πλαστικά και τζάμια από μέσα — σαν καινούργιο.' },
+      { name: 'Τροχοί και ζάντες', service: 'Πλύσιμο ζαντών', time: '30 λεπ.', note: 'Σκόνη φρένων και βρομιά από τις ζάντες, καθαρισμός θόλων και δαγκανών, περιποίηση ελαστικών.' },
     ],
     steps: [
       ['Έλεγχος και φωτογραφίες', 'Σας υποδεχόμαστε, καταγράφουμε την κατάσταση του αυτοκινήτου και σας στέλνουμε φωτογραφίες στο messenger.'],
@@ -226,9 +226,9 @@ const elDirs: Record<DirSlug, DirCopy> = {
     lead: 'Υπόγειος όροφος για PPF, κεραμικό, φιμέ και tuning. Καθαρή ζώνη με ελεγχόμενο φωτισμό, όπου το αυτοκίνητο κατεβαίνει με ανελκυστήρα.',
     facts: [['PPF', 'μεμβράνη'], ['9H', 'κεραμικό'], ['1–4', 'ημέρες'], ['10', 'χρόνια εγγύηση']],
     cases: [
-      { name: 'Porsche 911 · PPF Full', service: 'Πλήρης επένδυση PPF', time: '4 ημέρες', note: 'Αφαίρεση εμβλημάτων, αυτοεπουλούμενη μεμβράνη σε όλο το αμάξωμα, γύρισμα των άκρων.' },
-      { name: 'BMW M5 · κεραμικό', service: 'Γυάλισμα + κεραμικό', time: '2 ημέρες', note: 'Γυάλισμα δύο βημάτων, απολίπανση, κεραμικό 2 στρώσεις, ζάντες και τζάμια.' },
-      { name: 'Range Rover · φιμέ', service: 'Φιμέ + PPF φαναριών', time: '1 ημέρα', note: 'Θερμομονωτική μεμβράνη στο πίσω μέρος και προστασία φαναριών.' },
+      { name: 'Mercedes S · PPF Full', service: 'Πλήρης επένδυση PPF', time: '4 ημέρες', note: 'Αφαίρεση εμβλημάτων, αυτοεπουλούμενη μεμβράνη σε όλο το αμάξωμα, γύρισμα των άκρων.' },
+      { name: 'Porsche 911 · κεραμικό', service: 'Γυάλισμα + κεραμικό', time: '2 ημέρες', note: 'Γυάλισμα δύο βημάτων, απολίπανση, κεραμικό 2 στρώσεις, ζάντες και τζάμια.' },
+      { name: 'BMW M3 · φιμέ', service: 'Φιμέ', time: '1 ημέρα', note: 'Θερμομονωτική μεμβράνη στο πίσω μέρος: λιγότερη ζέστη και αντανακλάσεις, το εσωτερικό δεν ξεθωριάζει.' },
     ],
     steps: [
       ['Έλεγχος και μέτρηση', 'Εξετάζουμε το χρώμα στο φως, μετράμε το πάχος και συμφωνούμε το πλάνο.'],
@@ -282,7 +282,7 @@ const elDirs: Record<DirSlug, DirCopy> = {
 const ukBlocks: DirBlocksCopy = {
   titleSuffix: 'VIK Cars, Лімасол',
   book: 'Записатися', pickPack: 'Обрати пакет',
-  cases: { title: 'Кейси', before: 'До', after: 'Після', compare: 'Порівняти до і після', service: 'Послуга', time: 'Час', done: 'Що зробили', draft: '«До» імітоване фільтром — під кожен кейс знімемо справжні фото до і після', film: 'Відео проєкту', photos: 'Фото проєкту', prev: 'Попередні фото', next: 'Наступні фото', projectDraft: 'опис робіт уточнюється з клієнтом', more: 'Детальніше', video: 'Відео', photoN: 'фото', bookSame: 'Записатися на таку послугу', close: 'Закрити' },
+  cases: { title: 'Кейси', before: 'До', after: 'Після', compare: 'Порівняти до і після', service: 'Послуга', time: 'Час', done: 'Що зробили', draft: 'Фото — ілюстрації для прикладу; до запуску замінимо їх реальними фото наших робіт', film: 'Відео проєкту', photos: 'Фото проєкту', prev: 'Попередні фото', next: 'Наступні фото', projectDraft: 'опис робіт уточнюється з клієнтом', more: 'Детальніше', video: 'Відео', photoN: 'фото', bookSame: 'Записатися на таку послугу', close: 'Закрити' },
   process: '<small>Процес</small> роботи',
   directions: { title: 'Чотири напрямки<br />одного сервісу', lead: 'Будівля працює як маршрут: авто заїжджає на мийку, за потреби опускається в студію, а ви піднімаєтеся в лаунж. Кожен поверх має свою команду, своє світло і свій стандарт якості — і один вхід для вас.', more: 'Детальніше' },
   story: { lines: ['Перший на Кіпрі,', 'детейлінг <small>що</small> дарує', 'час'], cta: 'Як проходить візит', lead: 'Ручна мийка, детейлінг-студія і лаунж — в одній будівлі. Поки ви відпочиваєте нагорі, ваше авто проходить шлях від огляду до видачі.' },
@@ -304,7 +304,7 @@ const ukBlocks: DirBlocksCopy = {
 const ruBlocks: DirBlocksCopy = {
   titleSuffix: 'VIK Cars, Лимасол',
   book: 'Записаться', pickPack: 'Выбрать пакет',
-  cases: { title: 'Кейсы', before: 'До', after: 'После', compare: 'Сравнить до и после', service: 'Услуга', time: 'Время', done: 'Что сделали', draft: '«До» имитировано фильтром — под каждый кейс снимем настоящие фото до и после', film: 'Видео проекта', photos: 'Фото проекта', prev: 'Предыдущие фото', next: 'Следующие фото', projectDraft: 'описание работ уточняется у клиента', more: 'Подробнее', video: 'Видео', photoN: 'фото', bookSame: 'Записаться на такую услугу', close: 'Закрыть' },
+  cases: { title: 'Кейсы', before: 'До', after: 'После', compare: 'Сравнить до и после', service: 'Услуга', time: 'Время', done: 'Что сделали', draft: 'Фото — иллюстрации для примера; до запуска заменим их реальными фото наших работ', film: 'Видео проекта', photos: 'Фото проекта', prev: 'Предыдущие фото', next: 'Следующие фото', projectDraft: 'описание работ уточняется у клиента', more: 'Подробнее', video: 'Видео', photoN: 'фото', bookSame: 'Записаться на такую услугу', close: 'Закрыть' },
   process: '<small>Процесс</small> работы',
   directions: { title: 'Четыре направления<br />одного сервиса', lead: 'Здание работает как маршрут: авто заезжает на мойку, при необходимости опускается в студию, а вы поднимаетесь в лаунж. У каждого этажа своя команда, свой свет и свой стандарт качества — и один вход для вас.', more: 'Подробнее' },
   story: { lines: ['Первый на Кипре,', 'детейлинг, <small>что</small> дарит', 'время'], cta: 'Как проходит визит', lead: 'Ручная мойка, детейлинг-студия и лаунж — в одном здании. Пока вы отдыхаете наверху, ваше авто проходит путь от осмотра до выдачи.' },
@@ -326,7 +326,7 @@ const ruBlocks: DirBlocksCopy = {
 const elBlocks: DirBlocksCopy = {
   titleSuffix: 'VIK Cars, Λεμεσός',
   book: 'Κλείστε ραντεβού', pickPack: 'Επιλέξτε πακέτο',
-  cases: { title: 'Έργα', before: 'Πριν', after: 'Μετά', compare: 'Σύγκριση πριν και μετά', service: 'Υπηρεσία', time: 'Χρόνος', done: 'Τι κάναμε', draft: 'Το «πριν» είναι φίλτρο — για κάθε έργο θα τραβήξουμε πραγματικές φωτογραφίες πριν και μετά', film: 'Βίντεο του έργου', photos: 'Φωτογραφίες του έργου', prev: 'Προηγούμενες φωτογραφίες', next: 'Επόμενες φωτογραφίες', projectDraft: 'η περιγραφή των εργασιών θα επιβεβαιωθεί με τον πελάτη', more: 'Περισσότερα', video: 'Βίντεο', photoN: 'φωτογραφίες', bookSame: 'Κλείστε την ίδια υπηρεσία', close: 'Κλείσιμο' },
+  cases: { title: 'Έργα', before: 'Πριν', after: 'Μετά', compare: 'Σύγκριση πριν και μετά', service: 'Υπηρεσία', time: 'Χρόνος', done: 'Τι κάναμε', draft: 'Οι φωτογραφίες είναι ενδεικτικές· πριν από την έναρξη θα τις αντικαταστήσουμε με πραγματικές φωτογραφίες των εργασιών μας', film: 'Βίντεο του έργου', photos: 'Φωτογραφίες του έργου', prev: 'Προηγούμενες φωτογραφίες', next: 'Επόμενες φωτογραφίες', projectDraft: 'η περιγραφή των εργασιών θα επιβεβαιωθεί με τον πελάτη', more: 'Περισσότερα', video: 'Βίντεο', photoN: 'φωτογραφίες', bookSame: 'Κλείστε την ίδια υπηρεσία', close: 'Κλείσιμο' },
   process: '<small>Η</small> διαδικασία',
   directions: { title: 'Τέσσερις κατευθύνσεις<br />μίας υπηρεσίας', lead: 'Το κτίριο λειτουργεί σαν διαδρομή: το αυτοκίνητο μπαίνει για πλύσιμο, αν χρειαστεί κατεβαίνει στο studio, κι εσείς ανεβαίνετε στο lounge. Κάθε όροφος έχει τη δική του ομάδα, το δικό του φως και το δικό του πρότυπο ποιότητας — και μία είσοδο για εσάς.', more: 'Περισσότερα' },
   story: { lines: ['Το πρώτο στην Κύπρο,', 'detailing <small>που</small> χαρίζει', 'χρόνο'], cta: 'Πώς γίνεται η επίσκεψη', lead: 'Πλύσιμο στο χέρι, studio detailing και lounge — σε ένα κτίριο. Όσο ξεκουράζεστε επάνω, το αυτοκίνητό σας περνά από τον έλεγχο ως την παράδοση.' },
@@ -351,9 +351,9 @@ const enDirs: Record<DirSlug, DirCopy> = {
     lead: 'Six premium hand-wash bays. Foam, microfibre and no automatic brushes — from inspection to hand-over.',
     facts: [['6', 'bays'], ['≈ 60', 'min per car'], ['0', 'brushes'], ['+01', 'lounge upstairs']],
     cases: [
-      { name: 'Porsche 911 · ceramic', service: 'Wash + ceramic', time: '1 day', note: 'Two-phase wash, decontamination, one-step polish and one layer of ceramic.' },
-      { name: 'Range Rover · Signature', service: 'Signature hand wash', time: '3 h', note: 'Tar and iron removal, deep interior clean, protective sealant.' },
-      { name: 'Mercedes S · Premium', service: 'Premium hand wash', time: '90 min', note: 'Body, wheels and arches, interior, glass inside and out, quick wax.' },
+      { name: 'Body · after winter', service: 'Hand wash, body', time: '60 min', note: 'Active foam, two buckets and microfibre: road film, mud on the sills and bug marks come off and the paint shines again.' },
+      { name: 'Interior · deep clean', service: 'Interior cleaning', time: '3 h', note: 'Vacuuming, leather seats and mats cleaned, plastics and glass from the inside — like new.' },
+      { name: 'Wheels and rims', service: 'Wheel cleaning', time: '30 min', note: 'Brake dust and road grime off the rims, arches and calipers cleaned, tyres dressed.' },
     ],
     steps: [
       ['Inspection and photos', 'We meet you, record the car’s condition and send the photos to your messenger.'],
@@ -373,9 +373,9 @@ const enDirs: Record<DirSlug, DirCopy> = {
     lead: 'An underground floor for PPF, ceramic, tint and tuning. A clean zone with controlled light; the car comes down by lift.',
     facts: [['PPF', 'film'], ['9H', 'ceramic'], ['1–4', 'days'], ['10', 'years warranty']],
     cases: [
-      { name: 'Porsche 911 · PPF Full', service: 'Full PPF wrap', time: '4 days', note: 'Badges removed, self-healing film over the whole body, edges wrapped.' },
-      { name: 'BMW M5 · ceramic', service: 'Polish + ceramic', time: '2 days', note: 'Two-step polish, panel wipe, two layers of ceramic, wheels and glass.' },
-      { name: 'Range Rover · tint', service: 'Tint + headlight PPF', time: '1 day', note: 'Heat-rejecting film on the rear windows and headlight protection.' },
+      { name: 'Mercedes S · PPF Full', service: 'Full PPF wrap', time: '4 days', note: 'Badges removed, self-healing film over the whole body, edges wrapped.' },
+      { name: 'Porsche 911 · ceramic', service: 'Polish + ceramic', time: '2 days', note: 'Two-step polish, panel wipe, two layers of ceramic, wheels and glass.' },
+      { name: 'BMW M3 · tint', service: 'Tint', time: '1 day', note: 'Heat-rejecting film on the rear windows: less heat and glare, and the interior does not fade.' },
     ],
     steps: [
       ['Inspection and measuring', 'We check the paint under light, measure its thickness and agree the plan.'],
@@ -429,7 +429,7 @@ const enDirs: Record<DirSlug, DirCopy> = {
 const enBlocks: DirBlocksCopy = {
   titleSuffix: 'VIK Cars, Limassol',
   book: 'Book', pickPack: 'Choose a package',
-  cases: { title: 'Cases', before: 'Before', after: 'After', compare: 'Compare before and after', service: 'Service', time: 'Time', done: 'What we did', draft: '“Before” is a filter mock-up — real before/after photos will be shot for every case', film: 'Project film', photos: 'Project photos', prev: 'Previous photos', next: 'Next photos', projectDraft: 'scope of work to be confirmed with the client', more: 'See the case', video: 'Video', photoN: 'photos', bookSame: 'Book the same service', close: 'Close' },
+  cases: { title: 'Cases', before: 'Before', after: 'After', compare: 'Compare before and after', service: 'Service', time: 'Time', done: 'What we did', draft: 'Photos are illustrations; before launch we will replace them with real photos of our work', film: 'Project film', photos: 'Project photos', prev: 'Previous photos', next: 'Next photos', projectDraft: 'scope of work to be confirmed with the client', more: 'See the case', video: 'Video', photoN: 'photos', bookSame: 'Book the same service', close: 'Close' },
   process: '<small>How</small> we work',
   directions: { title: 'Four directions<br />of one service', lead: 'The building works like a route: the car drives into the wash, goes down to the studio if needed, and you go up to the lounge. Every floor has its own team, its own light and its own quality standard — and one entrance for you.', more: 'Learn more' },
   story: { lines: ['First in Cyprus,', 'detailing <small>that</small> gives you', 'time'], cta: 'How a visit goes', lead: 'Hand wash, detailing studio and lounge — in one building. While you relax upstairs, your car goes from inspection to hand-over.' },
@@ -454,10 +454,10 @@ export const dirBlocksCopy: Record<Locale, DirBlocksCopy> = { uk: ukBlocks, ru: 
 /** Real projects shown in the cases block (media: config/cases.ts). What was done is read off the photos — a DRAFT
  *  until the client confirms it. */
 export const caseProjects: Record<Locale, { urus: { name: string; service: string; time: string; note: string } }> = {
-  uk: { urus: { name: 'Lamborghini Urus', service: 'Плівка, карбон, тюнінг', time: '—', note: 'Графітова сатинова плівка, карбоновий капот і обвіс, помаранчеві акценти на решітках, сплітері й дифузорі, чорні диски.' } },
-  ru: { urus: { name: 'Lamborghini Urus', service: 'Плёнка, карбон, тюнинг', time: '—', note: 'Графитовая сатиновая плёнка, карбоновый капот и обвес, оранжевые акценты на решётках, сплиттере и диффузоре, чёрные диски.' } },
-  el: { urus: { name: 'Lamborghini Urus', service: 'Μεμβράνη, carbon, tuning', time: '—', note: 'Σατινέ μεμβράνη γραφίτη, καπό και body kit από carbon, πορτοκαλί λεπτομέρειες στις γρίλιες, το splitter και τον διαχύτη, μαύρες ζάντες.' } },
-  en: { urus: { name: 'Lamborghini Urus', service: 'Film, carbon, tuning', time: '—', note: 'Graphite satin wrap, carbon bonnet and body kit, orange accents on the grilles, splitter and diffuser, black wheels.' } },
+  uk: { urus: { name: 'Lamborghini Urus', service: 'Тюнінг: плівка, карбон', time: '—', note: 'Графітова сатинова плівка, карбоновий капот і обвіс, помаранчеві акценти на решітках, сплітері й дифузорі, чорні диски.' } },
+  ru: { urus: { name: 'Lamborghini Urus', service: 'Тюнинг: плёнка, карбон', time: '—', note: 'Графитовая сатиновая плёнка, карбоновый капот и обвес, оранжевые акценты на решётках, сплиттере и диффузоре, чёрные диски.' } },
+  el: { urus: { name: 'Lamborghini Urus', service: 'Tuning: μεμβράνη, carbon', time: '—', note: 'Σατινέ μεμβράνη γραφίτη, καπό και body kit από carbon, πορτοκαλί λεπτομέρειες στις γρίλιες, το splitter και τον διαχύτη, μαύρες ζάντες.' } },
+  en: { urus: { name: 'Lamborghini Urus', service: 'Tuning: film, carbon', time: '—', note: 'Graphite satin wrap, carbon bonnet and body kit, orange accents on the grilles, splitter and diffuser, black wheels.' } },
 };
 
 /** Quiz pop-up (blocks/Quiz.astro): four questions → one package from the tariffs (sections.ts → tariffs.sets).

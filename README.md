@@ -175,6 +175,20 @@ page (`GlassFooter panel`). Cases, tariffs, garage, protection and the quiz lost
 (`.dl-screen` in `styles/proto.css`: viewport-tall, clear of the header, content centred). The hero keeps its zoom —
 the client is happy with the first screen. Left a little over: map + footer on a phone (≈ 1.1).
 
+### Car-wash and studio pages: no «Що ви отримаєте»
+Client, 2026-12-14: on the car-wash and detailing-studio pages (all languages) the benefits block repeated «Процес
+роботи» (photos at drop-off, the check-list, the hand-over), so `DirectionPage` skips it there (`benefits: false`);
+«Процес роботи» stays on the car-wash page; the studio drops it too (`process: false`, client 2026-12-14). The lounge and self-wash pages and the home page keep it.
+Studio cases: one per service — PPF, polishing + ceramic, tint, tuning (the Urus project last). Every case card
+has «Записатися», which opens the booking pop-up with that service on the ticket (`vik:book`), next to «Детальніше».
+Case photos (2026-12-14): every service case has a real before/after pair of the same frame — car wash: body,
+interior, wheels; studio: PPF, polishing + ceramic, tint, tuning (the Urus, stock yellow → tuned). They are
+ILLUSTRATIONS: the «after» frames are our renders or generated in the same bays, the «before» frames were generated
+from them in Higgsfield (GPT Image 2.6 edits, 11 credits), sources in materials/working/case-pairs/ (gitignored). Media
+map: `config/cases.ts → caseMedia` (`before` + `image`); a case without `before` still mocks it with the grime
+filter. The note under the cases says they are illustrations to be replaced by real photos of real jobs before launch.
+The home page shows the body wash and the studio's four services.
+
 ### Reviews: compact
 `blocks/Reviews.astro` (client, 2026-12-07): about 0.6 of a screen — smaller Google-style cards (300 px, three lines of
 text, the owner's reply in two), a smaller score row, no «helpful / share» row; phones swipe (no arrows) and keep just

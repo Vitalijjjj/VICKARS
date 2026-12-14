@@ -23,7 +23,7 @@ import Quiz from './blocks/Quiz.astro';
 import Journal from './blocks/Journal.astro';
 
 import { dirCopy, dirBlocksCopy, caseProjects, type DirSlug } from '@/i18n/directions';
-import { urusMedia } from '@/config/cases';
+import { urusMedia, caseMedia, type CaseMedia } from '@/config/cases';
 import type { Locale } from '@/i18n/ui';
 export type { DirSlug };
 
@@ -34,24 +34,28 @@ const sm = (n: string) => `${m}${n}-sm.webp`;
 
 /** Everything but the words (those live in i18n/directions.ts and line up with these arrays by index). */
 interface Dir {
-  code: string; image: string; video?: string; caseImages?: string[]; stepImages: string[];
+  code: string; image: string; video?: string; caseMedia?: CaseMedia[]; stepImages: string[];
   tariffs: 'wash' | 'studio' | 'self' | 'lounge'; icons: string[]; footer: string; intro?: 'self';
   /** blocks moved off the home page that live on this direction */
   story?: boolean; protect?: boolean; quiz?: boolean; journal?: boolean;
+  /** false: no «Що ви отримаєте» (car wash and detailing studio, client 2026-12-14 — it repeated «Процес роботи») */
+  benefits?: boolean;
+  /** false: no «Процес роботи» (detailing studio, client 2026-12-14) */
+  process?: boolean;
 }
 const D: Record<DirSlug, Dir> = {
   'car-wash': {
     code: '00', image: `${m}level-car-wash-v2.webp`, video: `${m}journey-wash-v1.mp4`,
-    caseImages: [`${m}level-detailing-studio-v2.webp`, `${m}level-car-wash-v2-s1.webp`, `${m}level-detailing-studio-v2-s1.webp`],
+    caseMedia: [caseMedia.washBody, caseMedia.washInterior, caseMedia.washWheel],
     stepImages: [sm('level-car-wash-v2'), sm('level-car-wash-v2-s1'), sm('level-car-wash-v2-s2'), sm('level-car-wash-v2-s3'), sm('level-lounge-showroom-v2-s1')],
-    tariffs: 'wash', footer: `${m}level-car-wash-v2.webp`,
+    tariffs: 'wash', footer: `${m}level-car-wash-v2.webp`, benefits: false,
     icons: ['cam', 'drop', 'clock', 'cup', 'check', 'tag'],
   },
   'detailing-studio': {
     code: '−01', image: `${m}level-detailing-studio-v2.webp`,
-    caseImages: [`${m}level-detailing-studio-v2-s1.webp`, `${m}level-detailing-studio-v2-s2.webp`, `${m}level-detailing-studio-v2-s3.webp`],
+    caseMedia: [caseMedia.ppf, caseMedia.polish, caseMedia.tint],
     stepImages: [sm('level-detailing-studio-v2'), sm('level-detailing-studio-v2-s1'), sm('level-detailing-studio-v2-s2'), sm('level-detailing-studio-v2-s3'), sm('level-lounge-showroom-v2-s1')],
-    tariffs: 'studio', footer: `${m}level-detailing-studio-v2.webp`, protect: true, quiz: true, journal: true,
+    tariffs: 'studio', benefits: false, process: false, footer: `${m}level-detailing-studio-v2.webp`, protect: true, quiz: true, journal: true,
     icons: ['sparkle', 'shield', 'light', 'phone', 'lift', 'cup'],
   },
   'lounge-showroom': {
@@ -70,10 +74,11 @@ const D: Record<DirSlug, Dir> = {
 const d = D[slug];
 const t = dirCopy[locale][slug];
 const tb = dirBlocksCopy[locale];
-// the real Urus project leads the detailing studio's cases
+// detailing studio (client, 2026-12-14): one case per service — PPF, polishing + ceramic, tint, then tuning (the
+// real Lamborghini Urus project)
 const cases = t.cases && [
-  ...(slug === 'detailing-studio' ? [{ ...caseProjects[locale].urus, ...urusMedia, draft: true }] : []),
-  ...t.cases.map((c, i) => ({ ...c, image: d.caseImages![i] })),
+  ...t.cases.map((c, i) => ({ ...c, ...d.caseMedia![i] })),
+  ...(slug === 'detailing-studio' ? [{ ...caseProjects[locale].urus, ...urusMedia, ...caseMedia.tuning, draft: true }] : []),
 ];
 const steps = t.steps.map(([a, b], i) => [a, b, d.stepImages[i]] as [string, string, string]);
 const benefits = t.benefits.map(([a, b], i) => [a, b, d.icons[i]] as [string, string, string]);
@@ -86,11 +91,11 @@ const benefits = t.benefits.map(([a, b], i) => [a, b, d.icons[i]] as [string, st
     {d.intro === 'self' && <SelfWashScrub ctaLabel={tb.pickPack} ctaHref="#pricing" locale={locale} />}
     {d.story && <Story locale={locale} />}
     {cases && <Cases cases={cases} isNew={false} locale={locale} />}
-    <DirProcess steps={steps} isNew={false} locale={locale} />
+    {d.process !== false && <DirProcess steps={steps} isNew={false} locale={locale} />}
     {d.protect && <Protect locale={locale} />}
     {d.quiz && <Quiz locale={locale} />}
     <Tariffs only={d.tariffs} isNew={false} locale={locale} />
-    <Benefits items={benefits} isNew={false} locale={locale} />
+    {d.benefits !== false && <Benefits items={benefits} isNew={false} locale={locale} />}
     <Reviews isNew={false} locale={locale} />
     {d.journal && <Journal locale={locale} />}
     <!-- map + footer = one panel at the end of the page (client, 2026-12-07) -->

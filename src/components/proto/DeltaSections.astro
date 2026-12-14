@@ -22,7 +22,7 @@ import Protect from './blocks/Protect.astro';
 import Quiz from './blocks/Quiz.astro';
 import Journal from './blocks/Journal.astro';
 import { dirCopy, caseProjects } from '@/i18n/directions';
-import { urusMedia } from '@/config/cases';
+import { urusMedia, caseMedia } from '@/config/cases';
 import BottomNav from './blocks/BottomNav.astro';
 import { sectionsCopy } from '@/i18n/sections';
 import { locales, localeLabel, localePath, type Locale } from '@/i18n/ui';
@@ -32,12 +32,13 @@ const { locale = 'uk' } = Astro.props;
 const c = sectionsCopy[locale];
 // before/after cases from the direction pages (studio + wash), so they are on the home page too
 const dc = dirCopy[locale];
+// one case per service (client, 2026-12-14): the hand wash, then the studio's PPF, polishing + ceramic, tint and tuning
 const cases = [
-  { ...caseProjects[locale].urus, ...urusMedia, draft: true },   // real project (client, 2026-12-03)
-  { ...dc['detailing-studio'].cases![0], image: '/media/level-detailing-studio-v2-s1.webp' },
-  { ...dc['car-wash'].cases![1], image: '/media/level-car-wash-v2-s1.webp' },
-  { ...dc['detailing-studio'].cases![1], image: '/media/level-detailing-studio-v2-s2.webp' },
-  { ...dc['detailing-studio'].cases![2], image: '/media/level-detailing-studio-v2-s3.webp' },
+  { ...dc['car-wash'].cases![0], ...caseMedia.washBody },
+  { ...dc['detailing-studio'].cases![0], ...caseMedia.ppf },
+  { ...dc['detailing-studio'].cases![1], ...caseMedia.polish },
+  { ...dc['detailing-studio'].cases![2], ...caseMedia.tint },
+  { ...caseProjects[locale].urus, ...urusMedia, ...caseMedia.tuning, draft: true },   // real project (client, 2026-12-03)
 ];
 
 const m = '/media/';
