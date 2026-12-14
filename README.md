@@ -191,9 +191,10 @@ The home page shows the body wash and the studio's four services.
 
 ### Selling order, a call to action on every block, the contact button (2026-12-14)
 
-- **Order.**
-  - Home: self-wash → four directions → cases → tickets → reviews → «Що ви отримаєте» → «Перший на Кіпрі» → garage → protection → quiz → journal → map + footer.
-  - Direction pages: hero → cases → process → tickets → reviews → benefits → story → protection → quiz → journal → map.
+- **Order: four acts** (reworked the same day: the client found the order scattered).
+  - Home: hero → **about us** («Перший на Кіпрі», opening out of the VIK shield, then the garage) → **services** (four directions → self-wash film → cases → tickets) → **what you get** («Що ви отримаєте» → reviews → protection → quiz) → journal → map + footer.
+  - The shield intro is `blocks/ShieldIntro.astro`: it wraps any one-screen block and pins it for 1.6 screens while a shield-shaped hole opens. The home page's background script also follows the section inside it.
+  - Direction pages: hero → story (lounge page only) → self-wash film → cases → process → tickets → benefits → reviews → protection → quiz → journal → map.
 - **Booking links.** Every block ends with a red «Записатися» (`dl-pill--accent`, `href="#booking"`).
   - The self-wash gets «Маршрут» instead.
   - Copy lives in `sectionsCopy[locale].cta`.

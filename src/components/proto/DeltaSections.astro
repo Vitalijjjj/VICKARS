@@ -1,8 +1,8 @@
 ---
 /**
- * Home below the hero (UA · RU · EL · EN; copy in i18n/sections.ts + i18n/directions.ts), in selling order (2026-12-14):
- * самомийка · чотири напрямки · кейси · тарифи (три квитки ручної мийки) · відгуки Google · що ви отримаєте ·
- * «перший на Кіпрі» · гараж VIK · захист · квіз · журнал · контакти + карта + підвал (glass footer). 2026-12-03: the direction pages' key blocks are repeated here — not every visitor opens a floor.
+ * Home below the hero (UA · RU · EL · EN; copy in i18n/sections.ts + i18n/directions.ts), in four acts (2026-12-14):
+ * про нас («перший на Кіпрі» зі щита VIK · гараж VIK) · послуги (чотири напрямки · самомийка · кейси · тарифи) ·
+ * що ви отримаєте (стандарт VIK · відгуки Google · захист · квіз) · журнал · контакти + карта + підвал (glass footer). 2026-12-03: the direction pages' key blocks are repeated here — not every visitor opens a floor.
  */
 import badge from '@/assets/brand/vikcars-badge.svg?raw';
 import { business } from '@/config/business';
@@ -20,6 +20,7 @@ import Cases from './blocks/Cases.astro';
 import Protect from './blocks/Protect.astro';
 import Quiz from './blocks/Quiz.astro';
 import Journal from './blocks/Journal.astro';
+import ShieldIntro from './blocks/ShieldIntro.astro';
 import { dirCopy, caseProjects } from '@/i18n/directions';
 import { urusMedia, caseMedia } from '@/config/cases';
 import BottomNav from './blocks/BottomNav.astro';
@@ -53,18 +54,13 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
 
 <div class="dl" data-dl>
   <Ambience />
-  <!-- selling order (client, 2026-12-14): the hook (self-wash, opens from the hero through the VIK shield) → what we do
-       (four directions) → proof (cases) → price (tickets) → what people say (reviews) → what you get (standard) →
-       who we are (first in Cyprus, the garage, protection) → help to choose (quiz) → tips (journal) → where we are.
-       Every block ends with a «Записатися» (or a route for the self-wash), so a decision never needs a scroll back. -->
-  <SelfWashScrub intro locale={locale} />
-  <Directions locale={locale} />
-  <Cases cases={cases} isNew={false} locale={locale} />
-  <!-- just the three hand-wash tickets on the home page, no direction tabs (client, 2026-12-03); each direction page keeps its own set -->
-  <Tariffs isNew={false} only="wash" locale={locale} />
-  <Reviews isNew={false} locale={locale} />
-  <Benefits isNew={false} locale={locale} />
-  <Story locale={locale} />
+  <!-- four acts (client, 2026-12-14: «the structure is scattered»), each ending with a booking button:
+       1 · the hero (above) · 2 · about us: out of the VIK shield onto «Перший на Кіпрі», then the VIK garage ·
+       3 · services: the four directions, the self-wash film, cases, the hand-wash tickets ·
+       4 · what you get: the VIK standard, Google reviews, protection, the quiz · then tips (journal) and where we are. -->
+
+  <!-- 2 · about us -->
+  <ShieldIntro id="about" locale={locale}><Story locale={locale} /></ShieldIntro>
 
   <!-- ============================================================ 3 · VIK garage: two marquees of finished cars -->
   <section class="dl-garage" id="clients" data-bg="#1d1815" data-theme="dark">
@@ -77,6 +73,16 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
     <div class="dl-marquee" aria-hidden="true" data-curve><div class="dl-marquee__track">{[...rowA, ...rowA].map((s) => <figure><img src={img(s, true)} alt="" loading="lazy" /></figure>)}</div></div>
   </section>
 
+  <!-- 3 · services -->
+  <Directions locale={locale} />
+  <SelfWashScrub locale={locale} />
+  <Cases cases={cases} isNew={false} locale={locale} />
+  <!-- just the three hand-wash tickets on the home page, no direction tabs (client, 2026-12-03); each direction page keeps its own set -->
+  <Tariffs isNew={false} only="wash" locale={locale} />
+
+  <!-- 4 · what you get -->
+  <Benefits isNew={false} locale={locale} />
+  <Reviews isNew={false} locale={locale} />
   <Protect locale={locale} />
   <Quiz locale={locale} />
   <Journal locale={locale} />
@@ -216,7 +222,8 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // smooth light ↔ dark: the wrapper's background follows the section entering the screen
-  const secs = $(':scope > section');
+  // (a block inside the VIK shield intro counts too: it is still a section of the page)
+  const secs = $(':scope > section, :scope > [data-shi] section[data-bg]');
   let prev = getComputedStyle(root).backgroundColor;
   secs.forEach((s) => {
     const to = s.dataset.bg!;

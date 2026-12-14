@@ -13,11 +13,8 @@
 import badge from '@/assets/brand/vikcars-badge.svg?raw';
 import { sectionsCopy } from '@/i18n/sections';
 import { localePath, type Locale } from '@/i18n/ui';
-/** intro = the home hand-off from the hero (restored 2026-12-14, client: «the second block appeared out of the logo»):
- *  a light screen with the VIK badge; on scroll a shield-shaped hole grows in it and opens onto the wash film.
- *  The stage is pinned for those 1.6 screens only, then the block scrolls on as one screen. */
-interface Props { ctaLabel?: string; ctaHref?: string; intro?: boolean; locale?: Locale }
-const { locale = 'uk', intro = false } = Astro.props;
+interface Props { ctaLabel?: string; ctaHref?: string; locale?: Locale }
+const { locale = 'uk' } = Astro.props;
 const c = sectionsCopy[locale].selfWash;
 const route = sectionsCopy[locale].contacts.route;
 const { ctaLabel = c.cta, ctaHref = localePath(locale, '/levels/self-wash/') } = Astro.props;
@@ -33,7 +30,7 @@ const ic: Record<string, string> = {
 };
 ---
 
-<section class:list={['swk', { 'has-intro': intro }]} id="self-wash" data-bg="#1d1815" data-theme="dark" data-swk>
+<section class="swk" id="self-wash" data-bg="#1d1815" data-theme="dark" data-swk>
   <div class="swk__stage">
     <!-- a playback cut (1080p 3.5 MB; phones a 9:16 centre cut, 1.7 MB) fetched about two screens before the block;
          data-marks = where піна · вода · віск · осмос start, as a share of the film -->
@@ -68,13 +65,6 @@ const ic: Record<string, string> = {
       <h2 class="dl-display dl-display--m"><span set:html={c.end[0]} /><span set:html={c.end[1]} /></h2>
       <div class="dl-cta"><a class="dl-pill dl-pill--accent" href="#contacts">{route}</a><a class="dl-pill" href={ctaHref}>{ctaLabel}</a></div>
     </div>
-
-    {intro && (
-      <div class="swk__intro" aria-hidden="true" data-swk-intro>
-        <span class="swk__badge" set:html={badge} data-swk-badge />
-        <p class="swk__hint" data-swk-hint>{c.welcome}</p>
-      </div>
-    )}
   </div>
 </section>
 
@@ -82,21 +72,6 @@ const ic: Record<string, string> = {
   .swk { position: relative; color: #fff; }
   .swk__stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: #111; }
   .swk__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-
-  /* intro: paper with a shield-shaped hole (inverse mask) that grows past the screen edges */
-  .swk__intro {
-    --m: 26vmin; position: absolute; inset: 0; z-index: 6; background: var(--paper); pointer-events: none;
-    -webkit-mask: linear-gradient(#000 0 0), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 129.97 100.72'%3E%3Cpath d='M64.99 0L0 5.13l3.64 71.37c.23 4.65 3.27 8.7 7.68 10.22l53.67 14 53.66-14c4.41-1.52 7.45-5.57 7.68-10.22L129.97 5.13z'/%3E%3C/svg%3E") center 48% / var(--m) auto no-repeat;
-    -webkit-mask-composite: xor;
-            mask: linear-gradient(#000 0 0), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 129.97 100.72'%3E%3Cpath d='M64.99 0L0 5.13l3.64 71.37c.23 4.65 3.27 8.7 7.68 10.22l53.67 14 53.66-14c4.41-1.52 7.45-5.57 7.68-10.22L129.97 5.13z'/%3E%3C/svg%3E") center 48% / var(--m) auto no-repeat;
-            mask-composite: exclude;
-  }
-  .swk__badge { position: absolute; z-index: 7; left: 50%; top: 48%; width: 26vmin; translate: -50% -50%; filter: drop-shadow(0 30px 60px rgb(229 37 50 / 0.25)); pointer-events: none; }
-  .swk__badge :global(svg) { display: block; width: 100%; height: auto; }
-  .swk__hint { position: absolute; left: 0; right: 0; bottom: 9vh; margin: 0; text-align: center; font-size: 15px; font-weight: 300; font-style: italic; color: var(--ink-2); text-shadow: none; }
-  /* the title, buttons and HUD arrive once the shield has opened */
-  .has-intro .swk__hud, .has-intro .swk__head { opacity: 0; transition: opacity 0.5s; }
-  .has-intro.is-live .swk__hud, .has-intro.is-live .swk__head { opacity: 1; }
   .swk__shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgb(17 14 12 / 0.6) 0%, rgb(17 14 12 / 0.3) 30%, transparent 50%, transparent 62%, rgb(17 14 12 / 0.45)); }
 
   /* frosted glass, a touch of warm tint so white text holds on the bright bay; lit edges + a specular sweep */
@@ -154,9 +129,6 @@ const ic: Record<string, string> = {
 </style>
 
 <script>
-  import { gsap } from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  gsap.registerPlugin(ScrollTrigger);
   document.querySelectorAll<HTMLElement>('[data-swk]').forEach((root) => {
     const video = root.querySelector<HTMLVideoElement>('[data-swk-video]')!;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -196,30 +168,5 @@ const ic: Record<string, string> = {
       const i = Number(b.dataset.swkGo), go = () => { video.currentTime = (video.duration || 10) * marks[i] + 0.05; hud(marks[i] + 0.001); if (!reduced) video.play().catch(() => {}); };
       if (video.readyState >= 1) go(); else video.addEventListener('loadedmetadata', go, { once: true });
     }));
-
-    // intro (home): the shield hole grows from 26vmin to past the corners (expo-in), the badge lifts away, the film
-    // settles from a slight zoom; the stage is pinned only for these 1.6 screens
-    const introEl = root.querySelector<HTMLElement>('[data-swk-intro]');
-    if (introEl) {
-      const badgeEl = root.querySelector<HTMLElement>('[data-swk-badge]'), hintEl = root.querySelector<HTMLElement>('[data-swk-hint]');
-      const open = (q: number) => {
-        const vw = innerWidth, vh = innerHeight, a = 0.26 * Math.min(vw, vh), b = 14 * Math.max(vw, vh);
-        const e = q <= 0 ? 0 : q >= 1 ? 1 : Math.pow(2, 10 * q - 10);
-        introEl.style.setProperty('--m', `${a + (b - a) * e}px`);
-        introEl.style.visibility = q >= 1 ? 'hidden' : 'visible';
-        if (badgeEl) { badgeEl.style.opacity = String(Math.max(0, 1 - q / 0.22)); badgeEl.style.transform = `scale(${1 + 0.6 * Math.min(1, q / 0.22)})`; }
-        if (hintEl) hintEl.style.opacity = String(Math.max(0, 1 - q / 0.12));
-        video.style.transform = `scale(${1.35 - 0.35 * q})`;
-        root.classList.toggle('is-live', q >= 1);
-      };
-      if (reduced) { introEl.style.display = 'none'; root.classList.add('is-live'); }
-      else {
-        open(0);
-        ScrollTrigger.create({
-          trigger: root, start: 'top top', end: () => `+=${innerHeight * 1.6}`, pin: root.querySelector('.swk__stage'), scrub: true,
-          onUpdate: (st) => open(st.progress),
-        });
-      }
-    }
   });
 </script>
