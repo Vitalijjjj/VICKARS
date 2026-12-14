@@ -255,7 +255,7 @@ mail/CRM hook) exists. The consent line has no link: there is no privacy-policy 
 
 ### Phone weight
 Every video has a phone cut `*-sm.mp4` (≤ 900 px screens, `<source media>` or `data-src-sm`): hero intro 2.7 MB →
-0.58 MB (720×1280), self-wash film (now plain playback, 2026-12-07) 4.2 → 1.3 MB desktop / 0.35 MB phones (`selfwash-play-v1*`), Urus film 2.3 → 0.6 MB,
+0.58 MB (720×1280), self-wash film (2026-12-14: the client's touchless machine, `selfwash-play-v2*`) 3.5 MB desktop 1080p / 1.7 MB phones (9:16 centre cut), Urus film 2.3 → 0.6 MB,
 journey 0.8 → 0.3 MB.
 
 ### Level hero slider
