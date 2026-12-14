@@ -99,8 +99,8 @@ const cam = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" w
       )}
       {(!c.film || c.before) && (
         <div class="ba ba--big" style="--p:50%" data-ba>
-          <img class="ba__after" src={c.cover} srcset={srcset(c.cover)} sizes="(max-width: 900px) 100vw, 1040px" alt={`${c.name} — ${t.after}`} draggable="false" />
-          <div class:list={['ba__before', { 'ba__before--mock': !c.before }]}><img src={c.before ?? c.cover} srcset={c.before ? undefined : srcset(c.cover)} sizes="(max-width: 900px) 100vw, 1040px" alt={`${c.name} — ${t.before}`} draggable="false" /></div>
+          <picture>{c.imageV && <source media="(max-width: 720px)" srcset={c.imageV} />}<img class="ba__after" src={c.cover} srcset={srcset(c.cover)} sizes="(max-width: 900px) 100vw, 1040px" alt={`${c.name} — ${t.after}`} draggable="false" /></picture>
+          <div class:list={['ba__before', { 'ba__before--mock': !c.before }]}><picture>{c.beforeV && <source media="(max-width: 720px)" srcset={c.beforeV} />}<img src={c.before ?? c.cover} srcset={c.before ? undefined : srcset(c.cover)} sizes="(max-width: 900px) 100vw, 1040px" alt={`${c.name} — ${t.before}`} draggable="false" /></picture></div>
           <span class="ba__lbl ba__lbl--b">{t.before}</span><span class="ba__lbl ba__lbl--a">{t.after}</span>
           <span class="ba__handle" aria-hidden="true"><i>‹ ›</i></span>
           <input type="range" min="0" max="100" value="50" aria-label={t.compare} data-ba-range />
@@ -149,6 +149,7 @@ const cam = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" w
   .ba__handle i { position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; font-style: normal; font-size: 14px; letter-spacing: 2px; color: #fff; background: rgb(255 255 255 / 0.2); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1.5px #fff, 0 6px 18px rgb(0 0 0 / 0.25); }
   .ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
   .ba--big { aspect-ratio: 16 / 9; border-radius: 18px; }
+  .ba picture { display: contents; }   /* the vertical phone versions (imageV / beforeV) must not change the layout */
   .ba--big .ba__handle i { width: 56px; height: 56px; font-size: 16px; }
 
   /* card text: the whole lower part is one button */
@@ -283,10 +284,7 @@ const cam = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" w
     };
     cs.querySelectorAll<HTMLElement>('[data-cc-open]').forEach((b) => b.addEventListener('click', () => open(b.dataset.ccOpen!)));
     // «Записатися» on a card: the booking pop-up (Tariffs) opens with this case's service on the ticket
-    cs.querySelectorAll<HTMLAnchorElement>('[data-cc-book]').forEach((a) => a.addEventListener('click', (e) => {
-      e.preventDefault();
-      document.dispatchEvent(new CustomEvent('vik:book', { detail: { tfPick: a.dataset.tfPick, time: a.dataset.time, list: a.dataset.list } }));
-    }));
+    // the cards' «Записатися» (href #booking + data-tf-pick) is opened by the booking pop-up's own click listener (Tariffs)
     dlg.querySelector('[data-csd-close]')!.addEventListener('click', shut);
     dlg.addEventListener('click', (e) => { if (e.target === dlg) shut(); });
     dlg.addEventListener('cancel', (e) => { e.preventDefault(); shut(); });

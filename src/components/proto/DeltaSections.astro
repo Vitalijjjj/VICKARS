@@ -1,9 +1,8 @@
 ---
 /**
- * Home below the hero (UA · RU · EL; copy in i18n/sections.ts + i18n/directions.ts): logo-mask transition · самомийка ·
- * «перший на Кіпрі» · чотири напрямки (lead, facts, steps of each floor) · кейси · наші клієнти ·
- * захист · CTA форма + тарифи (три квитки ручної мийки, без вкладок) · що ви отримаєте · квіз · відгуки Google · журнал · CTA + контакти + карта ·
- * підвал (glass footer). 2026-12-03: the direction pages' key blocks are repeated here — not every visitor opens a floor.
+ * Home below the hero (UA · RU · EL · EN; copy in i18n/sections.ts + i18n/directions.ts), in selling order (2026-12-14):
+ * самомийка · чотири напрямки · кейси · тарифи (три квитки ручної мийки) · відгуки Google · що ви отримаєте ·
+ * «перший на Кіпрі» · гараж VIK · захист · квіз · журнал · контакти + карта + підвал (glass footer). 2026-12-03: the direction pages' key blocks are repeated here — not every visitor opens a floor.
  */
 import badge from '@/assets/brand/vikcars-badge.svg?raw';
 import { business } from '@/config/business';
@@ -54,31 +53,32 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
 
 <div class="dl" data-dl>
   <Ambience />
-  <!-- sitemap order: самомийка · наші клієнти · CTA форма + тарифи · що ви отримаєте · відгуки · CTA + контакти + карта · підвал -->
-  <!-- opens from the hero through the VIK shield (intro), then the scroll runs the wash -->
+  <!-- selling order (client, 2026-12-14): the hook (self-wash, opens from the hero through the VIK shield) → what we do
+       (four directions) → proof (cases) → price (tickets) → what people say (reviews) → what you get (standard) →
+       who we are (first in Cyprus, the garage, protection) → help to choose (quiz) → tips (journal) → where we are.
+       Every block ends with a «Записатися» (or a route for the self-wash), so a decision never needs a scroll back. -->
   <SelfWashScrub locale={locale} />
-  <!-- the direction pages' key information, repeated here: not every visitor opens a floor -->
-  <Story locale={locale} />
   <Directions locale={locale} />
   <Cases cases={cases} isNew={false} locale={locale} />
+  <!-- just the three hand-wash tickets on the home page, no direction tabs (client, 2026-12-03); each direction page keeps its own set -->
+  <Tariffs isNew={false} only="wash" locale={locale} />
+  <Reviews isNew={false} locale={locale} />
+  <Benefits isNew={false} locale={locale} />
+  <Story locale={locale} />
 
   <!-- ============================================================ 3 · VIK garage: two marquees of finished cars -->
   <section class="dl-garage" id="clients" data-bg="#1d1815" data-theme="dark">
     <div class="dl-garage__mid">
       <h2 class="dl-display dl-display--m" data-lines><span class="ln"><span set:html={c.garage.title} /></span></h2>
       <p class="dl-lead dl-lead--c" data-up>{c.garage.lead}</p>
-      <div class="dl-cta dl-cta--c" data-up><a class="dl-pill" href="#cases">{c.garage.portfolio}</a>{business.instagram && <a class="dl-round dl-round--ghost" href={business.instagram} target="_blank" rel="noopener" aria-label="Instagram" set:html={'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14L14 6M7 6h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'} />}</div>
+      <div class="dl-cta dl-cta--c" data-up><a class="dl-pill dl-pill--accent" href="#booking">{c.cta.same}</a><a class="dl-pill" href="#cases">{c.garage.portfolio}</a>{business.instagram && <a class="dl-round dl-round--ghost" href={business.instagram} target="_blank" rel="noopener" aria-label="Instagram" set:html={'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14L14 6M7 6h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'} />}</div>
     </div>
     <!-- curved «wagon» carousel: cards turn to face the centre like a concave wall; the top/bottom arcs cut the strip -->
     <div class="dl-marquee" aria-hidden="true" data-curve><div class="dl-marquee__track">{[...rowA, ...rowA].map((s) => <figure><img src={img(s, true)} alt="" loading="lazy" /></figure>)}</div></div>
   </section>
 
   <Protect locale={locale} />
-  <!-- just the three hand-wash tickets on the home page, no direction tabs (client, 2026-12-03); each direction page keeps its own set -->
-  <Tariffs isNew={false} only="wash" locale={locale} />
-  <Benefits isNew={false} locale={locale} />
   <Quiz locale={locale} />
-  <Reviews isNew={false} locale={locale} />
   <Journal locale={locale} />
 
   <!-- the map and the site footer are one panel at the end of the page (client, 2026-12-07: the Limassol photo finale
@@ -137,6 +137,8 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
   .dl-pill--light { background: #fff; }
   .dl-pill--dark { background: var(--dk); color: var(--cream); }
   .dl-pill--mint { background: var(--mint); }
+  .dl-pill--accent { background: var(--accent); color: #fff; }
+  .dl-pill--accent:hover { background: var(--accent-deep); }
   .dl-round { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--dk); color: var(--cream); transition: transform 0.45s var(--ease-out), background 0.35s; }
   .dl-round :global(svg) { width: 20px; height: 20px; }
   .dl-round:hover { transform: rotate(-45deg); background: var(--accent); }

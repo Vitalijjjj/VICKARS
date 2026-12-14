@@ -2,10 +2,12 @@
 /** Процес роботи (direction page). Dark. One screen (client, 2026-12-07): the five steps side by side on desktop,
  *  a sideways swipe row on phones — no pinned scroll. */
 import { dirBlocksCopy } from '@/i18n/directions';
+import { sectionsCopy } from '@/i18n/sections';
 import type { Locale } from '@/i18n/ui';
 interface Props { steps: [string, string, string][]; isNew?: boolean; locale?: Locale }
 const { steps, isNew = true, locale = 'uk' } = Astro.props;
 const t = dirBlocksCopy[locale];
+const cta = sectionsCopy[locale].cta;
 ---
 
 <section class="dp" id="process" data-bg="#1d1815" data-theme="dark" data-dp>
@@ -24,12 +26,13 @@ const t = dirBlocksCopy[locale];
         </article>
       ))}
     </div>
+    <div class="dl-cta dp__cta"><a class="dl-pill dl-pill--accent" href="#booking">{cta.book}</a><span class="dl-cta__note">{cta.note}</span></div>
   </div>
 </section>
 
 <style>
   .dp__stage { position: relative; min-height: 100vh; min-height: 100svh; box-sizing: border-box; display: grid; align-content: center; gap: clamp(24px, 3vw, 44px); padding: calc(var(--header-h, 72px) + 28px) 0 40px; overflow: hidden; }
-  .dp__head { padding: 0 var(--gutter); }
+  .dp__head, .dp__cta { padding: 0 var(--gutter); }
   .dp__track { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: 16px; padding: 0 var(--gutter); }
   .dp__card { display: grid; align-content: start; gap: 10px; min-width: 0; }
   .dp__card figure { margin: 0 0 6px; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; }

@@ -41,6 +41,8 @@ section[data-theme='light'] .dl-eyebrow { color: var(--ink-2); }
 .dl-pill--dark:hover { background: var(--accent); color: #fff; }
 .dl-pill--accent { background: var(--accent); color: #fff; }
 .dl-pill--accent:hover { background: var(--accent-deep); }
+/* the small promise next to a block's «Записатися» (client, 2026-12-14: a call to action on every block) */
+.dl-cta__note { margin-left: 10px; font-size: 13px; opacity: 0.7; }
 .dl-pill--ghost { background: rgb(255 255 255 / 0.08); color: var(--cream); box-shadow: inset 0 0 0 1px var(--glass-line); backdrop-filter: blur(12px); }
 .dl-round { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--dk); color: var(--cream); transition: transform 0.45s var(--ease-out), background 0.35s; }
 .dl-round svg { width: 20px; height: 20px; }

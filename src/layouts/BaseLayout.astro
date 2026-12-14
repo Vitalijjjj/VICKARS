@@ -1,6 +1,7 @@
 ---
 import '@/styles/global.css';
 import LiquidGlassHeader from '@/components/header/LiquidGlassHeader.astro';
+import ContactFab from '@/components/proto/blocks/ContactFab.astro';
 import { locales, localePath, useTranslations, type Locale } from '@/i18n/ui';
 import { srcset } from '@/lib/img';
 import interCyr from '@fontsource-variable/inter-tight/files/inter-tight-cyrillic-wght-normal.woff2?url';
@@ -39,5 +40,6 @@ const htmlLang = { uk: 'uk', ru: 'ru', el: 'el', en: 'en' }[locale];
     <main id="main">
       <slot />
     </main>
+    <ContactFab locale={locale} />
   </body>
 </html>

@@ -9,6 +9,10 @@ export interface CaseMedia {
   image?: string;
   /** a real «before» shot of the same frame as `image`; without it the card mocks «before» with a grime filter */
   before?: string;
+  /** vertical 4:5 versions of `image` / `before` for phones (≤ 720 px), shown in the pop-up's big comparison —
+   *  the photographer shoots every frame twice, horizontal and vertical (brief: materials/working/review/TZ_fotograf_kejsy.html) */
+  imageV?: string;
+  beforeV?: string;
 }
 
 /** Lamborghini Urus — «Урус мюнхен 2» (client, 2026-12-03): a 10 s film + 16 photos (one duplicate dropped). */

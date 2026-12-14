@@ -189,6 +189,22 @@ map: `config/cases.ts → caseMedia` (`before` + `image`); a case without `befor
 filter. The note under the cases says they are illustrations to be replaced by real photos of real jobs before launch.
 The home page shows the body wash and the studio's four services.
 
+### Selling order, a call to action on every block, the contact button (2026-12-14)
+
+- **Order.**
+  - Home: self-wash → four directions → cases → tickets → reviews → «Що ви отримаєте» → «Перший на Кіпрі» → garage → protection → quiz → journal → map + footer.
+  - Direction pages: hero → cases → process → tickets → reviews → benefits → story → protection → quiz → journal → map.
+- **Booking links.** Every block ends with a red «Записатися» (`dl-pill--accent`, `href="#booking"`).
+  - The self-wash gets «Маршрут» instead.
+  - Copy lives in `sectionsCopy[locale].cta`.
+  - The booking pop-up's document listener (Tariffs) opens any `#booking` link outside the tickets. A link that carries `data-tf-pick` (a case card) opens with that ticket.
+- **Contact button.** `blocks/ContactFab.astro` is rendered from BaseLayout on desktop only (> 900 px).
+  - It is a red round phone button that opens a card: leave a request · WhatsApp · Viber · call.
+  - It steps aside while the map panel (`#contacts`) is on screen.
+  - On a page without the booking pop-up, «Залишити заявку» leads to the home page's tickets.
+- **Case photos for phones.** `CaseMedia.imageV` / `beforeV` hold vertical 4:5 versions, used by the pop-up's big comparison at ≤ 720 px.
+  - Photographer brief: `materials/working/review/TZ_fotograf_kejsy.html` and its PDF (gitignored).
+
 ### Reviews: compact
 `blocks/Reviews.astro` (client, 2026-12-07): about 0.6 of a screen — smaller Google-style cards (300 px, three lines of
 text, the owner's reply in two), a smaller score row, no «helpful / share» row; phones swipe (no arrows) and keep just

@@ -1,11 +1,13 @@
 ---
 /** «Перший на Кіпрі, детейлінг, що дарує час» — statement over a depth collage (moved from the home page). */
 import { dirBlocksCopy } from '@/i18n/directions';
+import { sectionsCopy } from '@/i18n/sections';
 import { localePath, type Locale } from '@/i18n/ui';
 /** `visit` = where «Як проходить візит» leads: by default the car-wash page's process steps */
 interface Props { locale?: Locale; visit?: string }
 const locale = Astro.props.locale ?? 'uk';
 const t = dirBlocksCopy[locale].story;
+const cta = sectionsCopy[locale].cta;
 const visit = Astro.props.visit ?? localePath(locale, '/levels/car-wash/#process');
 const m = '/media/';
 const img = (n: string, sm = false) => `${m}${n}${sm ? '-sm' : ''}.webp`;
@@ -35,7 +37,7 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
         {t.lines.map((l) => <span class="ln"><span set:html={l} /></span>)}
       </h2>
       <div class="dl-cta" data-up>
-        <a class="dl-pill" href={visit}>{t.cta}</a><a class="dl-round" href={visit} aria-label={t.cta} set:html={arrow} />
+        <a class="dl-pill dl-pill--accent" href="#booking">{cta.book}</a><a class="dl-pill dl-pill--ghost" href={visit}>{t.cta}</a>
       </div>
       <p class="dl-lead" data-up>{t.lead}</p>
     </div>

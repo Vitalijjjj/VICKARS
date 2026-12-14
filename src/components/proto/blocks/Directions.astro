@@ -6,9 +6,11 @@
  *  photo first (client, 2026-12-07). Words: i18n/directions.ts. */
 import { dirCopy, dirBlocksCopy, type DirSlug } from '@/i18n/directions';
 import { localePath, type Locale } from '@/i18n/ui';
+import { sectionsCopy } from '@/i18n/sections';
 interface Props { locale?: Locale }
 const locale = Astro.props.locale ?? 'uk';
 const t = dirBlocksCopy[locale].directions;
+const cta = sectionsCopy[locale].cta;
 const m = '/media/';
 const img = (n: string, sm = false) => `${m}${n}${sm ? '-sm' : ''}.webp`;
 const floors: [string, DirSlug, string][] = [
@@ -46,7 +48,7 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
               <p class="dl-body">{d.lead}</p>
               <ul class="dl-facts">{d.facts.map(([b, f]) => <li><b>{b}</b><span>{f}</span></li>)}</ul>
               <ol class="dl-steps">{d.steps.map(([s]) => <li>{s}</li>)}</ol>
-              <div class="dl-cta"><a class="dl-pill dl-pill--dark" href={href}>{t.more}</a><a class="dl-round" href={href} aria-label={d.title} set:html={arrow} /></div>
+              <div class="dl-cta">{slug !== 'self-wash' && <a class="dl-pill dl-pill--accent" href="#booking">{cta.book}</a>}<a class="dl-pill dl-pill--dark" href={href}>{t.more}</a><a class="dl-round" href={href} aria-label={d.title} set:html={arrow} /></div>
             </div>
           </article>
         );

@@ -14,6 +14,7 @@ import { localePath, type Locale } from '@/i18n/ui';
 interface Props { ctaLabel?: string; ctaHref?: string; locale?: Locale }
 const { locale = 'uk' } = Astro.props;
 const c = sectionsCopy[locale].selfWash;
+const route = sectionsCopy[locale].contacts.route;
 const { ctaLabel = c.cta, ctaHref = localePath(locale, '/levels/self-wash/') } = Astro.props;
 const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // [name, caption, programme colour, icon]
@@ -59,7 +60,7 @@ const ic: Record<string, string> = {
 
     <div class="swk__head">
       <h2 class="dl-display dl-display--m"><span set:html={c.end[0]} /><span set:html={c.end[1]} /></h2>
-      <div class="dl-cta"><a class="dl-pill" href={ctaHref}>{ctaLabel}</a><a class="dl-round" href={ctaHref} aria-label={ctaLabel} set:html={arrow} /></div>
+      <div class="dl-cta"><a class="dl-pill dl-pill--accent" href="#contacts">{route}</a><a class="dl-pill" href={ctaHref}>{ctaLabel}</a></div>
     </div>
   </div>
 </section>

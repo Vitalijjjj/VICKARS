@@ -89,14 +89,16 @@ const benefits = t.benefits.map(([a, b], i) => [a, b, d.icons[i]] as [string, st
     <Ambience />
     <DirHero code={d.code} title={t.title} lead={t.lead} image={d.image} video={d.video} facts={t.facts} cta={tb.book} />
     {d.intro === 'self' && <SelfWashScrub ctaLabel={tb.pickPack} ctaHref="#pricing" locale={locale} />}
-    {d.story && <Story locale={locale} />}
+    <!-- selling order (client, 2026-12-14): offer → proof (cases) → how it goes → price → reviews → standard →
+         who we are → help to choose → tips → where we are; every block ends with «Записатися» -->
     {cases && <Cases cases={cases} isNew={false} locale={locale} />}
     {d.process !== false && <DirProcess steps={steps} isNew={false} locale={locale} />}
+    <Tariffs only={d.tariffs} isNew={false} locale={locale} />
+    <Reviews isNew={false} locale={locale} />
+    {d.benefits !== false && <Benefits items={benefits} isNew={false} locale={locale} />}
+    {d.story && <Story locale={locale} />}
     {d.protect && <Protect locale={locale} />}
     {d.quiz && <Quiz locale={locale} />}
-    <Tariffs only={d.tariffs} isNew={false} locale={locale} />
-    {d.benefits !== false && <Benefits items={benefits} isNew={false} locale={locale} />}
-    <Reviews isNew={false} locale={locale} />
     {d.journal && <Journal locale={locale} />}
     <!-- map + footer = one panel at the end of the page (client, 2026-12-07) -->
     <ContactsMap isNew={false} locale={locale}><GlassFooter panel locale={locale} /></ContactsMap>

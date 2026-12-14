@@ -461,7 +461,8 @@ const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : null; 
       if (!done.hidden) { form.reset(); digits = ''; setCountry('CY'); render(); }   // a new request after a sent one
       form.hidden = false; done.hidden = true;
       if (a?.dataset.tfPick) {
-        const [, name] = a.dataset.tfPick.split(' · ');
+        const [, ...rest] = a.dataset.tfPick.split(' · ');   // a case name may hold « · » itself («Кузов · після зими»)
+        const name = rest.join(' · ');
         pack.value = a.dataset.tfPick;
         dlg.querySelector('[data-bk-name]')!.textContent = name;
         dlg.querySelector('[data-bk-dir]')!.textContent = a.dataset.tfPick.split(' · ')[0] ?? '';
@@ -486,11 +487,12 @@ const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : null; 
       if (!a.closest('[data-tk]')?.classList.contains('is-on')) return;   // back ticket: just pulled out
       e.preventDefault(); open(a);
     }));
-    // every «Записатися» on the page (header CTA etc.) → the same pop-up
+    // every «Записатися» on the page (header CTA, block CTAs, case cards, contact button) → the same pop-up;
+    // a link outside the tickets that carries data-tf-pick (a case card, a direction) opens it with that ticket
     document.addEventListener('click', (e) => {
       const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href$="#booking"]');
-      if (!a || a.hasAttribute('data-tf-pick')) return;
-      e.preventDefault(); open();
+      if (!a || (a.hasAttribute('data-tf-pick') && tf.contains(a))) return;
+      e.preventDefault(); open(a);
     });
     // close with a short exit (on phones the sheet slides back down)
     const card = dlg.querySelector<HTMLElement>('[data-bk-card]')!;

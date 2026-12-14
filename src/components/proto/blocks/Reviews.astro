@@ -7,6 +7,7 @@ import type { Locale } from '@/i18n/ui';
 interface Props { isNew?: boolean; locale?: Locale }
 const { isNew = true, locale = 'uk' } = Astro.props;
 const c = sectionsCopy[locale].reviews;
+const cta = sectionsCopy[locale].cta;
 const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=34.7224344,33.0291954';
 // [initial, avatar colour, name, local-guide line, when, text, owner reply?] — the review texts stay in the language
 // they were written in (as Google shows them); the Google UI around them (guide line, date) follows the page locale
@@ -61,12 +62,14 @@ const next = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5
   </div>
 
   <div class="rv__dots" data-rv-dots>{reviews.map((_, i) => <button type="button" class:list={{ 'is-on': i === 0 }} aria-label={`${c.dot} ${i + 1}`} data-rv-dot={i}></button>)}</div>
+  <div class="dl-cta rv__cta" data-up><a class="dl-pill dl-pill--accent" href="#booking">{cta.book}</a><span class="dl-cta__note">{cta.note}</span></div>
   <p class="rv__note pt-draft">{c.draft}</p>
 </section>
 
 <style>
   /* compact (client, 2026-12-07): tighter section, smaller cards, three lines of text, no «helpful / share» row */
   .rv { position: relative; display: grid; gap: 20px; padding-right: 0; padding-top: 40px; padding-bottom: 28px; }
+  .rv__cta { padding-right: var(--gutter); }
   .rv__head { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-right: var(--gutter); flex-wrap: wrap; }
   .rv__sum { display: flex; align-items: center; gap: 16px; }
   .rv__g { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: #fff; }

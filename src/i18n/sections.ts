@@ -50,6 +50,11 @@ export interface SectionsCopy {
   place: { eyebrow: string; title: string };
   /** phone bottom bar (BottomNav): the key home sections + booking + WhatsApp */
   bnav: { aria: string; services: string; pricing: string; book: string; contacts: string; whatsapp: string };
+  /** calls to action added to every block (client, 2026-12-14) + the desktop contact button (ContactFab) */
+  cta: {
+    book: string; inspect: string; same: string; price: string; note: string;
+    fab: string; fabTitle: string; request: string; call: string; close: string;
+  };
   footer: {
     tagline: string;   // HTML (<br />)
     cols: [title: string, links: [label: string, href: string][]][];
@@ -150,6 +155,11 @@ const uk: SectionsCopy = {
   },
   place: { eyebrow: 'Детейлінг-центр · Лімасол', title: '<small>Перший</small> на Кіпрі' },
   bnav: { aria: 'Швидка навігація', services: 'Напрямки', pricing: 'Тарифи', book: 'Запис', contacts: 'Контакти', whatsapp: 'WhatsApp' },
+  cta: {
+    book: 'Записатися', inspect: 'Записатися на огляд', same: 'Хочу так само', price: 'Дізнатися ціну',
+    note: 'Передзвонимо за 15 хвилин',
+    fab: 'Зв’язатися з нами', fabTitle: 'Як вам зручніше?', request: 'Залишити заявку', call: 'Подзвонити', close: 'Закрити',
+  },
   footer: {
     tagline: 'Преміум-мийка<br />та детейлінг',
     cols: [
@@ -254,6 +264,11 @@ const ru: SectionsCopy = {
   },
   place: { eyebrow: 'Детейлинг-центр · Лимасол', title: '<small>Первый</small> на Кипре' },
   bnav: { aria: 'Быстрая навигация', services: 'Услуги', pricing: 'Тарифы', book: 'Запись', contacts: 'Контакты', whatsapp: 'WhatsApp' },
+  cta: {
+    book: 'Записаться', inspect: 'Записаться на осмотр', same: 'Хочу так же', price: 'Узнать цену',
+    note: 'Перезвоним за 15 минут',
+    fab: 'Связаться с нами', fabTitle: 'Как вам удобнее?', request: 'Оставить заявку', call: 'Позвонить', close: 'Закрыть',
+  },
   footer: {
     tagline: 'Премиум-мойка<br />и детейлинг',
     cols: [
@@ -358,6 +373,11 @@ const el: SectionsCopy = {
   },
   place: { eyebrow: 'Κέντρο detailing · Λεμεσός', title: '<small>Το πρώτο</small> στην Κύπρο' },
   bnav: { aria: 'Γρήγορη πλοήγηση', services: 'Υπηρεσίες', pricing: 'Τιμές', book: 'Ραντεβού', contacts: 'Επαφή', whatsapp: 'WhatsApp' },
+  cta: {
+    book: 'Κλείστε ραντεβού', inspect: 'Ραντεβού για έλεγχο', same: 'Θέλω κι εγώ', price: 'Μάθετε την τιμή',
+    note: 'Σας καλούμε σε 15 λεπτά',
+    fab: 'Επικοινωνία', fabTitle: 'Πώς σας βολεύει;', request: 'Αφήστε αίτημα', call: 'Καλέστε', close: 'Κλείσιμο',
+  },
   footer: {
     tagline: 'Premium πλύσιμο<br />και detailing',
     cols: [
@@ -462,6 +482,11 @@ const en: SectionsCopy = {
   },
   place: { eyebrow: 'Detailing centre · Limassol', title: '<small>First</small> in Cyprus' },
   bnav: { aria: 'Quick navigation', services: 'Services', pricing: 'Prices', book: 'Book', contacts: 'Contacts', whatsapp: 'WhatsApp' },
+  cta: {
+    book: 'Book now', inspect: 'Book an inspection', same: 'I want the same', price: 'Get a price',
+    note: 'We call back within 15 minutes',
+    fab: 'Contact us', fabTitle: 'How would you like to reach us?', request: 'Leave a request', call: 'Call', close: 'Close',
+  },
   footer: {
     tagline: 'Premium wash<br />and detailing',
     cols: [
