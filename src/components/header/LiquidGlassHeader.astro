@@ -19,6 +19,9 @@ const t = useTranslations(locale);
 // home sections: a plain anchor on the home page, a link back home (then scrolled) from any other page
 const onHome = path === '/';
 const sectionHref = (id: string) => (onHome ? `#${id}` : `${localePath(locale, '/')}#${id}`);
+// a menu item with a page of its own links there; the rest are home-page anchors
+const itemHref = (s: { id: string; href?: string }) => (s.href ? localePath(locale, s.href) : sectionHref(s.id));
+const scrollTo = (s: { id: string; href?: string }) => (s.href ? undefined : s.id);
 // phones: the number and a call button right in the header (client, 2026-12-07)
 const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : null;
 
@@ -44,7 +47,7 @@ import badge from '@/assets/brand/vikcars-badge.svg?raw';
         {primary.map((s) => (
           <li>
             {s.status === 'live' ? (
-              <a class="lgh__link" href={sectionHref(s.id)} data-scroll-to={s.id} data-lgh-hover>
+              <a class="lgh__link" href={itemHref(s)} data-scroll-to={scrollTo(s)} data-lgh-hover>
                 <span class="lgh__roll" data-text={t(s.label)}><span>{t(s.label)}</span></span>
               </a>
             ) : (
@@ -65,7 +68,7 @@ import badge from '@/assets/brand/vikcars-badge.svg?raw';
               {secondary.map((s) => (
                 <li>
                   {s.status === 'live' ? (
-                    <a class="lgh__drop-item" href={sectionHref(s.id)} data-scroll-to={s.id}>{t(s.label)}</a>
+                    <a class="lgh__drop-item" href={itemHref(s)} data-scroll-to={scrollTo(s)}>{t(s.label)}</a>
                   ) : (
                     <span class="lgh__drop-item is-planned" role="link" aria-disabled="true" tabindex="0" data-target={`#${s.id}`}>
                       {t(s.label)}<em class="lgh__soon">{soon}</em>
@@ -125,7 +128,7 @@ import badge from '@/assets/brand/vikcars-badge.svg?raw';
             {items.map((s) => (
               <li>
                 {s.status === 'live' ? (
-                  <a class="lgh__sheet-link" href={sectionHref(s.id)} data-scroll-to={s.id}>{t(s.label)}</a>
+                  <a class="lgh__sheet-link" href={itemHref(s)} data-scroll-to={scrollTo(s)}>{t(s.label)}</a>
                 ) : (
                   <span class="lgh__sheet-link is-planned" role="link" aria-disabled="true" tabindex="0" data-target={`#${s.id}`}>
                     {t(s.label)}<em class="lgh__soon">{soon}</em>

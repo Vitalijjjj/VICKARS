@@ -1,0 +1,45 @@
+---
+/** Privacy and cookie policy (client, 2026-12-17: linked from the footer). Placeholder until the client sends the
+ *  company details and the policy text; noindex. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import '@/styles/proto.css';
+import Ambience from './blocks/Ambience.astro';
+import GlassFooter from './blocks/GlassFooter.astro';
+import { business } from '@/config/business';
+import { homeExtra } from '@/i18n/home-extra';
+import { localePath, type Locale } from '@/i18n/ui';
+interface Props { locale: Locale; kind: 'privacy' | 'cookies' }
+const { locale, kind } = Astro.props;
+const t = homeExtra[locale].legal;
+const title = kind === 'privacy' ? t.privacy : t.cookies;
+---
+
+<BaseLayout locale={locale} path={`/${kind}/`} title={`${title} — VIK Cars`} noindex>
+  <div class="dl" data-pt>
+    <Ambience />
+    <section class="lp dl-sec" data-bg="#f6e4d6" data-theme="light">
+      <h1 class="dl-display dl-display--m">{title}</h1>
+      <dl class="lp__facts">
+        <dt>{t.company}</dt><dd>{business.legalName ?? <i class="pt-draft">{t.draft}</i>}</dd>
+        <dt>{t.vat}</dt><dd>{business.vat ?? <i class="pt-draft">—</i>}</dd>
+      </dl>
+      <p class="lp__note"><span class="pt-draft">{t.pageDraft}</span></p>
+      <a class="dl-pill dl-pill--accent" href={localePath(locale, '/')}>{t.back}</a>
+    </section>
+    <GlassFooter locale={locale} />
+  </div>
+</BaseLayout>
+
+<style>
+  .lp { display: grid; justify-items: center; align-content: center; gap: 28px; min-height: 70vh; padding: calc(var(--header-h, 72px) + 80px) var(--gutter) 80px; text-align: center; color: var(--ink); }
+  .lp h1 { margin: 0; max-width: 20ch; font-size: clamp(2.2rem, 1rem + 3.6vw, 4.6rem); line-height: 1.02; }
+  .lp__facts { display: grid; grid-template-columns: auto auto; gap: 8px 18px; margin: 0; font-size: 17px; text-align: left; }
+  .lp__facts dt { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); align-self: center; }
+  .lp__facts dd { margin: 0; }
+  .lp__note { margin: 0; max-width: 46ch; }
+</style>
+
+<script>
+  import { initProto } from '@/scripts/proto';
+  initProto();
+</script>

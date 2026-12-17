@@ -10,15 +10,17 @@ import type { Locale } from '@/i18n/ui';
 import type { CaseMedia } from '@/config/cases';
 /** A case is a before/after shot (`image`) and/or a real project with a film and photos (`film`, `gallery`). */
 type Case = { name: string; service: string; time: string; note: string; draft?: boolean } & CaseMedia;
-interface Props { cases: Case[]; isNew?: boolean; locale?: Locale }
+/** `title` / `lead`: the home page heads the cases with «Гараж від VIK» and its text (client, 2026-12-17) */
+interface Props { cases: Case[]; isNew?: boolean; locale?: Locale; title?: string; lead?: string }
 /** brand (bold) + the rest of the name; two-word brands first so «Range Rover» stays whole */
 const BRANDS = ['Range Rover', 'Lamborghini', 'Porsche', 'Mercedes', 'BMW', 'Ferrari', 'Bentley', 'Rolls-Royce', 'Aston Martin', 'McLaren', 'Audi', 'Tesla'];
 const split = (name: string) => {
   const b = BRANDS.find((x) => name.startsWith(x)) ?? name.split(' ')[0];
   return [b, name.slice(b.length).replace(/^\s*·?\s*/, '')] as const;
 };
-const { cases, isNew = true, locale = 'uk' } = Astro.props;
+const { cases, isNew = true, locale = 'uk', lead } = Astro.props;
 const t = dirBlocksCopy[locale].cases;
+const title = Astro.props.title ?? t.title;
 const book = dirBlocksCopy[locale].book;
 const list = cases.map((c) => {
   const [brand, rest] = split(c.name);
@@ -36,7 +38,10 @@ const cam = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" w
     <filter id="grime"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="4" /><feColorMatrix values="0 0 0 0 0.33  0 0 0 0 0.27  0 0 0 0 0.2  0 0 0 0.95 0" /><feComposite in2="SourceGraphic" operator="in" /><feBlend in="SourceGraphic" mode="multiply" /></filter>
   </svg>
   <header class="cs__head">
-    <h2 class="dl-serif" data-up set:html={t.title} />
+    <div class="cs__title">
+      <h2 class="dl-serif" data-up set:html={title} />
+      {lead && <p class="cs__lead" data-up>{lead}</p>}
+    </div>
     <div class="cs__nav" data-up>
       <button type="button" aria-label={t.prev} data-cs-prev set:html={arrowL} />
       <button type="button" aria-label={t.next} data-cs-next set:html={arrowR} />
@@ -123,6 +128,9 @@ const cam = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" w
 <style>
   .cs__head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: clamp(28px, 3.4vw, 48px); }
   .cs__head h2 :global(em) { font-style: italic; font-weight: 200; color: var(--accent); }
+  .cs__head h2 :global(small) { font-size: 0.5em; font-weight: 300; font-style: italic; vertical-align: 0.5em; }
+  .cs__title { display: grid; gap: 14px; }
+  .cs__lead { max-width: 52ch; margin: 0; font-size: clamp(15px, 14px + 0.3vw, 18px); line-height: 1.5; color: var(--ink-2); }
   .cs__nav { display: flex; gap: 8px; }
   .cs__nav button { display: grid; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 50%; color: var(--ink); background: rgb(36 28 23 / 0.07); cursor: pointer; transition: background 0.3s, color 0.3s, opacity 0.3s; }
   .cs__nav button:hover { color: var(--cream); background: var(--dk); }

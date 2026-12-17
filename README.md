@@ -189,6 +189,27 @@ map: `config/cases.ts → caseMedia` (`before` + `image`); a case without `befor
 filter. The note under the cases says they are illustrations to be replaced by real photos of real jobs before launch.
 The home page shows the body wash and the studio's four services.
 
+### Client edits of 2026-12-17: a shorter home page, two wash tariffs, club cards, a simpler booking form
+
+- **Home order:** hero (the building) → «Перший на Кіпрі» (out of the VIK shield, now exactly one screen: nothing is
+  pinned and the «Ласкаво просимо» line is gone) → tariffs with the club cards → detailing → cases under «Гараж від VIK»
+  → self-wash strip → map + footer. The four directions, the self-wash film, the garage marquee, «Що ви отримаєте»,
+  reviews, quiz and journal left the home page; the direction pages keep them.
+- **Wash tariffs** (`blocks/Tariffs.astro`, prices in `business.washPrices`): Classic €60 / 80 / 100 and Classic Plus
+  €90 / 120 / 150 by car size S · M · L, two tickets side by side. The switch «Разова мийка / Клубна карта» shows the
+  Silver · Gold · Black cards instead (terms to come, marked draft). What each tariff includes is a draft too.
+  Any link to `#cards` (menu, footer) switches to the cards. Copy: `i18n/home-extra.ts`.
+- **Booking pop-up:** title «Запис», name + phone, chips мийка / детейлінг / клубна карта (preselected from the ticket or
+  the page), the comment behind «+ Додати коментар», messengers as before.
+- **Detailing block** (`blocks/Protect.astro`, `#detailing`): the protection heading with five tiles — PPF, кераміка,
+  полірування, тонування, тюнінг — to the detailing page (on that page, to its tickets).
+- **Self-wash strip** (`blocks/SelfWashStrip.astro`): a 6 s, 1 MB clip from the client's machine film, one line and
+  «Детальніше» to the self-wash page.
+- **Menu** (`config/site.ts`): Мийка · Детейлінг · Клубні карти · Контакти · Ще (самомийка, лаунж, тарифи, кейси). An item
+  with `href` is a page; the rest are home-page anchors. The phone bottom bar's first item is now Детейлінг.
+- **Footer:** company name, VAT (`business.legalName` / `business.vat`, null → draft), links to `/privacy/` and
+  `/cookies/` (placeholder pages in 4 languages, noindex, `components/proto/LegalPage.astro`).
+
 ### Selling order, a call to action on every block, the contact button (2026-12-14)
 
 - **Order: four acts** (reworked the same day: the client found the order scattered).

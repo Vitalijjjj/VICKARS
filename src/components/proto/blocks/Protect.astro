@@ -1,16 +1,31 @@
 ---
-/** «Захист від кіпрського сонця, солі і пилу» — line-art ornament section (moved from home). */
+/** «Захист від кіпрського сонця, солі і пилу» — the detailing block (client, 2026-12-17): the heading stays, under it
+ *  five tiles (PPF · кераміка · полірування · тонування · тюнінг); a tile leads to the detailing page
+ *  (`tilesHref`; on that page itself, to its tickets). Line-art ornament behind. */
 import { dirBlocksCopy } from '@/i18n/directions';
 import { sectionsCopy } from '@/i18n/sections';
-import type { Locale } from '@/i18n/ui';
-interface Props { locale?: Locale }
-const t = dirBlocksCopy[Astro.props.locale ?? 'uk'].protect;
-const cta = sectionsCopy[Astro.props.locale ?? 'uk'].cta;
+import { homeExtra } from '@/i18n/home-extra';
+import { localePath, type Locale } from '@/i18n/ui';
+interface Props { locale?: Locale; tilesHref?: string }
+const locale = Astro.props.locale ?? 'uk';
+const t = dirBlocksCopy[locale].protect;
+const d = homeExtra[locale].detailing;
+const cta = sectionsCopy[locale].cta;
+const tilesHref = Astro.props.tilesHref ?? localePath(locale, '/levels/detailing-studio/');
 const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const I = (p: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+// PPF (a shield) · ceramic (a drop) · polishing (a sparkle) · tint (a window) · tuning (a wrench)
+const icons = [
+  I('<path d="M12 3l7 3v5.5c0 4.4-3 7.9-7 9.5-4-1.6-7-5.1-7-9.5V6z"/><path d="M9 12l2 2 4-4"/>'),
+  I('<path d="M12 3.5s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/><path d="M9.2 15.2a3 3 0 0 0 2.8 2.8"/>'),
+  I('<path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/><path d="M18.5 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>'),
+  I('<path d="M4 18V9.5L9 5h11v13z"/><path d="M4 12h16"/><path d="M8 15h3" />'),
+  I('<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.4 2.4-2.6-.4-.4-2.6z"/>'),
+];
 ---
 
   <!-- ============================================================ 7 · protection: line-art ornament (light → dark) -->
-  <section class="dl-protect" data-bg="#151a19" data-theme="dark">
+  <section class="dl-protect" id="detailing" data-bg="#151a19" data-theme="dark">
     <svg class="dl-ornament" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-ornament>
       <g fill="none" stroke="currentColor" stroke-width="1.2">
         <circle cx="720" cy="300" r="70" /><circle cx="720" cy="300" r="110" stroke-dasharray="3 9" />
@@ -27,7 +42,16 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
       <h2 class="dl-display" data-lines>
         {t.lines.map((l) => <span class="ln"><span set:html={l} /></span>)}
       </h2>
-      <div class="dl-cta dl-cta--c" data-up><a class="dl-pill dl-pill--accent" href="#booking">{cta.inspect}</a><a class="dl-pill dl-pill--mint" href="#pricing">{t.cta}</a></div>
+      <ul class="dl-protect__tiles" data-up>
+        {d.tiles.map(([name, text], i) => (
+          <li><a class="dpt" href={tilesHref}>
+            <span class="dpt__ico" set:html={icons[i]} />
+            <b>{name}</b><span class="dpt__txt">{text}</span>
+            <span class="dpt__go" set:html={arrow} />
+          </a></li>
+        ))}
+      </ul>
+      <div class="dl-cta dl-cta--c" data-up><a class="dl-pill dl-pill--accent" href="#booking">{cta.inspect}</a><a class="dl-pill dl-pill--mint" href={tilesHref}>{d.more}</a></div>
     </div>
   </section>
 
@@ -39,6 +63,32 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.
   .dl-protect .dl-display { color: var(--mint); }
 
   .dl-protect .dl-eyebrow { text-align: center; }
+  .dl-protect__in .dl-display { font-size: clamp(2.6rem, 1rem + 5vw, 6.6rem); }
+  /* five glass tiles, each to the detailing page */
+  .dl-protect__tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; width: min(1180px, 100%); margin: 0 auto; padding: 0; list-style: none; }
+  .dpt {
+    position: relative; display: grid; align-content: start; gap: 6px; height: 100%; min-height: 168px; padding: 20px 18px 18px; border-radius: 20px; color: var(--cream);
+    background: linear-gradient(140deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03)), rgb(21 26 25 / 0.35);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), inset 0 0 0 1px rgb(223 243 228 / 0.14);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s, box-shadow 0.3s;
+  }
+  .dpt:hover { transform: translateY(-4px); background: linear-gradient(140deg, rgb(223 243 228 / 0.2), rgb(223 243 228 / 0.06)), rgb(21 26 25 / 0.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), inset 0 0 0 1px rgb(223 243 228 / 0.35); }
+  .dpt__ico { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 10px; border-radius: 14px; color: var(--dk); background: var(--mint); }
+  .dpt__ico :global(svg) { width: 22px; height: 22px; }
+  .dpt b { font-size: 20px; font-weight: 600; letter-spacing: -0.03em; }
+  .dpt__txt { font-size: 14px; line-height: 1.4; color: rgb(244 230 216 / 0.72); padding-right: 18px; }
+  .dpt__go { position: absolute; right: 16px; top: 22px; width: 18px; height: 18px; color: var(--mint); opacity: 0.7; transition: transform 0.3s, opacity 0.3s; }
+  .dpt:hover .dpt__go { transform: translateX(3px); opacity: 1; }
+  @media (max-width: 1000px) { .dl-protect__tiles { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 640px) {
+    .dl-protect__tiles { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .dl-protect__tiles li:last-child { grid-column: 1 / -1; }
+    .dpt { min-height: 0; padding: 16px 14px; }
+    .dpt__ico { width: 38px; height: 38px; margin-bottom: 6px; }
+    .dpt b { font-size: 17px; }
+    .dpt__txt { font-size: 13px; }
+  }
 </style>
 
 <script>

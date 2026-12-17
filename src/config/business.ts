@@ -20,6 +20,13 @@ export const business = {
   telegram: 'https://t.me/+35799571407' as string | null,
   viber: 'viber://chat?number=%2B35799571407' as string | null,
 
+  /** company details for the footer (client will send) — null shows a draft placeholder */
+  legalName: null as string | null,
+  vat: null as string | null,
+
+  /** hand-wash tariffs (client, 2026-12-17), EUR by car size S · M · L */
+  washPrices: { classic: [60, 80, 100], classicPlus: [90, 120, 150] } as Record<'classic' | 'classicPlus', [number, number, number]>,
+
   /** prices per service (EUR) — null shows "price on request / soon" */
   prices: {
     handWash: null as number | null,

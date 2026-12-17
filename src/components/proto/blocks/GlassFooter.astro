@@ -6,6 +6,7 @@ import badge from '@/assets/brand/vikcars-badge.svg?raw';
 import { business } from '@/config/business';
 import { srcset } from '@/lib/img';
 import { dirBlocksCopy } from '@/i18n/directions';
+import { homeExtra } from '@/i18n/home-extra';
 import { locales, localeLabel, localePath, type Locale } from '@/i18n/ui';
 interface Props { image?: string; locale?: Locale; panel?: boolean }
 const { image = '/media/level-lounge-showroom-v2.webp', locale = 'uk', panel = false } = Astro.props;
@@ -13,6 +14,7 @@ const t = dirBlocksCopy[locale].footer;
 const href = (h: string) => (h.startsWith('/') ? localePath(locale, h) : h);
 // this page in the other languages: the path without its locale prefix
 const here = Astro.url.pathname.replace(/^\/(ru|el|en)(?=\/)/, '') || '/';
+const legal = homeExtra[locale].legal;
 const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : '#';
 ---
 
@@ -25,7 +27,7 @@ const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : '#';
       <small>{t.hours}</small><span>{t.daily} {business.hours}</span>
       <small>{t.address}</small><a href={business.mapsUrl ?? '#'} target="_blank" rel="noopener">{t.addressValue}</a>
     </div>
-    <div class="gf__bar"><span>© 2026 VIK Cars</span><span class="gf__langs">{locales.map((l, i) => <>{i > 0 && ' · '}<a href={localePath(l, here)} hreflang={l} aria-current={l === locale ? 'true' : undefined}>{localeLabel[l]}</a></>)}</span></div>
+    <div class="gf__bar"><span class="gf__legal"><span>© 2026 {business.legalName ?? <i class="pt-draft">{legal.company}</i>}</span><span>{legal.vat} {business.vat ?? <i class="pt-draft">—</i>}</span><a href={localePath(locale, '/privacy/')}>{legal.privacy}</a><a href={localePath(locale, '/cookies/')}>{legal.cookies}</a></span><span class="gf__langs">{locales.map((l, i) => <>{i > 0 && ' · '}<a href={localePath(l, here)} hreflang={l} aria-current={l === locale ? 'true' : undefined}>{localeLabel[l]}</a></>)}</span></div>
   </footer>
 ) : (
 <section class="gf" data-bg="#151a19" data-theme="dark" data-gf>
@@ -38,7 +40,7 @@ const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : '#';
       <small>{t.hours}</small><span>{t.daily} {business.hours}</span>
       <small>{t.address}</small><a href={business.mapsUrl ?? '#'} target="_blank" rel="noopener">{t.addressValue}</a>
     </div>
-    <div class="gf__bar"><span>© 2026 VIK Cars</span><span class="gf__langs">{locales.map((l, i) => <>{i > 0 && ' · '}<a href={localePath(l, here)} hreflang={l} aria-current={l === locale ? 'true' : undefined}>{localeLabel[l]}</a></>)}</span></div>
+    <div class="gf__bar"><span class="gf__legal"><span>© 2026 {business.legalName ?? <i class="pt-draft">{legal.company}</i>}</span><span>{legal.vat} {business.vat ?? <i class="pt-draft">—</i>}</span><a href={localePath(locale, '/privacy/')}>{legal.privacy}</a><a href={localePath(locale, '/cookies/')}>{legal.cookies}</a></span><span class="gf__langs">{locales.map((l, i) => <>{i > 0 && ' · '}<a href={localePath(l, here)} hreflang={l} aria-current={l === locale ? 'true' : undefined}>{localeLabel[l]}</a></>)}</span></div>
   </footer>
 </section>
 )}
@@ -66,6 +68,11 @@ const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : '#';
   .gf__contact small:first-child { margin-top: 0; }
   .gf__contact a, .gf__contact span { font-size: 22px; letter-spacing: -0.02em; }
   .gf__bar { grid-column: 1 / -1; display: flex; justify-content: space-between; padding-top: 18px; border-top: 1px solid rgb(255 255 255 / 0.16); font-size: 12px; color: rgb(255 255 255 / 0.6); }
+  .gf__legal { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .gf__legal a { color: inherit; border-bottom: 1px solid rgb(255 255 255 / 0.25); transition: color 0.3s; }
+  .gf__legal a:hover { color: #fff; }
+  .gf__legal .pt-draft { color: inherit; }
+  @media (max-width: 900px) { .gf__bar { flex-direction: column; gap: 10px; } }
   .gf__langs a { color: inherit; transition: color 0.3s; }
   .gf__langs a:hover, .gf__langs a[aria-current] { color: #fff; }
   /* panel: the lower part of the map panel; the glass fades in over the map's last 100 px */

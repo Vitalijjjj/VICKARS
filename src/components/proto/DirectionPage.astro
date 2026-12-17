@@ -98,7 +98,7 @@ const benefits = t.benefits.map(([a, b], i) => [a, b, d.icons[i]] as [string, st
     <Tariffs only={d.tariffs} isNew={false} locale={locale} />
     {d.benefits !== false && <Benefits items={benefits} isNew={false} locale={locale} />}
     <Reviews isNew={false} locale={locale} />
-    {d.protect && <Protect locale={locale} />}
+    {d.protect && <Protect locale={locale} tilesHref="#pricing" />}
     {d.quiz && <Quiz locale={locale} />}
     {d.journal && <Journal locale={locale} />}
     <!-- map + footer = one panel at the end of the page (client, 2026-12-07) -->

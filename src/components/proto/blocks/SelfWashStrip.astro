@@ -1,0 +1,48 @@
+---
+/**
+ * Самомийка as a narrow strip before the map (client, 2026-12-17): a short muted clip, one line and «Детальніше»
+ * to the self-wash page. Clip: 6 s from the client's touchless-machine film (materials/working/wash-video), 1280×480.
+ * The clip loads and plays only while the strip is near the screen.
+ */
+import { homeExtra } from '@/i18n/home-extra';
+import { localePath, type Locale } from '@/i18n/ui';
+interface Props { locale?: Locale }
+const { locale = 'uk' } = Astro.props;
+const t = homeExtra[locale].strip;
+const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+---
+
+<section class="sws" id="self-wash" data-bg="#1d1815" data-theme="dark" data-sws>
+  <video class="sws__v" data-src="/media/selfwash-strip.mp4" poster="/media/selfwash-strip-poster.webp" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+  <i class="sws__shade" aria-hidden="true"></i>
+  <div class="sws__in">
+    <p class="sws__line">{t.line}</p>
+    <a class="dl-pill dl-pill--accent sws__more" href={localePath(locale, '/levels/self-wash/')}>{t.more}<span set:html={arrow} /></a>
+  </div>
+</section>
+
+<style>
+  .sws { position: relative; display: grid; align-items: center; min-height: clamp(180px, 22vw, 280px); overflow: hidden; color: var(--cream); background: #111; }
+  .sws__v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .sws__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(17 14 12 / 0.82) 0%, rgb(17 14 12 / 0.55) 45%, rgb(17 14 12 / 0.15) 100%); }
+  .sws__in { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px var(--gutter); }
+  .sws__line { margin: 0; max-width: 28ch; font-size: clamp(1.5rem, 1rem + 1.6vw, 2.6rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em; }
+  .sws__more { flex: none; gap: 10px; }
+  .sws__more :global(svg) { width: 18px; height: 18px; }
+  @media (max-width: 720px) {
+    .sws { min-height: 0; }
+    .sws__in { flex-direction: column; align-items: flex-start; gap: 16px; padding: 34px var(--gutter); }
+    .sws__shade { background: linear-gradient(180deg, rgb(17 14 12 / 0.35), rgb(17 14 12 / 0.8)); }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sws]').forEach((root) => {
+    const v = root.querySelector<HTMLVideoElement>('video')!;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // the poster stays
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { if (!v.src) { v.src = v.dataset.src!; v.load(); } v.play().catch(() => {}); }
+      else v.pause();
+    }, { rootMargin: '30% 0px' }).observe(root);
+  });
+</script>

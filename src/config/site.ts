@@ -15,20 +15,22 @@ export interface HomeSection {
   status: Status;
   group: 'space' | 'service' | 'trust' | 'contact';
   primary?: boolean;     // shown directly in the desktop capsule; others go to "More"
+  /** a page of its own (locale-relative path) instead of a home-page anchor */
+  href?: string;
   /** only on these locales' home pages (all locales run the new design now; kept for future per-locale blocks) */
   locales?: Locale[];
 }
 
-/** Home page sections in page order (block 01 hero has no nav entry). */
+/** The menu (client, 2026-12-17): Мийка · Детейлінг · Клубні карти · Контакти · Ще (самомийка, лаунж, тарифи, кейси). */
 export const homeSections: HomeSection[] = [
-  { id: 'complex',   label: 'nav.complex',   status: 'live', group: 'space',   primary: true }, // hero + interactive building
-  { id: 'self-wash', label: 'nav.selfWash',  status: 'live', group: 'space',   primary: true }, // «Скрол = хвилини»
-  { id: 'services',  label: 'nav.services',  status: 'live', group: 'space' },   // four directions (facts + steps of each floor)
-  { id: 'clients',   label: 'nav.clients',   status: 'live', group: 'trust' },   // «Гараж VIK» (photos are placeholders)
-  { id: 'pricing',   label: 'nav.pricing',   status: 'live', group: 'service', primary: true }, // CTA form + packages
-  { id: 'benefits',  label: 'nav.benefits',  status: 'live', group: 'service' },              // what you get
-  { id: 'reviews',   label: 'nav.reviews',   status: 'live', group: 'trust' },   // Google reviews (sample copy until opening)
-  { id: 'contacts',  label: 'nav.contacts',  status: 'live', group: 'contact', primary: true }, // CTA + contacts + map
+  { id: 'wash',      label: 'nav.wash',      status: 'live', group: 'service', primary: true, href: '/levels/car-wash/' },
+  { id: 'detailing', label: 'nav.detailing', status: 'live', group: 'service', primary: true, href: '/levels/detailing-studio/' },
+  { id: 'cards',     label: 'nav.cards',     status: 'live', group: 'service', primary: true },   // tariffs switched to the club cards
+  { id: 'contacts',  label: 'nav.contacts',  status: 'live', group: 'contact', primary: true },   // map + footer
+  { id: 'self-wash', label: 'nav.selfWash',  status: 'live', group: 'space',   href: '/levels/self-wash/' },
+  { id: 'lounge',    label: 'nav.lounge',    status: 'live', group: 'space',   href: '/levels/lounge-showroom/' },
+  { id: 'pricing',   label: 'nav.pricing',   status: 'live', group: 'service' },
+  { id: 'cases',     label: 'nav.cases',     status: 'live', group: 'trust' },
 ];
 /** sections that exist on this locale's home page */
 export const homeSectionsFor = (locale: Locale) => homeSections.filter((s) => !s.locales || s.locales.includes(locale));

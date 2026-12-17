@@ -3,12 +3,16 @@
  *  (clear / red featured / smoked glass, perforation + notches). Entering the screen, the deck rises and deals:
  *  the side tickets fly out into the fan with a spring, the featured one is pulled out last, a glint runs over
  *  the glass. Click a ticket to pull it out; «Обрати» on the front ticket fills the booking form below.
- *  Prices are null in config/business.ts → "після огляду". `only` pins one direction (direction pages). */
+ *  Prices are null in config/business.ts → "після огляду". `only` pins one direction (direction pages).
+ *  Hand wash (client, 2026-12-17): two tickets, Classic and Classic Plus, side by side; the price follows the car size
+ *  switch S · M · L (business.washPrices). A second switch «Разова мийка / Клубна карта» swaps them for the three club
+ *  cards Silver · Gold · Black (terms to come). `#cards` anywhere (menu, footer) opens the cards. */
 import { sectionsCopy } from '@/i18n/sections';
 import type { Locale } from '@/i18n/ui';
 import { phoneCountries, flagOf, formatPhone } from '@/config/phone';
 import { messengers } from '@/config/messengers';
 import { business } from '@/config/business';
+import { homeExtra } from '@/i18n/home-extra';
 interface Props { isNew?: boolean; only?: 'wash' | 'studio' | 'self' | 'lounge'; locale?: Locale }
 const { isNew = true, only, locale = 'uk' } = Astro.props;
 const c = sectionsCopy[locale].tariffs;
@@ -22,11 +26,21 @@ const countries = phoneCountries.map((p) => ({ ...p, flag: flagOf(p.iso), name: 
 const cy = countries[0];
 const phoneExample = formatPhone(cy, '91234567');
 const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : null;   // dealing order: left, right, then the featured one is pulled out last
+const x = homeExtra[locale];
+const cta = sectionsCopy[locale].cta;
+const hasWash = keys.includes('wash');
+const SIZES = ['S', 'M', 'L'] as const;
+const washName = sets.wash.name;
+const washPacks = x.wash.packs.map(([name, list], j) => ({ name, list, prices: j ? business.washPrices.classicPlus : business.washPrices.classic }));
+// what the «Записатися» pop-up preselects: wash · detailing · club card
+const kindOf: Record<string, string> = { wash: 'wash', studio: 'studio' };
+const cardTone = ['clear', 'gold', 'smoke'];
 ---
 
 <section class="tf dl-sec dl-screen" data-bg="#1d1815" data-theme="dark" id="pricing" data-tf>
   {isNew && <span class="pt-new">Новий блок · Тарифи + форма</span>}
   <div class="tf__back" aria-hidden="true"><i class="tf__blob tf__blob--a"></i><i class="tf__blob tf__blob--b"></i></div>
+  {hasWash && <span class="tf__anchor" id="cards" aria-hidden="true"></span>}
   <header class="tf__head">
     <h2 class="dl-display dl-display--m" data-lines><span class="ln"><span set:html={c.title} /></span></h2>
     {keys.length > 1 && (
@@ -34,9 +48,40 @@ const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : null; 
         {keys.map((k, i) => <button type="button" role="tab" class:list={{ 'is-on': i === 0 }} aria-selected={i === 0 ? 'true' : 'false'} data-tf-tab={k}>{sets[k as keyof typeof sets].name}</button>)}
       </div>
     )}
+    {/* the wash: one-off or a club card; the car size sets the price */}
+    {hasWash && (
+      <div class="tf__ctl" data-tf-ctl data-up>
+        <div class="tf__seg" role="radiogroup" aria-label={x.mode.label}>
+          <button type="button" role="radio" aria-checked="true" class="is-on" data-tf-mode="once">{x.mode.once}</button>
+          <button type="button" role="radio" aria-checked="false" data-tf-mode="club">{x.mode.club}</button>
+        </div>
+        <div class="tf__size" data-tf-size-box>
+          <div class="tf__seg tf__seg--size" role="radiogroup" aria-label={x.sizes.label}>
+            {SIZES.map((z, i) => <button type="button" role="radio" aria-checked={i === 0 ? 'true' : 'false'} class:list={{ 'is-on': i === 0 }} title={x.sizes.hint[i]} data-tf-size={i}>{z}</button>)}
+          </div>
+        </div>
+        <span class="tf__size-hint" data-tf-size-box data-tf-size-hint data-hints={x.sizes.hint.join('|')}>{x.sizes.hint[0]}</span>
+      </div>
+    )}
   </header>
 
-  {keys.map((k, i) => (
+  {keys.map((k, i) => k === 'wash' ? (
+    <div class="deck deck--two" data-tf-set="wash" data-deck hidden={i !== 0}>
+      {washPacks.map((p, j) => (
+        <article class:list={['tk', 'is-on', `tk--${j ? 'hot' : 'clear'}`]} style={`--i:${j ? 1 : -1};--d:${j}`} data-tk aria-label={p.name}>
+          <div class="tk__top">
+            <span class="tk__no">0{j + 1}</span>
+            <h3>{p.name}</h3>
+          </div>
+          <ul>{p.list.map((li) => <li>{li}</li>)}</ul>
+          <div class="tk__foot">
+            <p><small>{c.price}</small><b class="tk__price" data-tf-price={p.prices.join('|')}>€{p.prices[0]}</b></p>
+            <a class="tk__btn" href="#booking" data-tf-pick={`${washName} · ${p.name} · S`} data-tf-base={`${washName} · ${p.name}`} data-name={p.name} data-size-label={x.sizes.label} data-time={`${x.sizes.label} · S`} data-price={`€${p.prices[0]}`} data-kind="wash" data-list={p.list.join('|')}>{cta.book}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  ) : (
     <div class="deck" data-tf-set={k} data-deck hidden={i !== 0}>
       {sets[k as keyof typeof sets].packs.map(([name, time, list], j) => (
         <article class:list={['tk', `tk--${tone[j]}`, { 'is-on': j === 1 }]} style={`--i:${j - 1};--d:${deal[j]}`} data-tk tabindex="0" aria-label={`${name}, ${time}`}>
@@ -48,15 +93,33 @@ const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : null; 
           <ul>{list.map((x) => <li>{x}</li>)}</ul>
           <div class="tk__foot">
             <p><small>{c.price}</small>{c.afterInspection}</p>
-            <a class="tk__btn" href="#booking" data-tf-pick={`${sets[k as keyof typeof sets].name} · ${name}`} data-time={time} data-list={list.join('|')}>{c.pick}</a>
+            <a class="tk__btn" href="#booking" data-tf-pick={`${sets[k as keyof typeof sets].name} · ${name}`} data-time={time} data-kind={kindOf[k]} data-list={list.join('|')}>{c.pick}</a>
           </div>
         </article>
       ))}
     </div>
   ))}
-  <p class="tf__hint" data-up>{c.hint}</p>
+  {/* club cards: the terms are on their way from the client */}
+  {hasWash && (
+    <div class="deck" data-tf-set="cards" data-deck hidden>
+      {x.cards.packs.map((name, j) => (
+        <article class:list={['tk', `tk--${cardTone[j]}`, { 'is-on': j === 1 }]} style={`--i:${j - 1};--d:${deal[j]}`} data-tk tabindex="0" aria-label={`${x.cards.name} ${name}`}>
+          <div class="tk__top">
+            <span class="tk__no">{x.cards.name}</span>
+            <h3>{name}</h3>
+          </div>
+          <ul class="tk__soon"><li>{x.cards.terms} — <i class="pt-draft">{x.cards.soon}</i></li></ul>
+          <div class="tk__foot">
+            <p><small>{c.price}</small>{x.cards.soon}</p>
+            <a class="tk__btn" href="#booking" data-tf-pick={`${x.cards.name} · ${name}`} data-kind="card">{cta.book}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  )}
+  <p class="tf__hint" data-tf-hint hidden={keys[0] === 'wash'} data-up>{c.hint}</p>
 
-  <p class="tf__or">{c.call} <a href="tel:+35799571407">+357 99 571407</a> · <span class="pt-draft">{c.draft}</span></p>
+  <p class="tf__or">{c.call} <a href="tel:+35799571407">+357 99 571407</a> · <span class="pt-draft">{hasWash ? x.draft : c.draft}</span></p>
 
   <!-- booking pop-up: opens from «Обрати» (and any «Записатися» → #booking link on the page) -->
   <dialog class="bk" id="booking" data-bk aria-labelledby="bk-title">
@@ -77,15 +140,14 @@ const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : null; 
               <ul class="tkt__list" data-bk-list></ul>
             </div>
             <div class="tkt__stub">
-              <p><small>{c.price}</small>{c.afterInspection}</p>
+              <p><small>{c.price}</small><span data-bk-price data-default={c.afterInspection}>{c.afterInspection}</span></p>
               <span class="tkt__code" aria-hidden="true"></span>
             </div>
           </div>
         </div>
       </div>
       <form class="bk__form" data-tf-form novalidate>
-        <h3 id="bk-title">{c.formTitle}</h3>
-        <p class="bk__lead">{c.formLead}</p>
+        <h3 id="bk-title">{x.booking.title}</h3>
         <label class="bk__f">
           <span class="bk__l">{c.name}</span>
           <input class="dl-field" name="name" placeholder={c.namePh} autocomplete="name" required data-bk-req="name" />
@@ -108,7 +170,16 @@ const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : null; 
           <input type="hidden" name="phone" data-ph-full />
           <span class="bk__err" data-err="phone" hidden>{c.errPhone}</span>
         </div>
-        <label class="bk__f">
+        <!-- what for: wash · detailing · club card (preselected from the ticket that opened the pop-up) -->
+        <fieldset class="bk__kind">
+          <legend class="bk__l">{x.booking.kind}</legend>
+          <div class="bk__chips">
+            {['wash', 'studio', 'card'].map((v, i) => <label class="bk__chip"><input type="radio" name="kind" value={v} data-bk-kind /><span>{x.booking.kinds[i]}</span></label>)}
+          </div>
+        </fieldset>
+        <!-- the comment opens on request (client, 2026-12-17: a simpler form) -->
+        <button type="button" class="bk__more" aria-expanded="false" aria-controls="bk-comment" data-bk-more>+ {x.booking.addComment}</button>
+        <label class="bk__f" id="bk-comment" data-bk-comment hidden>
           <span class="bk__l">{c.comment}</span>
           <textarea class="dl-field bk__ta" name="comment" rows="2" placeholder={c.commentPh}></textarea>
         </label>
@@ -154,6 +225,20 @@ const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : null; 
   .tf__tabs::-webkit-scrollbar { display: none; }
   .tf__tabs button { flex: none; white-space: nowrap; height: 42px; padding: 0 20px; border: 0; border-radius: 999px; font: 500 15px var(--font-sans); color: var(--cream-2); background: none; cursor: pointer; transition: background 0.3s, color 0.3s; }
   .tf__tabs button.is-on { background: var(--cream); color: var(--dk); }
+
+  /* ---------- wash switches: one-off / club card · car size */
+  .tf__anchor { position: absolute; top: 0; }
+  .tf__ctl { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 14px; }
+  .tf__ctl .tf__size-hint { flex-basis: 100%; text-align: center; margin-top: -2px; }
+  .tf__ctl[hidden] { display: none; }
+  .tf__seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgb(255 255 255 / 0.06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); }
+  .tf__seg button { height: 42px; padding: 0 20px; border: 0; border-radius: 999px; font: 500 15px var(--font-sans); color: var(--cream-2); background: none; cursor: pointer; transition: background 0.3s, color 0.3s; }
+  .tf__seg button.is-on { background: var(--cream); color: var(--dk); }
+  .tf__seg--size button { width: 48px; padding: 0; font-weight: 600; }
+  .tf__size { display: inline-flex; }
+  .tf__size[hidden] { display: none; }
+  .tf__size-hint { font-size: 13px; font-style: italic; color: var(--cream-2); }
+  .tf__size-hint[hidden] { display: none; }
 
   /* ---------- the deck */
   .deck { --w: 360px; --dx: 250px; --rot: 9deg; --drop: 30px; position: relative; overflow: visible; width: 100%; max-width: 1100px; height: 470px; margin: 0 auto; overflow-x: visible; overflow-y: clip; }
@@ -207,6 +292,17 @@ const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : null; 
   .tk__btn:hover { background: var(--accent-deep); }
   .tk--hot .tk__btn { color: var(--accent); background: #fff; }
   .tk--hot .tk__btn:hover { background: var(--cream); }
+  .tf__hint[hidden] { display: none; }
+  .tk__price { font-size: 34px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; }
+  .tk--gold { background: linear-gradient(130deg, rgb(255 222 150 / 0.4), rgb(200 150 60 / 0.22) 45%, rgb(255 215 140 / 0.32)), rgb(70 50 15 / 0.3); box-shadow: inset 0 1px 0 rgb(255 245 210 / 0.6), inset 0 0 0 1px rgb(255 215 140 / 0.38); }
+  .tk--gold li::before { color: #ffd98a; }
+  .tk__soon li::before { content: none; }
+  .tk__soon li { color: rgb(255 255 255 / 0.75); }
+  /* two tickets (hand wash): side by side, both ready to pick — no fan; on phones one under the other */
+  .deck--two { height: auto; display: grid; grid-template-columns: repeat(2, var(--w)); justify-content: center; gap: 22px; padding: 26px 0 30px; overflow: visible; }
+  .deck--two .tk { position: relative; left: auto; top: auto; transform: translateY(160px) rotate(calc(var(--i) * -5deg)); }
+  .deck--two.is-dealt .tk, .deck--two.is-dealt .tk.is-on { transform: translateY(0) rotate(calc(var(--i) * 1.2deg)); }
+  .deck--two.is-ready .tk:hover { transform: translateY(-8px) rotate(0deg); }
   .tf__hint { margin: -20px 0 -8px; text-align: center; font-size: 13px; font-style: italic; color: var(--cream-2); }
 
   /* ---------- booking pop-up */
@@ -293,6 +389,18 @@ const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : null; 
   .bk__form h3, .bk__done h3 { margin: 0; font-size: 30px; font-weight: 500; letter-spacing: -0.04em; }
   .bk__lead { margin: 0 0 8px; font-size: 15px; line-height: 1.5; color: var(--cream-2); }
   .bk__send { justify-content: center; margin-top: 4px; }
+  /* what for: three chips */
+  .bk__kind { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .bk__kind legend { padding: 0; margin-bottom: 8px; }
+  .bk__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .bk__chip { position: relative; cursor: pointer; }
+  .bk__chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .bk__chip span { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 999px; font-size: 14.5px; color: var(--cream); background: rgb(255 255 255 / 0.06); box-shadow: inset 0 0 0 1px var(--glass-line); transition: background 0.25s, color 0.25s, box-shadow 0.25s; }
+  .bk__chip input:checked + span { color: #fff; background: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .bk__chip input:focus-visible + span { outline: 2px solid var(--cream); outline-offset: 2px; }
+  .bk__more { justify-self: start; padding: 4px 0; border: 0; background: none; font: 500 14px var(--font-sans); color: var(--cream-2); cursor: pointer; border-bottom: 1px dashed rgb(255 255 255 / 0.3); }
+  .bk__more:hover { color: var(--cream); }
+  .bk__more[hidden], .bk__f[hidden] { display: none; }
   /* fields: a visible label over each (clearer than placeholders alone), errors in plain words under it */
   .bk__f { display: grid; gap: 6px; }
   .bk__l { font-size: 13px; font-weight: 500; color: var(--cream-2); }
@@ -373,6 +481,27 @@ const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : null; 
     .bk__m { height: 46px; gap: 6px; padding: 0 6px; font-size: 13px; }
     .bk__mi { width: 26px; height: 26px; }
     .tf__tabs button { padding: 0 14px; font-size: 14px; }
+    /* the fixed 470 px of the fan deck squeezed the two stacked tickets and cut off their price and button */
+    .deck--two { height: auto; grid-template-columns: min(420px, 100%); gap: 12px; padding: 2px 0 4px; }
+    .deck--two .tk { --foot: 70px; width: 100%; box-sizing: border-box; gap: 9px; padding: 14px 18px; }
+    .deck--two .tk__no { display: none; }
+    .deck--two .tk h3 { font-size: 26px; }
+    .deck--two .tk ul { gap: 3px; font-size: 14px; line-height: 1.3; }
+    .deck--two .tk li::before { margin-right: 9px; }
+    .deck--two .tk__foot { height: calc(var(--foot) - 16px); padding-top: 4px; }
+    .deck--two .tk__foot small { font-size: 9.5px; }
+    .deck--two .tk__price { font-size: 28px; }
+    .deck--two .tk__btn { height: 42px; padding: 0 22px; font-size: 14.5px; }
+    .tf { gap: 12px; }
+    .tf__head { gap: 14px; width: 100%; }
+    .tf__head .dl-display { font-size: clamp(1.6rem, 8.2vw, 2.9rem); white-space: nowrap; }
+    .tf__or { margin: 0; font-size: 12.5px; }
+    /* phones: the switches stack at the tickets' width, buttons split it evenly */
+    .tf__ctl { display: grid; grid-template-columns: 100%; justify-content: center; width: min(420px, 100%); gap: 8px; }
+    .tf__seg, .tf__size { display: flex; width: 100%; box-sizing: border-box; }
+    .tf__seg button { flex: 1; height: 40px; padding: 0 10px; font-size: 14px; white-space: nowrap; }
+    .tf__seg--size button { width: auto; }
+    .tf__ctl .tf__size-hint { margin-top: 0; font-size: 12.5px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .deck .tk, .deck.is-dealt .tk { transition: none !important; }
@@ -416,10 +545,47 @@ const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : null; 
       else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); dealIn(first); } }, { threshold: 0.25 }).observe(first);
     }
     // tabs: show the set and deal it again
+    const ctl = tf.querySelector<HTMLElement>('[data-tf-ctl]'), hint = tf.querySelector<HTMLElement>('[data-tf-hint]');
+    const showSet = (key: string) => {
+      tf.querySelectorAll<HTMLElement>('[data-tf-set]').forEach((s) => { const on = s.dataset.tfSet === key; s.hidden = !on; if (on) dealIn(s); });
+      if (hint) hint.hidden = key === 'wash';   // «tap a ticket» means nothing for the two side-by-side tickets
+    };
     tf.querySelectorAll<HTMLButtonElement>('[data-tf-tab]').forEach((b) => b.addEventListener('click', () => {
       tf.querySelectorAll('[data-tf-tab]').forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-selected', String(x === b)); });
-      tf.querySelectorAll<HTMLElement>('[data-tf-set]').forEach((s) => { const on = s.dataset.tfSet === b.dataset.tfTab; s.hidden = !on; if (on) dealIn(s); });
+      const wash = b.dataset.tfTab === 'wash';
+      if (ctl) ctl.hidden = !wash;
+      showSet(wash && mode === 'club' ? 'cards' : b.dataset.tfTab!);
     }));
+    // ---- the wash: one-off ↔ club card, and the car size (S · M · L) sets the prices and the ticket
+    let mode = 'once';
+    const segOn = (sel: string, b: HTMLElement) => tf.querySelectorAll<HTMLElement>(sel).forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-checked', String(x === b)); });
+    const setMode = (m: string) => {
+      mode = m;
+      const b = tf.querySelector<HTMLElement>(`[data-tf-mode="${m}"]`); if (b) segOn('[data-tf-mode]', b);
+      tf.querySelectorAll<HTMLElement>('[data-tf-size-box]').forEach((el) => { el.hidden = m === 'club'; });
+      showSet(m === 'club' ? 'cards' : 'wash');
+    };
+    tf.querySelectorAll<HTMLButtonElement>('[data-tf-mode]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.tfMode !== mode) setMode(b.dataset.tfMode!); }));
+    const sizeHint = tf.querySelector<HTMLElement>('[data-tf-size-hint]');
+    tf.querySelectorAll<HTMLButtonElement>('[data-tf-size]').forEach((b) => b.addEventListener('click', () => {
+      const i = Number(b.dataset.tfSize), z = b.textContent!.trim();
+      segOn('[data-tf-size]', b);
+      if (sizeHint) sizeHint.textContent = sizeHint.dataset.hints!.split('|')[i];
+      tf.querySelectorAll<HTMLElement>('[data-tf-price]').forEach((p) => {
+        const v = `€${p.dataset.tfPrice!.split('|')[i]}`;
+        p.textContent = v;
+        const btn = p.closest('[data-tk]')!.querySelector<HTMLAnchorElement>('[data-tf-pick]')!;
+        btn.dataset.tfPick = `${btn.dataset.tfBase} · ${z}`; btn.dataset.price = v; btn.dataset.time = `${btn.dataset.sizeLabel} · ${z}`;
+      });
+      if (!reduced) tf.querySelectorAll('[data-tf-price]').forEach((p) => p.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 350, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }));
+    }));
+    // «Клубні карти» in the menu / footer (…#cards): the cards, wherever the visitor comes from
+    const toCards = () => { if (!ctl) return; const tab = tf.querySelector<HTMLButtonElement>('[data-tf-tab="wash"]'); if (tab && !tab.classList.contains('is-on')) tab.click(); setMode('club'); };
+    if (ctl) {
+      if (location.hash === '#cards') toCards();
+      addEventListener('hashchange', () => { if (location.hash === '#cards') toCards(); });
+      document.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a[href$="#cards"]')) toCards(); });
+    }
     // booking pop-up
     const dlg = tf.querySelector<HTMLDialogElement>('[data-bk]')!;
     const form = dlg.querySelector<HTMLFormElement>('[data-tf-form]')!, done = dlg.querySelector<HTMLElement>('[data-tf-sent]')!;
@@ -456,13 +622,31 @@ const tel = business.phone ? `tel:${business.phone.replace(/\s/g, '')}` : null; 
     const showErr = (k: string) => { errOf(k).hidden = false; markOf[k].classList.add('is-bad'); };
     nameIn.addEventListener('input', () => clearErr('name'));
     consent.addEventListener('change', () => clearErr('consent'));
+    // ---- what for (wash · detailing · club card) and the comment behind «+ Додати коментар»
+    const kinds = Array.from(form.querySelectorAll<HTMLInputElement>('[data-bk-kind]'));
+    const more = form.querySelector<HTMLButtonElement>('[data-bk-more]')!, cBox = form.querySelector<HTMLElement>('[data-bk-comment]')!;
+    const showComment = (on: boolean) => { cBox.hidden = !on; more.hidden = on; more.setAttribute('aria-expanded', String(on)); };
+    more.addEventListener('click', () => { showComment(true); cBox.querySelector('textarea')!.focus(); });
+    // the kind a link stands for: its ticket, else what the page is about (the detailing page → detailing)
+    const kindOf = (a?: HTMLAnchorElement) => {
+      const k = a?.dataset.kind;
+      if (k) return k;
+      if (a?.closest?.('#cards, [data-tf-set="cards"]')) return 'card';
+      if (a?.closest?.('#detailing') || /detailing-studio/.test(location.pathname)) return 'studio';
+      if (/car-wash|self-wash/.test(location.pathname) || a?.dataset.tfPick) return 'wash';
+      return '';
+    };
 
     const open = (a?: HTMLAnchorElement) => {
       if (!done.hidden) { form.reset(); digits = ''; setCountry('CY'); render(); }   // a new request after a sent one
       form.hidden = false; done.hidden = true;
+      const k = kindOf(a); kinds.forEach((r) => { r.checked = r.value === k; });
+      showComment(!!cBox.querySelector('textarea')!.value);
+      const priceEl = dlg.querySelector<HTMLElement>('[data-bk-price]')!;
+      priceEl.textContent = a?.dataset.price ?? priceEl.dataset.default!;
       if (a?.dataset.tfPick) {
         const [, ...rest] = a.dataset.tfPick.split(' · ');   // a case name may hold « · » itself («Кузов · після зими»)
-        const name = rest.join(' · ');
+        const name = a.dataset.name ?? rest.join(' · ');   // the wash tickets keep the car size out of the name
         pack.value = a.dataset.tfPick;
         dlg.querySelector('[data-bk-name]')!.textContent = name;
         dlg.querySelector('[data-bk-dir]')!.textContent = a.dataset.tfPick.split(' · ')[0] ?? '';

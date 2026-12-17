@@ -154,7 +154,7 @@ const uk: SectionsCopy = {
     failed: 'Не вдалося визначити місце. Спробуйте ще раз.',
   },
   place: { eyebrow: 'Детейлінг-центр · Лімасол', title: '<small>Перший</small> на Кіпрі' },
-  bnav: { aria: 'Швидка навігація', services: 'Напрямки', pricing: 'Тарифи', book: 'Запис', contacts: 'Контакти', whatsapp: 'WhatsApp' },
+  bnav: { aria: 'Швидка навігація', services: 'Детейлінг', pricing: 'Тарифи', book: 'Запис', contacts: 'Контакти', whatsapp: 'WhatsApp' },
   cta: {
     book: 'Записатися', inspect: 'Записатися на огляд', same: 'Хочу так само', price: 'Дізнатися ціну',
     note: 'Передзвонимо за 15 хвилин',
@@ -163,9 +163,9 @@ const uk: SectionsCopy = {
   footer: {
     tagline: 'Преміум-мийка<br />та детейлінг',
     cols: [
-      ['Комплекс', [['Про комплекс', '/levels/lounge-showroom/'], ['Гараж VIK', '#clients'], ['Журнал', '#journal']]],
+      ['Комплекс', [['Про комплекс', '/levels/lounge-showroom/'], ['Кейси', '#cases'], ['Самомийка', '/levels/self-wash/']]],
       ['Рівні', [['00 · Ручна мийка', '/levels/car-wash/'], ['−01 · Детейлінг', '/levels/detailing-studio/'], ['+01 · Лаунж', '/levels/lounge-showroom/']]],
-      ['Сервіс', [['Ціни', '#pricing'], ['Квіз', '#quiz'], ['Запис на огляд', '#booking']]],
+      ['Сервіс', [['Ціни', '#pricing'], ['Клубні карти', '#cards'], ['Запис', '#booking']]],
     ],
     phone: 'Телефон', hours: 'Графік', daily: 'Щодня', address: 'Адреса', addressValue: 'Лімасол · маршрут ↗',
   },
@@ -263,7 +263,7 @@ const ru: SectionsCopy = {
     failed: 'Не удалось определить место. Попробуйте ещё раз.',
   },
   place: { eyebrow: 'Детейлинг-центр · Лимасол', title: '<small>Первый</small> на Кипре' },
-  bnav: { aria: 'Быстрая навигация', services: 'Услуги', pricing: 'Тарифы', book: 'Запись', contacts: 'Контакты', whatsapp: 'WhatsApp' },
+  bnav: { aria: 'Быстрая навигация', services: 'Детейлинг', pricing: 'Тарифы', book: 'Запись', contacts: 'Контакты', whatsapp: 'WhatsApp' },
   cta: {
     book: 'Записаться', inspect: 'Записаться на осмотр', same: 'Хочу так же', price: 'Узнать цену',
     note: 'Перезвоним за 15 минут',
@@ -272,9 +272,9 @@ const ru: SectionsCopy = {
   footer: {
     tagline: 'Премиум-мойка<br />и детейлинг',
     cols: [
-      ['Комплекс', [['О комплексе', '/ru/levels/lounge-showroom/'], ['Гараж VIK', '#clients'], ['Журнал', '#journal']]],
+      ['Комплекс', [['О комплексе', '/ru/levels/lounge-showroom/'], ['Кейсы', '#cases'], ['Самомойка', '/ru/levels/self-wash/']]],
       ['Уровни', [['00 · Ручная мойка', '/ru/levels/car-wash/'], ['−01 · Детейлинг', '/ru/levels/detailing-studio/'], ['+01 · Лаунж', '/ru/levels/lounge-showroom/']]],
-      ['Сервис', [['Цены', '#pricing'], ['Квиз', '#quiz'], ['Запись на осмотр', '#booking']]],
+      ['Сервис', [['Цены', '#pricing'], ['Клубные карты', '#cards'], ['Запись', '#booking']]],
     ],
     phone: 'Телефон', hours: 'График', daily: 'Ежедневно', address: 'Адрес', addressValue: 'Лимасол · маршрут ↗',
   },
@@ -372,7 +372,7 @@ const el: SectionsCopy = {
     failed: 'Δεν ήταν δυνατός ο εντοπισμός. Δοκιμάστε ξανά.',
   },
   place: { eyebrow: 'Κέντρο detailing · Λεμεσός', title: '<small>Το πρώτο</small> στην Κύπρο' },
-  bnav: { aria: 'Γρήγορη πλοήγηση', services: 'Υπηρεσίες', pricing: 'Τιμές', book: 'Ραντεβού', contacts: 'Επαφή', whatsapp: 'WhatsApp' },
+  bnav: { aria: 'Γρήγορη πλοήγηση', services: 'Detailing', pricing: 'Τιμές', book: 'Ραντεβού', contacts: 'Επαφή', whatsapp: 'WhatsApp' },
   cta: {
     book: 'Κλείστε ραντεβού', inspect: 'Ραντεβού για έλεγχο', same: 'Θέλω κι εγώ', price: 'Μάθετε την τιμή',
     note: 'Σας καλούμε σε 15 λεπτά',
@@ -381,9 +381,9 @@ const el: SectionsCopy = {
   footer: {
     tagline: 'Premium πλύσιμο<br />και detailing',
     cols: [
-      ['Συγκρότημα', [['Το συγκρότημα', '/el/levels/lounge-showroom/'], ['Γκαράζ VIK', '#clients'], ['Περιοδικό', '#journal']]],
+      ['Συγκρότημα', [['Το συγκρότημα', '/el/levels/lounge-showroom/'], ['Έργα', '#cases'], ['Self-service', '/el/levels/self-wash/']]],
       ['Επίπεδα', [['00 · Πλύσιμο στο χέρι', '/el/levels/car-wash/'], ['−01 · Detailing', '/el/levels/detailing-studio/'], ['+01 · Lounge', '/el/levels/lounge-showroom/']]],
-      ['Υπηρεσίες', [['Τιμές', '#pricing'], ['Quiz', '#quiz'], ['Ραντεβού για έλεγχο', '#booking']]],
+      ['Υπηρεσίες', [['Τιμές', '#pricing'], ['Κάρτες μέλους', '#cards'], ['Ραντεβού', '#booking']]],
     ],
     phone: 'Τηλέφωνο', hours: 'Ωράριο', daily: 'Καθημερινά', address: 'Διεύθυνση', addressValue: 'Λεμεσός · διαδρομή ↗',
   },
@@ -481,7 +481,7 @@ const en: SectionsCopy = {
     failed: 'Couldn’t find your location. Please try again.',
   },
   place: { eyebrow: 'Detailing centre · Limassol', title: '<small>First</small> in Cyprus' },
-  bnav: { aria: 'Quick navigation', services: 'Services', pricing: 'Prices', book: 'Book', contacts: 'Contacts', whatsapp: 'WhatsApp' },
+  bnav: { aria: 'Quick navigation', services: 'Detailing', pricing: 'Prices', book: 'Book', contacts: 'Contacts', whatsapp: 'WhatsApp' },
   cta: {
     book: 'Book now', inspect: 'Book an inspection', same: 'I want the same', price: 'Get a price',
     note: 'We call back within 15 minutes',
@@ -490,9 +490,9 @@ const en: SectionsCopy = {
   footer: {
     tagline: 'Premium wash<br />and detailing',
     cols: [
-      ['Complex', [['About the complex', '/en/levels/lounge-showroom/'], ['VIK Garage', '#clients'], ['Journal', '#journal']]],
+      ['Complex', [['About the complex', '/en/levels/lounge-showroom/'], ['Cases', '#cases'], ['Self-service wash', '/en/levels/self-wash/']]],
       ['Levels', [['00 · Hand wash', '/en/levels/car-wash/'], ['−01 · Detailing', '/en/levels/detailing-studio/'], ['+01 · Lounge', '/en/levels/lounge-showroom/']]],
-      ['Service', [['Prices', '#pricing'], ['Quiz', '#quiz'], ['Book an inspection', '#booking']]],
+      ['Service', [['Prices', '#pricing'], ['Club cards', '#cards'], ['Booking', '#booking']]],
     ],
     phone: 'Phone', hours: 'Hours', daily: 'Daily', address: 'Address', addressValue: 'Limassol · directions ↗',
   },
