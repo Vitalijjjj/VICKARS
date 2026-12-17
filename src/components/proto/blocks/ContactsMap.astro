@@ -95,7 +95,9 @@ const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14L14 6M7
   .cm--foot:not(.cm--tall) { padding-bottom: 28px; }
   .cm--foot:not(.cm--tall) .cm__title.dl-sec { padding-top: calc(var(--header-h, 72px) + 14px); padding-bottom: 12px; }
   .cm--foot:not(.cm--tall) .cm__title .dl-display--m { font-size: clamp(2rem, 1rem + 2.4vw, 3.4rem); }
-  .cm--foot:not(.cm--tall) .cm__map { flex: none; height: calc(100vh - 450px); height: calc(100svh - 450px); min-height: 400px; }
+  /* never shorter than the cards need (the contacts card with its form, the route card above the zoom buttons, 100 px
+     of footer glass): on screens under ~1100 px tall the panel runs past one screen rather than overlapping */
+  .cm--foot:not(.cm--tall) .cm__map { flex: none; height: calc(100vh - 450px); height: calc(100svh - 450px); min-height: 680px; }
   .cm--foot .cm__card { bottom: auto; max-height: calc(100% - 40px - var(--map-foot)); }
   .cm__foot { position: relative; z-index: 1001; margin: -100px var(--gutter) 0; }
 
