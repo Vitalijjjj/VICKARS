@@ -26,6 +26,11 @@ const icons = [
 
   <!-- ============================================================ 7 · protection: line-art ornament (light → dark) -->
   <section class="dl-protect" id="detailing" data-bg="#151a19" data-theme="dark">
+    <!-- background: our reel (Instagram, 2026-12-16) — Urus and G-classes on the Cyprus seafront, 7 s played forth and
+         back; a 16:9 band on desktop, the full vertical frame on phones. Source: materials/working/reel/ -->
+    <div class="dl-protect__bg" aria-hidden="true">
+      <video data-src="/media/detailing-bg.mp4" data-src-sm="/media/detailing-bg-sm.mp4" data-poster-sm="/media/detailing-bg-sm-poster.webp" poster="/media/detailing-bg-poster.webp" muted loop playsinline preload="none" disablepictureinpicture></video>
+    </div>
     <svg class="dl-ornament" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-ornament>
       <g fill="none" stroke="currentColor" stroke-width="1.2">
         <circle cx="720" cy="300" r="70" /><circle cx="720" cy="300" r="110" stroke-dasharray="3 9" />
@@ -58,7 +63,11 @@ const icons = [
 <style>
   /* ---------------------------------------------------------- 7 protect */
   .dl-protect { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; overflow: hidden; }
-  .dl-ornament { position: absolute; inset: 0; width: 100%; height: 100%; color: rgb(223 243 228 / 0.22); }
+  .dl-ornament { position: absolute; inset: 0; width: 100%; height: 100%; color: rgb(223 243 228 / 0.16); }
+  /* the reel under everything: darkened to the block's green-black, its edges melt into the blocks around it */
+  .dl-protect__bg { position: absolute; inset: 0; -webkit-mask: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+  .dl-protect__bg video { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85); }
+  .dl-protect__bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 45%, rgb(21 26 25 / 0.62), rgb(21 26 25 / 0.82)); }
   .dl-protect__in { position: relative; display: grid; gap: 30px; padding: calc(var(--header-h, 72px) + 20px) var(--gutter) 40px; }
   .dl-protect .dl-display { color: var(--mint); }
 
@@ -95,6 +104,17 @@ const icons = [
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   gsap.registerPlugin(ScrollTrigger);
+  // the reel plays only while the block is near the screen (phones get the vertical cut)
+  document.querySelectorAll<HTMLVideoElement>('.dl-protect__bg video').forEach((v) => {
+    if (matchMedia('(max-width: 720px)').matches) v.poster = v.dataset.posterSm!;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        if (!v.src) { v.src = matchMedia('(max-width: 720px)').matches ? v.dataset.srcSm! : v.dataset.src!; v.load(); }
+        v.play().catch(() => {});
+      } else v.pause();
+    }, { rootMargin: '25% 0px' }).observe(v.closest('section')!);
+  });
   const g = document.querySelector('[data-ornament] g');
   if (g && !matchMedia('(prefers-reduced-motion: reduce)').matches)
     gsap.to(g, { rotate: 6, transformOrigin: '50% 33%', ease: 'none', scrollTrigger: { trigger: '.dl-protect', start: 'top bottom', end: 'bottom top', scrub: true } });
