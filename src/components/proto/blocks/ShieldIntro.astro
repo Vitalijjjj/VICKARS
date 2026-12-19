@@ -2,8 +2,9 @@
 /**
  * The home hand-off from the hero (client, 2026-12-14: «the second block appears out of the logo»): a light screen
  * with the VIK badge; on scroll a shield-shaped hole grows in it and opens onto the block in the slot (one screen
- * high), so its headline is the first thing seen through the shield. Client, 2026-12-17: one screen, no welcome line —
- * nothing is pinned: the shield opens while the block scrolls in and is fully open once it reaches the top.
+ * high), so its headline is the first thing seen through the shield. Client, 2026-12-17: one screen, no welcome line.
+ * Unpinned, the shield opened while the block was still half below the screen and looked abrupt (client, same day:
+ * «рагульно открывается»), so the stage is pinned again, for one screen only, and the hole grows at an even zoom rate.
  * Skipped with reduced motion.
  */
 import badge from '@/assets/brand/vikcars-badge.svg?raw';
@@ -15,9 +16,9 @@ const { id } = Astro.props;
 <div class="shi" id={id} data-shi>
   <div class="shi__stage" data-shi-stage>
     <slot />
-    <div class="shi__veil" aria-hidden="true" data-shi-veil>
-      <span class="shi__badge" set:html={badge} data-shi-badge />
-    </div>
+    <div class="shi__veil" aria-hidden="true" data-shi-veil></div>
+    <!-- beside the veil, not in it: inside, the veil's own shield hole cut the badge out and it never showed -->
+    <span class="shi__badge" aria-hidden="true" set:html={badge} data-shi-badge />
   </div>
 </div>
 
@@ -46,19 +47,21 @@ const { id } = Astro.props;
     const badgeEl = root.querySelector<HTMLElement>('[data-shi-badge]');
     const scene = stage.firstElementChild as HTMLElement | null;   // the slotted block settles from a slight zoom
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    // the hole grows from 26vmin to past the corners (expo-in), the badge lifts away
+    // the hole grows from the badge size to past the corners at a constant zoom rate (an even, camera-like push-in,
+    // eased at both ends), the badge fades as the hole passes it, and the block settles from a slight zoom
+    const smooth = (q: number) => q * q * (3 - 2 * q);
     const open = (q: number) => {
-      const vw = innerWidth, vh = innerHeight, a = 0.26 * Math.min(vw, vh), b = 14 * Math.max(vw, vh);
-      const e = q <= 0 ? 0 : q >= 1 ? 1 : Math.pow(2, 10 * q - 10);
-      veil.style.setProperty('--m', `${a + (b - a) * e}px`);
+      q = Math.min(1, Math.max(0, q));
+      const vw = innerWidth, vh = innerHeight, a = 0.26 * Math.min(vw, vh), b = 9 * Math.max(vw, vh);
+      veil.style.setProperty('--m', `${a * Math.pow(b / a, smooth(q))}px`);
       veil.style.visibility = q >= 1 ? 'hidden' : 'visible';
-      if (badgeEl) { badgeEl.style.opacity = String(Math.max(0, 1 - q / 0.22)); badgeEl.style.transform = `scale(${1 + 0.6 * Math.min(1, q / 0.22)})`; }
-      if (scene && scene !== veil) scene.style.transform = q >= 1 ? '' : `scale(${1.2 - 0.2 * q})`;
+      if (badgeEl) { const f = Math.min(1, q / 0.3); badgeEl.style.opacity = String(1 - f); badgeEl.style.transform = `scale(${1 + 0.35 * f})`; }
+      if (scene && scene !== veil) scene.style.transform = q >= 1 ? '' : `scale(${1.12 - 0.12 * smooth(q)})`;
     };
     open(0);
     ScrollTrigger.create({
-      trigger: root, start: 'top 70%', end: 'top top', scrub: true,
-      onUpdate: (st) => open(st.progress),
+      trigger: root, start: 'top top', end: () => `+=${innerHeight}`, pin: stage, scrub: 0.6, anticipatePin: 1,
+      invalidateOnRefresh: true, onUpdate: (st) => open(st.progress), onRefresh: (st) => open(st.progress),
     });
   });
 </script>

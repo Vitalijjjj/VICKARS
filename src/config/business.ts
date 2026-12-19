@@ -24,8 +24,9 @@ export const business = {
   legalName: null as string | null,
   vat: null as string | null,
 
-  /** hand-wash tariffs (client, 2026-12-17), EUR by car size S · M · L */
-  washPrices: { classic: [60, 80, 100], classicPlus: [90, 120, 150] } as Record<'classic' | 'classicPlus', [number, number, number]>,
+  /** EUR by car class S · M · Prestige (client's price lists, 2026-12-18): wash programmes VIK Essential and
+   *  VIK Signature, and the annual club card */
+  washPrices: { essential: [45, 55, 65], signature: [110, 160, 200], club: [1500, 1800, 2100] } as Record<'essential' | 'signature' | 'club', [number, number, number]>,
 
   /** prices per service (EUR) — null shows "price on request / soon" */
   prices: {
