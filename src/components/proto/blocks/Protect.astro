@@ -6,6 +6,7 @@ import { dirBlocksCopy } from '@/i18n/directions';
 import { sectionsCopy } from '@/i18n/sections';
 import { homeExtra } from '@/i18n/home-extra';
 import { localePath, type Locale } from '@/i18n/ui';
+import badge from '@/assets/brand/vikcars-badge.svg?raw';
 interface Props { locale?: Locale; tilesHref?: string }
 const locale = Astro.props.locale ?? 'uk';
 const t = dirBlocksCopy[locale].protect;
@@ -26,8 +27,8 @@ const icons = [
 
   <!-- ============================================================ 7 · protection: line-art ornament (light → dark) -->
   <section class="dl-protect" id="detailing" data-bg="#151a19" data-theme="dark">
-    <!-- background: our reel (Instagram, 2026-12-16) — Urus and G-classes on the Cyprus seafront, 7 s played forth and
-         back; a 16:9 band on desktop, the full vertical frame on phones. Source: materials/working/reel/ -->
+    <!-- background: our reel (Instagram, 2026-12-16) — Urus and G-classes on the Cyprus seafront: two calm stretches
+         (21–31 s and 35–48 s), 20 s looped seamlessly (the 7 s cut looped too fast, client 2026-12-19); a 16:9 band on desktop, the full vertical frame on phones. Source: materials/working/reel/ -->
     <div class="dl-protect__bg" aria-hidden="true">
       <video data-src="/media/detailing-bg.mp4" data-src-sm="/media/detailing-bg-sm.mp4" data-poster-sm="/media/detailing-bg-sm-poster.webp" poster="/media/detailing-bg-poster.webp" muted loop playsinline preload="none" disablepictureinpicture></video>
     </div>
@@ -43,6 +44,7 @@ const icons = [
       </g>
     </svg>
     <div class="dl-protect__in">
+      <p class="dl-protect__kicker"><span class="dl-protect__logo" role="img" aria-label="VIK Cars" set:html={badge} />{d.kicker}</p>
       <p class="dl-eyebrow">{t.eyebrow}</p>
       <h2 class="dl-display" data-lines>
         {t.lines.map((l) => <span class="ln"><span set:html={l} /></span>)}
@@ -71,7 +73,13 @@ const icons = [
   .dl-protect__in { position: relative; display: grid; gap: 30px; padding: calc(var(--header-h, 72px) + 20px) var(--gutter) 40px; }
   .dl-protect .dl-display { color: var(--mint); }
 
-  .dl-protect .dl-eyebrow { text-align: center; }
+  /* the block's name, big enough that the reel reads as detailing: the VIK Cars shield, rules either side */
+  .dl-protect__kicker { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0 0 -14px; font-size: clamp(17px, 0.9rem + 0.7vw, 26px); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mint); }
+  .dl-protect__kicker::before, .dl-protect__kicker::after { content: ''; width: clamp(28px, 6vw, 90px); height: 1px; background: currentColor; opacity: 0.5; }
+  /* the VIK Cars shield, as in the header */
+  .dl-protect__logo { display: block; width: 2.6em; flex: none; filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.35)); }
+  .dl-protect__logo :global(svg) { display: block; width: 100%; height: auto; }
+  .dl-protect .dl-eyebrow { text-align: center; margin-bottom: 0; }
   .dl-protect__in .dl-display { font-size: clamp(2.6rem, 1rem + 5vw, 6.6rem); }
   /* five glass tiles, each to the detailing page */
   .dl-protect__tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; width: min(1180px, 100%); margin: 0 auto; padding: 0; list-style: none; }
@@ -91,6 +99,8 @@ const icons = [
   .dpt:hover .dpt__go { transform: translateX(3px); opacity: 1; }
   @media (max-width: 1000px) { .dl-protect__tiles { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 640px) {
+    .dl-protect__kicker { gap: 10px; letter-spacing: 0.08em; white-space: nowrap; }
+    .dl-protect__kicker::before, .dl-protect__kicker::after { width: 18px; }
     .dl-protect__tiles { grid-template-columns: 1fr 1fr; gap: 8px; }
     .dl-protect__tiles li:last-child { grid-column: 1 / -1; }
     .dpt { min-height: 0; padding: 16px 14px; }

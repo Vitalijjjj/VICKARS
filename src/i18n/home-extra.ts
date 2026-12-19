@@ -17,7 +17,8 @@ export interface HomeExtraCopy {
   note: string;
   booking: { title: string; kind: string; kinds: [wash: string, studio: string, card: string]; addComment: string };
   strip: { line: string; more: string };
-  detailing: { tiles: [name: string, text: string][]; more: string };
+  /** kicker: the block's name over its heading, so the reel reads as detailing (client, 2026-12-19) */
+  detailing: { kicker: string; tiles: [name: string, text: string][]; more: string };
   legal: { company: string; vat: string; privacy: string; cookies: string; draft: string; pageDraft: string; back: string };
 }
 
@@ -32,7 +33,7 @@ const uk: HomeExtraCopy = {
   note: 'Після кожної програми — фінальне приймання начальником зміни з фотозвітом',
   booking: { title: 'Запис', kind: 'Що вас цікавить', kinds: ['Мийка', 'Детейлінг', 'Клубна карта'], addComment: 'Додати коментар' },
   strip: { line: 'Самомийка: 5 хвилин — і ви на дорозі', more: 'Детальніше' },
-  detailing: { tiles: [
+  detailing: { kicker: 'Детейлінг-студія', tiles: [
     ['PPF', 'Плівка від сколів і подряпин'],
     ['Кераміка', 'Глибокий блиск і захист лаку'],
     ['Полірування', 'Без «павутинки» й голограм'],
@@ -53,7 +54,7 @@ const ru: HomeExtraCopy = {
   note: 'После каждой программы — финальная приёмка начальником смены с фотоотчётом',
   booking: { title: 'Запись', kind: 'Что вас интересует', kinds: ['Мойка', 'Детейлинг', 'Клубная карта'], addComment: 'Добавить комментарий' },
   strip: { line: 'Самомойка: 5 минут — и вы в пути', more: 'Подробнее' },
-  detailing: { tiles: [
+  detailing: { kicker: 'Детейлинг-студия', tiles: [
     ['PPF', 'Плёнка от сколов и царапин'],
     ['Керамика', 'Глубокий блеск и защита лака'],
     ['Полировка', 'Без «паутинки» и голограмм'],
@@ -74,7 +75,7 @@ const el: HomeExtraCopy = {
   note: 'Μετά από κάθε πρόγραμμα — τελικός έλεγχος από τον υπεύθυνο βάρδιας με φωτογραφίες',
   booking: { title: 'Ραντεβού', kind: 'Τι σας ενδιαφέρει', kinds: ['Πλύσιμο', 'Detailing', 'Κάρτα μέλους'], addComment: 'Προσθήκη σχολίου' },
   strip: { line: 'Self-service: 5 λεπτά και είστε στον δρόμο', more: 'Περισσότερα' },
-  detailing: { tiles: [
+  detailing: { kicker: 'Detailing studio', tiles: [
     ['PPF', 'Μεμβράνη κατά των χτυπημάτων και γρατζουνιών'],
     ['Κεραμικό', 'Βαθιά γυαλάδα και προστασία βαφής'],
     ['Γυάλισμα', 'Χωρίς γρατζουνιές και ολογράμματα'],
@@ -95,7 +96,7 @@ const en: HomeExtraCopy = {
   note: 'After every programme the shift manager signs the car off with a photo report',
   booking: { title: 'Booking', kind: 'What are you interested in', kinds: ['Wash', 'Detailing', 'Club card'], addComment: 'Add a comment' },
   strip: { line: 'Self-service wash: 5 minutes and you are on your way', more: 'Learn more' },
-  detailing: { tiles: [
+  detailing: { kicker: 'Detailing studio', tiles: [
     ['PPF', 'Film against chips and scratches'],
     ['Ceramic', 'Deep gloss and paint protection'],
     ['Polishing', 'No swirls or holograms'],
